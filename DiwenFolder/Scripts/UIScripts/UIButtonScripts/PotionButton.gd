@@ -37,4 +37,5 @@ func consumeItem():
 	
 func update_tooltip():
 	tooltip_text = "SP Potion: Recovers 50 SP.
-	Remaining Amount: %d" % [GameManager.inventory_manager.inventory[item]]
+	Remaining Amount: %d
+	NO REFILLS! Use potions wisely." % [GameManager.inventory_manager.inventory[item]]
