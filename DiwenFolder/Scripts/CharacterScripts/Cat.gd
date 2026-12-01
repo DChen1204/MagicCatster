@@ -213,34 +213,22 @@ func play_turn():
 	sprite.modulate = Color(1, 1, 1,) 
 	GameManager.party_manager.undim_party()
 	
-	# Default text while the player picks an action
-	await get_tree().create_timer(0.5).timeout
-	# Burn hurts at the start of the turn
-	if _resolve_burn():
-		GameManager.turn_log.animate("The burn scorches Catster! (-%d HP)" % BURN_TICK_DAMAGE, 1.0)
-		if is_dead:
-			return  # the burn finished her off, the turn manager stops on its own
-	else:
-		GameManager.turn_log.animate("Catster prepares her next move", 1.0)
-
-	has_acted = false
-	# Block from the last turn wears off
-	_set_blocking(false)
-	# Refills SP every turn 
-	restore_sp(SP_RECOVER_RATE)
-	
-	# Enable buttons
-	disable_buttons(false)
-	
-	# Resolve Goldfish Water Cleanse
-	if hydro_cleanse_on:
-		cat_resolve_hydro_cleanse()
 	if skip_next_turn:
 		await get_tree().create_timer(1.0).timeout
 		GameManager.turn_log.animate("Catster lost her balance! Her turn is skipped.", 1.0)
 		await get_tree().create_timer(2.0).timeout
 		skip_next_turn = false
 	else:
+		# Default text while the player picks an action
+		await get_tree().create_timer(0.5).timeout
+		# Burn hurts at the start of the turn
+		if _resolve_burn():
+			GameManager.turn_log.animate("The burn scorches Catster! (-%d HP)" % BURN_TICK_DAMAGE, 1.0)
+			if is_dead:
+				return  # the burn finished her off, the turn manager stops on its own
+		else:
+			GameManager.turn_log.animate("Catster prepares her next move", 1.0)
+
 		# Default text while the player picks an action
 		await get_tree().create_timer(0.5).timeout
 		GameManager.turn_log.animate("Catster prepares her next move.", 0.5)
@@ -258,16 +246,6 @@ func play_turn():
 		if hydro_cleanse_on:
 			cat_resolve_hydro_cleanse()
 			
-	# The turn ends as soon as the one action finishes
-	await action_finished
-	
-	# The burn's attack penalty ends after its last turn
-	if is_burned and burn_turns_left == 0:
-		is_burned = false
-		attack = base_attack
-	
-	# disable buttons
-	disable_buttons(true)
 		# Resolve Turtle Dust
 		if earth_dust_on:
 			cat_resolve_earth_dust()
@@ -281,7 +259,6 @@ func play_turn():
 		if dust_icon != null:
 			dust_icon.update_tooltip()
 				
-
 		await action_finished
 		
 		# disable buttons
@@ -533,12 +510,31 @@ func _receive_hit(attacker: Character, dmg_percentage: float):
 	var damage = (attacker.attack / self.defense) * dmg_percentage
 	if is_blocking:
 		damage *= BLOCK_DAMAGE_MULT
-	if damage:
-		print("Cat takes %f damages." % damage)
-		take_damage(damage)
+	var health_damage = damage
+	
+	# When there is a shield
+	if shield > 0:
+		# When shield is greater or equal to than the ability damage,
+		# Subtract the ability damage from the shield 
+		# Make health_damage 0
+		if shield >= damage:
+			shield = shield - damage
+			health_damage = 0
 		
+		# When the shield is smaller than the ability damage (shield break)
+		# Subtract the remaining shield from the ability damage to get health damage
+		else:
+			health_damage = damage - shield
+			shield = 0
+			shield_cover.hide()
+		shield_changed.emit()
 
-# Dragon List
+	if health_damage:
+		print("Cat takes %f damages." % health_damage)
+		take_damage(health_damage)
+		
+		
+		# Dragon List
 # Burn (from the Baby Dragon's Fire Breath)
 const BURN_DURATION: int = 3			# Number of the Cat's turns it lasts
 const BURN_TICK_DAMAGE: float = 20.0	# Chip damage at the start of each turn
@@ -574,28 +570,6 @@ func _resolve_burn() -> bool:
 	print("Cat takes %f burn damage." % BURN_TICK_DAMAGE)
 	take_damage(BURN_TICK_DAMAGE)
 	return true
-	var health_damage = damage	
-	
-	# When there is a shield
-	if shield > 0:
-		# When shield is greater or equal to than the ability damage,
-		# Subtract the ability damage from the shield 
-		# Make health_damage 0
-		if shield >= damage:
-			shield = shield - damage
-			health_damage = 0
-		
-		# When the shield is smaller than the ability damage (shield break)
-		# Subtract the remaining shield from the ability damage to get health damage
-		else:
-			health_damage = damage - shield
-			shield = 0
-			shield_cover.hide()
-		shield_changed.emit()
-
-	if health_damage:
-		print("Cat takes %f damages." % health_damage)
-		take_damage(health_damage)
 
 
 # Turn Block on or off, and tint the sprite so the player can see it
