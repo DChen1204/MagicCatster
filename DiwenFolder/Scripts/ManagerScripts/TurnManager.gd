@@ -56,7 +56,7 @@ func _step_index():
 
 # Manage the turn system
 func advance_queue():
-	
+	print("advance queue")
 	# Skip dead characters so they don't stall the queue
 	"""
 	var skipped = 0
