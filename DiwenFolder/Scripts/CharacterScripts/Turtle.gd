@@ -5,7 +5,7 @@ extends Character
 
 """
 Stats of the Turtle
-Base Attack = 150
+Base Attack = 200
 Base Defense = 500
 Base Health = 500
 Play Character = false
@@ -62,7 +62,7 @@ var crazy_diamond_current_turn: int = 0
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(150, 500, 500, false)
+	super.assign_stats(200, 500, 500, false)
 	super.set_character_name("Rock")
 
 	health_changed.emit()

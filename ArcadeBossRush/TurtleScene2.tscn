@@ -1,0 +1,690 @@
+[gd_scene format=3 uid="uid://dadnjsgfsal5r"]
+
+[ext_resource type="PackedScene" uid="uid://b0g65i3s7clm6" path="res://DiwenFolder/Scenes/ExitMenu.tscn" id="1_yb44a"]
+[ext_resource type="Script" uid="uid://dp4dyqlg1bfek" path="res://DiwenFolder/Scripts/CharacterScripts/Cat.gd" id="2_h12mk"]
+[ext_resource type="Texture2D" uid="uid://bwwsnugw7sv2h" path="res://BrookynArt/Magic_Catster_Sprite.png" id="3_r8424"]
+[ext_resource type="Script" uid="uid://cfrnv2u688ioq" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/HealthBar.gd" id="4_ab803"]
+[ext_resource type="Script" uid="uid://cqw0gi1hv8xd" path="res://DiwenFolder/Scripts/UIScripts/UIButtonScripts/CatSkillsButton.gd" id="5_3wnmj"]
+[ext_resource type="Script" uid="uid://rmqta1r33kom" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/SPDisplay.gd" id="6_r0gbc"]
+[ext_resource type="Script" uid="uid://c5qyujajafno8" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/SPBar.gd" id="7_ichsc"]
+[ext_resource type="Script" uid="uid://cedxbpqw165nr" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/HealthDisplay.gd" id="8_5h4ct"]
+[ext_resource type="AudioStream" uid="uid://dv2a1tefu34d6" path="res://BSmallAudio/lightAttack1.wav" id="9_cuu53"]
+[ext_resource type="AudioStream" uid="uid://dtbrxoxvox4p1" path="res://BSmallAudio/heavyAttack1.mp3" id="10_0xq3o"]
+[ext_resource type="AudioStream" uid="uid://dna2fher5k6x" path="res://BSmallAudio/sfx_heal1.wav" id="11_w2c7y"]
+[ext_resource type="AudioStream" uid="uid://dg7ij70o8aa4" path="res://BSmallAudio/sfx_heal2.wav" id="12_hlvhn"]
+[ext_resource type="AudioStream" uid="uid://dviiit2vrnk0p" path="res://BSmallAudio/sfx_block.wav" id="13_4xwkc"]
+[ext_resource type="Texture2D" uid="uid://c5itn0fbc7hf1" path="res://TempImages/GoldfishHealingTideIcon.jpg" id="14_tmvcf"]
+[ext_resource type="Script" uid="uid://cs5h6pu4tq0ti" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/Icons.gd" id="15_hbu24"]
+[ext_resource type="Texture2D" uid="uid://spamqhfd3f5" path="res://TempImages/alchemy_lab_blue_glow.png" id="16_xj84g"]
+[ext_resource type="Script" uid="uid://i8qsk8dfiahs" path="res://DiwenFolder/Scripts/ManagerScripts/TurnManager.gd" id="17_ygyug"]
+[ext_resource type="Script" uid="uid://b7f8qlcv787cv" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/TurnNumber.gd" id="18_35luo"]
+[ext_resource type="Script" uid="uid://qvf7cnwlciyr" path="res://ArcadeBossRush/ArcadeScripts/Turtle2.gd" id="19_5cdmm"]
+[ext_resource type="Script" uid="uid://bvnhvb5r30n2" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/ShieldDisplay.gd" id="20_25pif"]
+[ext_resource type="Texture2D" uid="uid://7vgevvjo4cfx" path="res://BrookynArt/Rock_ver.1.png" id="21_vfsyh"]
+[ext_resource type="Script" uid="uid://c42f4g7ui5vxg" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/ShieldBar.gd" id="22_5qx1w"]
+[ext_resource type="Texture2D" uid="uid://casnyt50lgl1t" path="res://TempImages/TurtleCrazyDiamondIcon.png" id="23_3t0ao"]
+[ext_resource type="Texture2D" uid="uid://bhjv01kwvdxaj" path="res://TempImages/TurtleStunIcon.png" id="24_34gt1"]
+[ext_resource type="Texture2D" uid="uid://dcv0slrwy6eff" path="res://TempImages/CatDustedIcon.png" id="25_ollr5"]
+[ext_resource type="Script" uid="uid://er3o6e5yc87x" path="res://DiwenFolder/Scripts/ObjectScripts/TurnLog.gd" id="26_xwb3y"]
+[ext_resource type="AudioStream" uid="uid://lola6yesy8bi" path="res://BSmallAudio/TestBattleMusic.wav" id="27_nga1s"]
+[ext_resource type="Script" uid="uid://bb8khp5mjwqbe" path="res://DiwenFolder/Scripts/UIScripts/GameOverDefeat.gd" id="28_i37n4"]
+[ext_resource type="AudioStream" uid="uid://bofmufwx3d1e1" path="res://BSmallAudio/TestVictoryMusic.wav" id="29_4mwce"]
+[ext_resource type="AudioStream" uid="uid://byqwc6df2j51n" path="res://BSmallAudio/TestDefeatMusic.wav" id="30_cfpgf"]
+[ext_resource type="Script" uid="uid://cnee6sgsvxtd1" path="res://DiwenFolder/Scripts/ManagerScripts/InventoryManager.gd" id="31_q1vhe"]
+[ext_resource type="Texture2D" uid="uid://d4p0q3r5avi3" path="res://TempImages/PotionIcon2.jpg" id="32_i31b2"]
+[ext_resource type="Script" uid="uid://ctdp18b1b50qh" path="res://DiwenFolder/Scripts/UIScripts/UIButtonScripts/PotionButton.gd" id="33_yq2gm"]
+[ext_resource type="Script" uid="uid://dwxpko2o7qocc" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/PotionBar.gd" id="34_dyexc"]
+[ext_resource type="PackedScene" uid="uid://tham7ji8np0c" path="res://attack_choice_popup.tscn" id="35_c1msi"]
+[ext_resource type="Script" uid="uid://dt70ijot2wppe" path="res://DiwenFolder/Scripts/ManagerScripts/PartyManager.gd" id="36_5jv6c"]
+[ext_resource type="Texture2D" uid="uid://bk8blwefqr11i" path="res://BrookynArt/Posideon_Sprite.png" id="37_i08mr"]
+[ext_resource type="Texture2D" uid="uid://bmmsnpaiv1v22" path="res://TempImages/CanarySprite2.jpg" id="38_m4440"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q2kye"]
+bg_color = Color(0.9647059, 0.07058824, 0.043137256, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xsruf"]
+bg_color = Color(0.3196685, 0.69887894, 0.29762772, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ac6d3"]
+bg_color = Color(0.8168608, 0.528142, 0.12982893, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y1nwd"]
+bg_color = Color(0.8168608, 0.528142, 0.12982893, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wdwy1"]
+bg_color = Color(0.8168608, 0.528142, 0.12982893, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twaol"]
+bg_color = Color(0.27986997, 0.6223677, 0.92484796, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ve06g"]
+bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m6a0m"]
+bg_color = Color(0.4045111, 0.40451118, 0.40451103, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ap38i"]
+bg_color = Color(0.23028189, 0.62517625, 0.9409401, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acss3"]
+bg_color = Color(0.45853055, 0.48683614, 0.583064, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ynu0"]
+bg_color = Color(0.41568628, 0.6784314, 0.34901962, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dm7pf"]
+bg_color = Color(0.49502134, 0.5171434, 0.59459734, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubpc5"]
+bg_color = Color(0.98039216, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5tq84"]
+bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvtii"]
+bg_color = Color(0.2123048, 0.21230489, 0.21230471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dxga"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f00t"]
+bg_color = Color(0.4, 0.6, 0.91764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqvke"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rndc"]
+bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcm55"]
+bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8l53p"]
+bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
+
+[node name="TurtleScene2" type="Node2D" unique_id=1341640545]
+
+[node name="ExitMenu" parent="." unique_id=800030418 instance=ExtResource("1_yb44a")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=921198973]
+
+[node name="BottomPanel" type="ColorRect" parent="." unique_id=1346790836]
+z_index = -1
+offset_left = -575.0
+offset_top = 176.0
+offset_right = 571.0
+offset_bottom = 323.0
+color = Color(0.43137255, 0.22352941, 0.43529412, 1)
+metadata/_edit_lock_ = true
+
+[node name="SkillLabel" type="RichTextLabel" parent="BottomPanel" unique_id=1998527528]
+layout_mode = 0
+offset_left = 823.0
+offset_top = 5.0
+offset_right = 986.0
+offset_bottom = 45.0
+theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/mono_font_size = 16
+text = "SKILLS"
+
+[node name="Separator" type="ColorRect" parent="BottomPanel" unique_id=1740146298]
+layout_mode = 0
+offset_left = 569.0
+offset_top = -1.0
+offset_right = 583.0
+offset_bottom = 149.0
+
+[node name="Cat" type="Node2D" parent="." unique_id=2021096576]
+z_index = 2
+script = ExtResource("2_h12mk")
+debug_attacks = Array[String](["hydro_purify"])
+
+[node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1528609748]
+position = Vector2(-218.00002, 1)
+scale = Vector2(0.17448555, 0.18338948)
+texture = ExtResource("3_r8424")
+
+[node name="CatHealthBar" type="ProgressBar" parent="Cat" unique_id=296650448 node_paths=PackedStringArray("character")]
+offset_left = -557.0
+offset_top = 193.0
+offset_right = -357.0
+offset_bottom = 233.0
+theme_override_styles/background = SubResource("StyleBoxFlat_q2kye")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xsruf")
+value = 100.0
+show_percentage = false
+script = ExtResource("4_ab803")
+character = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
+[node name="BlockButton" type="Button" parent="Cat" unique_id=1914667546 node_paths=PackedStringArray("attacker", "target")]
+offset_left = 36.0
+offset_top = 217.0
+offset_right = 161.0
+offset_bottom = 257.0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac6d3")
+text = "BLOCK "
+script = ExtResource("5_3wnmj")
+skill = 0
+attacker = NodePath("..")
+target = NodePath("..")
+
+[node name="PounceButton" type="Button" parent="Cat" unique_id=1089814010 node_paths=PackedStringArray("attacker", "target")]
+offset_left = 221.0
+offset_top = 217.0
+offset_right = 346.0
+offset_bottom = 257.0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_y1nwd")
+text = "POUNCE"
+script = ExtResource("5_3wnmj")
+attacker = NodePath("..")
+target = NodePath("../../Turtle2")
+
+[node name="UltButton" type="Button" parent="Cat" unique_id=544460930 node_paths=PackedStringArray("attacker", "target")]
+offset_left = 386.0
+offset_top = 217.0
+offset_right = 566.0
+offset_bottom = 257.0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_wdwy1")
+text = "ULTIMATE SCRATCH"
+script = ExtResource("5_3wnmj")
+skill = 2
+attacker = NodePath("..")
+target = NodePath("../../Turtle2")
+
+[node name="CleanseButton" type="Button" parent="Cat" unique_id=1107794141 node_paths=PackedStringArray("attacker", "target")]
+offset_left = 20.0
+offset_top = 272.0
+offset_right = 180.0
+offset_bottom = 312.0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_twaol")
+text = "HYDRO CLEANSE"
+script = ExtResource("5_3wnmj")
+skill = 3
+attacker = NodePath("..")
+target = NodePath("../../Turtle2")
+
+[node name="PurifyButton" type="Button" parent="Cat" unique_id=1522261311 node_paths=PackedStringArray("attacker", "target")]
+offset_left = 20.0
+offset_top = 272.0
+offset_right = 180.0
+offset_bottom = 312.0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_twaol")
+text = "HYDRO PURIFY"
+script = ExtResource("5_3wnmj")
+skill = 4
+attacker = NodePath("..")
+target = NodePath("../../Turtle2")
+
+[node name="CatNameLabel" type="RichTextLabel" parent="Cat" unique_id=1330986116]
+offset_left = -315.0
+offset_top = 116.0
+offset_right = -153.0
+offset_bottom = 163.0
+theme_override_font_sizes/normal_font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ve06g")
+text = "Catster"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CatSPDisplay" type="RichTextLabel" parent="Cat" unique_id=1139007941 node_paths=PackedStringArray("target")]
+z_index = 1
+offset_left = -323.0
+offset_top = 198.0
+offset_right = -82.0
+offset_bottom = 238.0
+theme_override_font_sizes/normal_font_size = 20
+text = "Character SP"
+script = ExtResource("6_r0gbc")
+target = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
+[node name="CatSPBar" type="ProgressBar" parent="Cat" unique_id=1096410314 node_paths=PackedStringArray("character")]
+offset_left = -331.0
+offset_top = 193.0
+offset_right = -131.0
+offset_bottom = 233.0
+theme_override_styles/background = SubResource("StyleBoxFlat_m6a0m")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ap38i")
+value = 100.0
+show_percentage = false
+script = ExtResource("7_ichsc")
+character = NodePath("..")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="CatHealthDisplay" type="RichTextLabel" parent="Cat" unique_id=1201772986 node_paths=PackedStringArray("target")]
+offset_left = -550.0
+offset_top = 198.0
+offset_right = -340.0
+offset_bottom = 238.0
+theme_override_font_sizes/normal_font_size = 20
+text = "Character HP"
+script = ExtResource("8_5h4ct")
+target = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
+[node name="sfx_basicAttack1" type="AudioStreamPlayer" parent="Cat" unique_id=1557120559]
+stream = ExtResource("9_cuu53")
+
+[node name="sfx_basicAttack2" type="AudioStreamPlayer" parent="Cat" unique_id=345203723]
+stream = ExtResource("10_0xq3o")
+
+[node name="sfx_heal1" type="AudioStreamPlayer" parent="Cat" unique_id=1743888332]
+stream = ExtResource("11_w2c7y")
+
+[node name="sfx_heal2" type="AudioStreamPlayer" parent="Cat" unique_id=693068880]
+stream = ExtResource("12_hlvhn")
+
+[node name="sfx_pounce" type="AudioStreamPlayer" parent="Cat" unique_id=1642342567]
+stream = ExtResource("9_cuu53")
+
+[node name="sfx_ult_scratch" type="AudioStreamPlayer" parent="Cat" unique_id=1362152323]
+stream = ExtResource("10_0xq3o")
+
+[node name="sfx_block" type="AudioStreamPlayer" parent="Cat" unique_id=1443460226]
+stream = ExtResource("13_4xwkc")
+
+[node name="CatCleanseIcon" type="TextureRect" parent="Cat" unique_id=569280725 node_paths=PackedStringArray("target")]
+offset_left = -556.0
+offset_top = 254.0
+offset_right = -501.0
+offset_bottom = 307.0
+texture = ExtResource("14_tmvcf")
+expand_mode = 1
+script = ExtResource("15_hbu24")
+target = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
+[node name="CatSPDisplay2" type="RichTextLabel" parent="Cat" unique_id=332771175]
+z_index = 1
+offset_left = -120.0
+offset_top = 200.0
+offset_right = -5.0
+offset_bottom = 230.0
+theme_override_font_sizes/normal_font_size = 15
+text = "20 SP per turn"
+
+[node name="Background" type="Node2D" parent="." unique_id=1396674784]
+z_index = -2
+metadata/_edit_lock_ = true
+
+[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=497961169]
+z_index = -2
+position = Vector2(-2, -2)
+scale = Vector2(0.89453125, 1)
+texture = ExtResource("16_xj84g")
+metadata/_edit_lock_ = true
+
+[node name="TurnManager" type="Node" parent="." unique_id=1220535795]
+script = ExtResource("17_ygyug")
+
+[node name="Turn Number" type="RichTextLabel" parent="TurnManager" unique_id=1048462498 node_paths=PackedStringArray("turn_manager")]
+offset_left = -539.0
+offset_top = -291.0
+offset_right = -416.0
+offset_bottom = -241.0
+theme_override_font_sizes/normal_font_size = 30
+text = "Turn 0"
+script = ExtResource("18_35luo")
+turn_manager = NodePath("..")
+
+[node name="Turtle2" type="Node2D" parent="." unique_id=997118019]
+script = ExtResource("19_5cdmm")
+
+[node name="TurtleShieldDisplay" type="RichTextLabel" parent="Turtle2" unique_id=669968016 node_paths=PackedStringArray("target")]
+z_index = 2
+offset_left = 299.0
+offset_top = 29.0
+offset_right = 551.0
+offset_bottom = 64.0
+theme_override_font_sizes/normal_font_size = 20
+text = "Shield: 100/100"
+script = ExtResource("20_25pif")
+target = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
+[node name="TurtleSprite" type="Sprite2D" parent="Turtle2" unique_id=825765740]
+position = Vector2(155.00002, 1)
+scale = Vector2(0.23439106, 0.25226194)
+texture = ExtResource("21_vfsyh")
+
+[node name="TurtleShieldBar" type="ProgressBar" parent="Turtle2" unique_id=1826437061 node_paths=PackedStringArray("character")]
+z_index = 1
+offset_left = 292.0
+offset_top = 25.0
+offset_right = 522.0
+offset_bottom = 65.0
+theme_override_styles/background = SubResource("StyleBoxFlat_acss3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0ynu0")
+value = 100.0
+show_percentage = false
+script = ExtResource("22_5qx1w")
+character = NodePath("..")
+
+[node name="TurtleHealthBar" type="ProgressBar" parent="Turtle2" unique_id=1329554305 node_paths=PackedStringArray("character")]
+offset_left = 293.0
+offset_top = -36.0
+offset_right = 523.0
+offset_bottom = 4.0
+theme_override_styles/background = SubResource("StyleBoxFlat_dm7pf")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ubpc5")
+max_value = 50.0
+value = 50.0
+show_percentage = false
+script = ExtResource("4_ab803")
+character = NodePath("..")
+
+[node name="TurtleNameLabel" type="RichTextLabel" parent="Turtle2" unique_id=1519212105]
+offset_left = 85.0
+offset_top = 116.0
+offset_right = 247.0
+offset_bottom = 163.0
+theme_override_font_sizes/normal_font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_5tq84")
+text = "Rock"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TurtleHealthDisplay" type="RichTextLabel" parent="Turtle2" unique_id=668246095 node_paths=PackedStringArray("target")]
+offset_left = 299.0
+offset_top = -29.0
+offset_right = 589.0
+offset_bottom = 11.0
+theme_override_font_sizes/normal_font_size = 20
+text = "Health: 100/100"
+script = ExtResource("8_5h4ct")
+target = NodePath("..")
+
+[node name="sfx_basicAttack2" type="AudioStreamPlayer" parent="Turtle2" unique_id=612572846]
+stream = ExtResource("10_0xq3o")
+
+[node name="TurtleCrazyDiamondIcon" type="TextureRect" parent="Turtle2" unique_id=1171220417 node_paths=PackedStringArray("target")]
+offset_left = 294.0
+offset_top = 73.0
+offset_right = 337.0
+offset_bottom = 117.0
+texture = ExtResource("23_3t0ao")
+expand_mode = 1
+script = ExtResource("15_hbu24")
+icon = 3
+target = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
+[node name="TurtleStunIcon" type="TextureRect" parent="Turtle2" unique_id=641627396 node_paths=PackedStringArray("target")]
+offset_left = 292.0
+offset_top = -98.0
+offset_right = 346.0
+offset_bottom = -46.0
+texture = ExtResource("24_34gt1")
+expand_mode = 1
+script = ExtResource("15_hbu24")
+icon = 4
+target = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
+[node name="TurtleDustIcon" type="TextureRect" parent="Turtle2" unique_id=333835768 node_paths=PackedStringArray("target")]
+offset_left = -474.0
+offset_top = 256.0
+offset_right = -414.0
+offset_bottom = 308.0
+texture = ExtResource("25_ollr5")
+expand_mode = 1
+script = ExtResource("15_hbu24")
+icon = 5
+target = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
+[node name="TurtleShieldCover" type="ColorRect" parent="Turtle2" unique_id=2122142138]
+visible = false
+offset_left = 62.0
+offset_top = -129.0
+offset_right = 275.0
+offset_bottom = 104.0
+color = Color(1, 0.79607844, 0.16078432, 0.3764706)
+
+[node name="TurnLog" type="RichTextLabel" parent="." unique_id=1420293552]
+offset_left = -414.0
+offset_top = -322.0
+offset_right = 316.0
+offset_bottom = -142.0
+theme_override_font_sizes/normal_font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_jvtii")
+text = "Baby don't hurt me!"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("26_xwb3y")
+
+[node name="Test_BattleMusic" type="AudioStreamPlayer" parent="." unique_id=1105500636]
+stream = ExtResource("27_nga1s")
+volume_db = -6.0
+autoplay = true
+
+[node name="GameOverDefeat" type="Control" parent="." unique_id=1886236834 node_paths=PackedStringArray("battle_music")]
+visible = false
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -226.0
+offset_top = -101.0
+offset_right = 224.0
+offset_bottom = 99.0
+script = ExtResource("28_i37n4")
+battle_music = NodePath("../Test_BattleMusic")
+
+[node name="VictoryMusic" type="AudioStreamPlayer" parent="GameOverDefeat" unique_id=1668379408]
+stream = ExtResource("29_4mwce")
+volume_db = -10.0
+
+[node name="DefeatMusic" type="AudioStreamPlayer" parent="GameOverDefeat" unique_id=227899786]
+stream = ExtResource("30_cfpgf")
+volume_db = -18.086
+
+[node name="VictoryText" type="RichTextLabel" parent="GameOverDefeat" unique_id=1183126620]
+z_index = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -193.0
+offset_top = 15.0
+offset_right = 195.0
+offset_bottom = 145.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.40977117, 0.81065845, 0.957442, 1)
+theme_override_font_sizes/normal_font_size = 40
+text = "Catster's journey has ended! "
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="GameOverDefeat" unique_id=2056749646]
+layout_mode = 0
+offset_right = 450.0
+offset_bottom = 200.0
+color = Color(0.9056048, 0.8871768, 0.9319379, 1)
+
+[node name="RestartButton" type="Button" parent="GameOverDefeat" unique_id=1463593643]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -49.0
+offset_top = -54.0
+offset_right = 56.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Retry Level"
+
+[node name="InventoryManager" type="Node" parent="." unique_id=1827509788]
+script = ExtResource("31_q1vhe")
+
+[node name="PotionButton" type="TextureButton" parent="InventoryManager" unique_id=1065276396]
+offset_left = -331.0
+offset_top = 247.0
+offset_right = -259.0
+offset_bottom = 317.0
+texture_normal = ExtResource("32_i31b2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("33_yq2gm")
+
+[node name="PotionBar" type="ProgressBar" parent="InventoryManager" unique_id=826496072]
+offset_left = -252.0
+offset_top = 246.0
+offset_right = -240.0
+offset_bottom = 318.0
+theme_override_styles/background = SubResource("StyleBoxFlat_7dxga")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8f00t")
+value = 50.0
+fill_mode = 3
+show_percentage = false
+script = ExtResource("34_dyexc")
+
+[node name="AttackChoicePopup" parent="." unique_id=5521783 instance=ExtResource("35_c1msi")]
+visible = false
+next_scene = "uid://d21j0cfw1qel7"
+
+[node name="PartySystem" type="Node" parent="." unique_id=716607264]
+script = ExtResource("36_5jv6c")
+
+[node name="PartyLabel" type="RichTextLabel" parent="PartySystem" unique_id=2100454376]
+offset_left = -566.0
+offset_top = -126.0
+offset_right = -353.0
+offset_bottom = -91.0
+theme_override_font_sizes/normal_font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_xqvke")
+text = "Adventure Party"
+horizontal_alignment = 1
+
+[node name="GoldfishPortrait" type="TextureRect" parent="PartySystem" unique_id=32596215]
+offset_left = -571.0
+offset_top = -96.0
+offset_right = -475.0
+texture = ExtResource("37_i08mr")
+expand_mode = 1
+
+[node name="GoldfishNameLabel" type="RichTextLabel" parent="PartySystem/GoldfishPortrait" unique_id=563414880]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.562
+anchor_top = 0.615
+anchor_right = 1.562
+anchor_bottom = 0.615
+offset_left = -54.951996
+offset_top = -16.04
+offset_right = 55.048004
+offset_bottom = 15.959999
+theme_override_font_sizes/normal_font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rndc")
+text = "Poseidon"
+horizontal_alignment = 1
+
+[node name="Background" type="ColorRect" parent="PartySystem/GoldfishPortrait" unique_id=1117823447]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.573
+anchor_right = 0.5
+anchor_bottom = 0.573
+offset_left = -40.0
+offset_top = -38.008003
+offset_right = 43.0
+offset_bottom = 37.991997
+
+[node name="TurtlePortrait" type="TextureRect" parent="PartySystem" unique_id=1494286505]
+offset_left = -562.0
+offset_top = -10.0
+offset_right = -476.0
+offset_bottom = 78.0
+texture = ExtResource("21_vfsyh")
+expand_mode = 1
+
+[node name="TurtleNameLabel" type="RichTextLabel" parent="PartySystem/TurtlePortrait" unique_id=1622013633]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.6860001
+anchor_top = 0.56200004
+anchor_right = 1.6860001
+anchor_bottom = 0.56200004
+offset_left = -55.996002
+offset_top = -16.456001
+offset_right = 56.003998
+offset_bottom = 16.543999
+theme_override_font_sizes/normal_font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_mcm55")
+text = "Rock"
+horizontal_alignment = 1
+
+[node name="Background" type="ColorRect" parent="PartySystem/TurtlePortrait" unique_id=407615889]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.573
+anchor_right = 0.5
+anchor_bottom = 0.573
+offset_left = -43.0
+offset_top = -35.424
+offset_right = 40.0
+offset_bottom = 36.575993
+
+[node name="CanaryPortrait" type="TextureRect" parent="PartySystem" unique_id=2111660661]
+offset_left = -561.0
+offset_top = 86.0
+offset_right = -478.0
+offset_bottom = 151.0
+texture = ExtResource("38_m4440")
+expand_mode = 1
+
+[node name="CanaryNameLabel" type="RichTextLabel" parent="PartySystem/CanaryPortrait" unique_id=428409416]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.7530001
+anchor_top = 0.523
+anchor_right = 1.7530001
+anchor_bottom = 0.523
+offset_left = -56.49901
+offset_top = -14.994999
+offset_right = 56.50099
+offset_bottom = 15.005001
+theme_override_font_sizes/normal_font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_8l53p")
+text = "Turbina"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GoldfishCombatPic" type="TextureRect" parent="PartySystem" unique_id=98474328]
+visible = false
+offset_left = -94.0
+offset_top = -89.0
+offset_right = 52.0
+offset_bottom = 60.0
+texture = ExtResource("37_i08mr")
+expand_mode = 1
+
+[node name="TurtleCombatPic" type="TextureRect" parent="PartySystem" unique_id=1247283203]
+visible = false
+offset_left = -81.0
+offset_top = -66.0
+offset_right = 48.0
+offset_bottom = 58.0
+texture = ExtResource("21_vfsyh")
+expand_mode = 1
+
+[node name="CanaryCombatPic" type="TextureRect" parent="PartySystem" unique_id=860768564]
+visible = false
+offset_left = -71.0
+offset_top = -44.0
+offset_right = 40.0
+offset_bottom = 50.0
+texture = ExtResource("38_m4440")
+expand_mode = 1
