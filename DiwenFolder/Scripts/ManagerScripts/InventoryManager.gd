@@ -35,6 +35,7 @@ func consume_potion():
 		potion_bar.on_potion_count_changed()
 	else:
 		potion_button.press_flash_red()
+	potion_button._on_mouse_exited()
 		
 	
 # Add items to the inventory
