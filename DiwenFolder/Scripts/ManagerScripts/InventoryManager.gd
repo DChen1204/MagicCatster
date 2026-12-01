@@ -5,6 +5,8 @@ extends Node
 var inventory: Dictionary[String, int]
 
 @onready var potion_button = get_node("PotionButton")
+@onready var potion_bar = get_node("PotionBar")
+
 const SP_POTION_RESTORE_AMOUNT: int = 30
 
 func _ready() -> void:
@@ -17,10 +19,12 @@ func _ready() -> void:
 	add_to_inventory("SP_potion", 0)
 	inventory["SP_potion"] =  GameManager.sp_potion_on_record
 	potion_button.update_tooltip()
+	potion_bar.on_potion_count_changed()
 	
 func reset():
 	inventory["SP_potion"] =  GameManager.sp_potion_on_record
 	potion_button.update_tooltip()
+	potion_bar.on_potion_count_changed()
 
 # Handle potion consumption
 func consume_potion():
@@ -28,8 +32,10 @@ func consume_potion():
 		remove_from_inventory("SP_potion", 1)
 		GameManager.player.restore_sp(SP_POTION_RESTORE_AMOUNT)
 		potion_button.press_flash_blue()
+		potion_bar.on_potion_count_changed()
 	else:
 		potion_button.press_flash_red()
+	potion_button._on_mouse_exited()
 		
 	
 # Add items to the inventory

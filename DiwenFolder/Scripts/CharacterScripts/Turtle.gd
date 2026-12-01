@@ -35,12 +35,14 @@ var stunned: bool = false
 # Sprite variables
 @onready var sprite: Sprite2D = $TurtleSprite
 var original_modulate: Color
+var tex_normal = preload("res://BrookynArt/Rock_ver.1.png")
+var tex_shield = preload("res://BrookynArt/Rock_ver.2.png")
 
 # UI elements
 @onready var crazy_diamond_icon = get_node("TurtleCrazyDiamondIcon")
 @onready var stun_icon = get_node("TurtleStunIcon")
 @onready var dust_icon = get_node("TurtleDustIcon")
-@onready var shield_cover = get_node("TurtleShieldCover")
+#@onready var shield_cover = get_node("TurtleShieldCover")
 var shield_modulate: Color
 @onready var shield_bar = get_node("TurtleShieldBar")
 @onready var shield_display = get_node("TurtleShieldDisplay")
@@ -74,7 +76,7 @@ func _ready():
 	# Dim itself
 	sprite.modulate = Color(0.5, 0.5, 0.5) 
 	original_modulate = sprite.modulate
-	shield_modulate = shield_cover.modulate
+	#shield_modulate = shield_cover.modulate
 	
 	# Hide icons and UI
 	crazy_diamond_icon.update_tooltip()
@@ -83,9 +85,11 @@ func _ready():
 	stun_icon.hide()
 	dust_icon.update_tooltip()
 	dust_icon.hide()
-	shield_cover.hide()
+	#shield_cover.hide()
 	shield_bar.hide()
 	shield_display.hide()
+	sprite.texture = tex_normal
+	sprite.rotation_degrees = 0
 	
 	# Register itself with GameManager
 	GameManager.register_enemy(self)
@@ -109,6 +113,8 @@ func reset():
 	player_dusted_duration = 0
 	crazy_diamond_used = false
 	crazy_diamond_current_turn = 0
+	sprite.texture = tex_normal
+	sprite.rotation_degrees = 0
 	
 
 # Play its turn
@@ -184,11 +190,12 @@ func turtle_crazy_diamond():
 	GameManager.turn_log.animate("Rock used Crazy Diamond! It has retreated to its shell.", 1.5)
 	shield = max_shield
 	shield_changed.emit()
+	sprite.texture = tex_shield
 	player_dusted = false
 	dust_icon.hide()
 	crazy_diamond_used = true
 	crazy_diamond_icon.show()
-	shield_cover.show()
+	#shield_cover.show()
 	shield_bar.show()
 	shield_display.show()
 	
@@ -238,15 +245,16 @@ func turtle_stunned():
 		GameManager.turn_log.animate("Rock is recovering from the stun.", 1.0)
 		stunned = false
 		stun_icon.hide()
+		sprite.rotation_degrees = 0
 		
 # Shield flash effect
-func shield_flash():
+#func shield_flash():
 	# Flashes
-	for i in 2:
-		shield_cover.modulate = Color(3, 3, 3)
-		await get_tree().create_timer(0.1).timeout
-		shield_cover.modulate = shield_modulate
-		await get_tree().create_timer(0.1).timeout
+#	for i in 2:
+#		shield_cover.modulate = Color(3, 3, 3)
+#		await get_tree().create_timer(0.1).timeout
+#		shield_cover.modulate = shield_modulate
+#		await get_tree().create_timer(0.1).timeout
 	
 # Got hit special affect
 func got_hit_effect():
@@ -287,7 +295,7 @@ func got_cat_pounce(attacker: Character, dmg_percentage: float):
 		if shield >= combined_damage:
 			shield = shield - combined_damage
 			health_damage = 0
-			shield_flash()
+			#shield_flash()
 		
 		# When the shield is smaller than the combined damage (shield break)
 		# Subtract the shield damage from the shield (clamped)
@@ -300,7 +308,9 @@ func got_cat_pounce(attacker: Character, dmg_percentage: float):
 			stunned = true
 			crazy_diamond_icon.hide()
 			stun_icon.show()
-			shield_cover.hide()
+			sprite.rotation_degrees = 180
+			sprite.texture = tex_normal
+			#shield_cover.hide()
 		shield_changed.emit()
 
 	# Calculate health loss
@@ -323,7 +333,7 @@ func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 		if shield >= ability_damage:
 			shield = shield - ability_damage
 			health_damage = 0
-			shield_flash()
+			#shield_flash()
 		
 		# When the shield is smaller than the ability damage (shield break)
 		# Subtract the remaining shield from the ability damage to get health damage
@@ -333,7 +343,9 @@ func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 			stunned = true
 			crazy_diamond_icon.hide()
 			stun_icon.show()
-			shield_cover.hide()
+			sprite.rotation_degrees = 180
+			sprite.texture = tex_normal
+			#shield_cover.hide()
 		shield_changed.emit()
 
 	# Calculate health loss

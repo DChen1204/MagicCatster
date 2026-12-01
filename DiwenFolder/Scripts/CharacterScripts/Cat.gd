@@ -211,6 +211,7 @@ func play_turn():
 	
 	# Undim when it is its turn
 	sprite.modulate = Color(1, 1, 1,) 
+	GameManager.party_manager.undim_party()
 	
 	# Default text while the player picks an action
 	await get_tree().create_timer(0.5).timeout
@@ -289,6 +290,7 @@ func play_turn():
 	# Dim itself after its turn
 	await get_tree().create_timer(1.0).timeout
 	sprite.modulate = Color(0.5, 0.5, 0.5)
+	GameManager.party_manager.dim_party()
 	
 	
 # Skill Lists
@@ -334,29 +336,33 @@ func cat_hydro_cleanse():
 	await get_tree().create_timer(0.5).timeout
 	hydro_cleanse_on = true
 	super.heal(HYDRO_CLEANSE_AMOUNT)
+	GameManager.party_manager.shake_goldfish()
+	hydro_cleanse_button.disabled = true
 	hydro_cleanse_current_turn = 1
 	hydro_cleanse_on_cooldown = true
 	print("Cat used hydro cleanse.")
 	GameManager.turn_log.animate("Catster called Poseidon for Hydro Cleanse.", 1.0)
 	_play_sfx(sfx_heal2)
 	await get_tree().create_timer(2.0).timeout
-	hydro_cleanse_button.disabled = true
 	cleanse_icon.show()
 	cleanse_icon.update_tooltip()
-	_end_action()
+	GameManager.party_manager.call_goldfish()
+	#_end_action()
 	
 func cat_hydro_purify():
 	if hydro_purify_on_cooldown:
 		return
 	await get_tree().create_timer(0.5).timeout
 	super.heal(HYDRO_PURIFY_AMOUNT)
+	GameManager.party_manager.shake_goldfish()
+	hydro_purify_button.disabled = true
 	hydro_purify_on_cooldown = true
 	print("Cat used hydro purify.")
 	GameManager.turn_log.animate("Catster called Poseidon for Hydro Purify.", 1.0)
 	_play_sfx(sfx_heal1)
 	await get_tree().create_timer(2.0).timeout
-	hydro_purify_button.disabled = true
-	_end_action()
+	GameManager.party_manager.call_goldfish()
+	#_end_action()
 	
 func cat_earth_shield():
 	if earth_shield_on_cooldown:
@@ -366,14 +372,16 @@ func cat_earth_shield():
 	GameManager.turn_log.animate("Catster called Rock for Earth Shield.", 1.0)
 	shield = max_shield * EARTH_SHIELD_PERCENTAGE
 	shield = clampf(shield, shield, max_shield)
+	earth_shield_button.disabled = true
+	GameManager.party_manager.shake_turtle()
 	shield_changed.emit()
 	shield_bar.show()
 	shield_display.show()
 	shield_cover.show()
 	earth_shield_on_cooldown = true
-	earth_shield_button.disabled = true
 	await get_tree().create_timer(2.0).timeout
-	_end_action()
+	GameManager.party_manager.call_turtle()
+	#_end_action()
 	
 func cat_earth_dust():
 	if earth_dust_on_cooldown:
@@ -386,10 +394,12 @@ func cat_earth_dust():
 	earth_dust_on_cooldown = true
 	earth_dust_button.disabled = true
 	GameManager.enemy.got_cat_earth_dust(self, EARTH_DUST_DAMAGE)
+	GameManager.party_manager.shake_turtle()
 	dust_icon.show()
 	dust_icon.update_tooltip()
 	await get_tree().create_timer(2.0).timeout
-	_end_action()
+	GameManager.party_manager.call_turtle()
+	#_end_action()
 	
 	
 # Hover text for the skill buttons
@@ -402,13 +412,13 @@ func get_skill_tooltip(skill_name: String) -> String:
 		"ult":
 			return "Cost: %d SP\nPower: %d\nA devastating scratch with big damage.\nCan also cancel multi-turn healing" % [ULT_SCRATCH_COST, ULT_SCRATCH_POWER]
 		"cleanse":
-			return "Cooldown: %d turns.\nHeal %d HP over %d turns.\n Nonstacking." % [HYDRO_CLEANSE_COOLDOWN, HYDRO_CLEANSE_AMOUNT, HYDRO_CLEANSE_TURN]
+			return "Cooldown: %d turns.\nCall Poseidon to heal %d HP over %d turns.\n Nonstacking." % [HYDRO_CLEANSE_COOLDOWN, HYDRO_CLEANSE_AMOUNT, HYDRO_CLEANSE_TURN]
 		"purify":
-			return "Cooldown: %d turns.\nHeal %d HP." % [HYDRO_PURIFY_COOLDOWN, HYDRO_PURIFY_AMOUNT]
+			return "Cooldown: %d turns.\nCall Poseidon to heal %d HP." % [HYDRO_PURIFY_COOLDOWN, HYDRO_PURIFY_AMOUNT]
 		"shield":
-			return "Cooldown: %d turns.\nGain a %d HP Shield." % [EARTH_SHIELD_COOLDOWN, EARTH_SHIELD_PERCENTAGE * max_shield]
+			return "Cooldown: %d turns.\nCall Rock to create a %d HP Shield." % [EARTH_SHIELD_COOLDOWN, EARTH_SHIELD_PERCENTAGE * max_shield]
 		"dust":
-			return "Cooldown: %d turns.\nDeal %d power damage to the enemy per turn for %d turns." % [EARTH_DUST_COOLDOWN, EARTH_DUST_DAMAGE, EARTH_DUST_DURATION]
+			return "Cooldown: %d turns.\nCall Rock to deal %d power damage per turn for %d turns." % [EARTH_DUST_COOLDOWN, EARTH_DUST_DAMAGE, EARTH_DUST_DURATION]
 	return ""
 	
 # Tooltips for icons
@@ -458,6 +468,7 @@ func cat_resolve_countdowns():
 			hydro_cleanse_countdown = HYDRO_CLEANSE_COOLDOWN
 			hydro_cleanse_button.disabled = false
 			cleanse_icon.hide()
+			GameManager.party_manager.call_goldfish()
 	
 	if hydro_purify and hydro_purify_on_cooldown:
 		hydro_purify_countdown -= 1
@@ -465,6 +476,7 @@ func cat_resolve_countdowns():
 			hydro_purify_on_cooldown = false
 			hydro_purify_countdown = HYDRO_PURIFY_COOLDOWN
 			hydro_purify_button.disabled = false
+			GameManager.party_manager.call_goldfish()
 			
 	if earth_shield_unlocked and earth_shield_on_cooldown:
 		earth_shield_countdown -= 1
@@ -472,6 +484,7 @@ func cat_resolve_countdowns():
 			earth_shield_on_cooldown = false
 			earth_shield_countdown = EARTH_SHIELD_COOLDOWN
 			earth_shield_button.disabled = false
+			GameManager.party_manager.call_turtle()
 			
 	if earth_dust_unlocked and earth_dust_on_cooldown:
 		earth_dust_countdown -= 1
@@ -479,6 +492,7 @@ func cat_resolve_countdowns():
 			earth_dust_on_cooldown = false
 			earth_dust_countdown = EARTH_DUST_COOLDOWN
 			earth_dust_button.disabled = false
+			GameManager.party_manager.call_turtle()
 			
 
 # Turtle list

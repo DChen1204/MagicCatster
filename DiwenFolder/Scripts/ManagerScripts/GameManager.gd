@@ -12,6 +12,8 @@ var turn_log: Node
 # the inventory manager
 var inventory_manager: Node
 var sp_potion_on_record: int = 10
+# the party manager
+var party_manager: Node
 
 # The characters
 # var players: Array[Node] = []
@@ -48,13 +50,16 @@ func register_turn_log(l: Node):
 func register_inventory_manager(i: Node):
 	inventory_manager = i
 	_try_start()
+func register_party_manager(p: Node):
+	party_manager = p
+	_try_start()
 	
 # Start game once every object is registered
 # Every player is registered before the tunr queue is built
 func _try_start():
 	if _start_queued:
 		return
-	if turn_manager and turn_log and game_over_music and inventory_manager and player and enemy:
+	if turn_manager and turn_log and game_over_music and inventory_manager and party_manager and player and enemy:
 		_start_queued = true
 		call_deferred("_start_game")
 		
@@ -79,6 +84,7 @@ func reset_game():
 	turn_manager.reset()
 	turn_log.reset()
 	inventory_manager.reset()
+	party_manager.reset()
 	
 	# Choices that carry over between fights
 var chosen_attack: String = ""
@@ -92,6 +98,8 @@ func clear_battle_state():
 	game_over_music = null
 	turn_log = null
 	_start_queued = false
+	inventory_manager = null
+	party_manager = null
 
 # Use this instead of calling change_scene_to_file directly
 func go_to_scene(path: String):
