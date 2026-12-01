@@ -101,6 +101,7 @@ func reset():
 func play_turn():
 	# Undim when it is its turn
 	sprite.modulate = Color(1, 1, 1) 
+	print("Canary play turn.")
 	
 	# Pause for some time to pretend thinking
 	GameManager.turn_log.animate("Turbina is preparing to attack...", 1.0)

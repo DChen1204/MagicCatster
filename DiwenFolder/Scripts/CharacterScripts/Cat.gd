@@ -213,34 +213,22 @@ func play_turn():
 	sprite.modulate = Color(1, 1, 1,) 
 	GameManager.party_manager.undim_party()
 	
-	# Default text while the player picks an action
-	await get_tree().create_timer(0.5).timeout
-	# Burn hurts at the start of the turn
-	if _resolve_burn():
-		GameManager.turn_log.animate("The burn scorches Catster! (-%d HP)" % BURN_TICK_DAMAGE, 1.0)
-		if is_dead:
-			return  # the burn finished her off, the turn manager stops on its own
-	else:
-		GameManager.turn_log.animate("Catster prepares her next move", 1.0)
-
-	has_acted = false
-	# Block from the last turn wears off
-	_set_blocking(false)
-	# Refills SP every turn 
-	restore_sp(SP_RECOVER_RATE)
-	
-	# Enable buttons
-	disable_buttons(false)
-	
-	# Resolve Goldfish Water Cleanse
-	if hydro_cleanse_on:
-		cat_resolve_hydro_cleanse()
 	if skip_next_turn:
 		await get_tree().create_timer(1.0).timeout
 		GameManager.turn_log.animate("Catster lost her balance! Her turn is skipped.", 1.0)
 		await get_tree().create_timer(2.0).timeout
 		skip_next_turn = false
 	else:
+		# Default text while the player picks an action
+		await get_tree().create_timer(0.5).timeout
+		# Burn hurts at the start of the turn
+		if _resolve_burn():
+			GameManager.turn_log.animate("The burn scorches Catster! (-%d HP)" % BURN_TICK_DAMAGE, 1.0)
+			if is_dead:
+				return  # the burn finished her off, the turn manager stops on its own
+		else:
+			GameManager.turn_log.animate("Catster prepares her next move", 1.0)
+
 		# Default text while the player picks an action
 		await get_tree().create_timer(0.5).timeout
 		GameManager.turn_log.animate("Catster prepares her next move.", 0.5)
@@ -258,30 +246,19 @@ func play_turn():
 		if hydro_cleanse_on:
 			cat_resolve_hydro_cleanse()
 			
-	# The turn ends as soon as the one action finishes
-	await action_finished
-	
-	# The burn's attack penalty ends after its last turn
-	if is_burned and burn_turns_left == 0:
-		is_burned = false
-		attack = base_attack
-	
-	# disable buttons
-	disable_buttons(true)
-	# Resolve Turtle Dust
-	if earth_dust_on:
-		cat_resolve_earth_dust()
-		
-	# resolve companion ability countdowns
-	cat_resolve_countdowns()
-	
-	# Update icon tooltips
-	if cleanse_icon != null:
-		cleanse_icon.update_tooltip()
-	if dust_icon != null:
-		dust_icon.update_tooltip()
+		# Resolve Turtle Dust
+		if earth_dust_on:
+			cat_resolve_earth_dust()
 			
-
+		# resolve companion ability countdowns
+		cat_resolve_countdowns()
+		
+		# Update icon tooltips
+		if cleanse_icon != null:
+			cleanse_icon.update_tooltip()
+		if dust_icon != null:
+			dust_icon.update_tooltip()
+				
 		await action_finished
 		
 		# disable buttons
