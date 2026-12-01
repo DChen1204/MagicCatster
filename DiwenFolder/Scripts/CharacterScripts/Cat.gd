@@ -20,9 +20,9 @@ Max SP = 100
 Character Name = Catster
 """
 
-# Playtesting only: abilities to unlock when a scene is run directly (F6).
-# Example: hydro_cleanse, hydro_purify. Ignored in exported builds and in a normal playthrough.
-@export var debug_attacks: Array[String] = []
+# Playtesting only: tick the abilities to unlock when a scene is run directly.
+# Ignored in a normal playthrough (the popup choice is used) and in exported builds.
+@export_flags("hydro_cleanse", "hydro_purify", "earth_shield", "earth_dust") var debug_attacks: int = 0
 
 # Skill tuning. Base Power is multiplied by POWER_SCALE to get
 # the damage multiplier (50 -> 5.0)
@@ -607,23 +607,39 @@ func restore_sp(amount: int):
 	
 # Read and add chosen attack(s)
 func add_chosen_attack():
-	var unlocked: Array = []
+	# A real playthrough: the popup picked exactly one
+	# hydro_cleanse / hydro_purify
 	if !GameManager.chosen_attack.is_empty():
-		unlocked.append(GameManager.chosen_attack)
+		_unlock_attack(GameManager.chosen_attack)
 	elif OS.is_debug_build():
-		unlocked.append_array(debug_attacks)   # nothing was picked, so we're playtesting
+		if debug_attacks & 1:
+			_unlock_attack("hydro_cleanse")
+		if debug_attacks & 2:
+			_unlock_attack("hydro_purify")
 	
-	for attack_name in unlocked:
-		print("Adding attack %s." % attack_name)
-		match attack_name:
-			"hydro_cleanse":
-				hydro_cleanse = true
-			"hydro_purify":
-				hydro_purify = true
-			"earth_shield":
-				earth_shield_unlocked = true
-			"earth_dust":
-				earth_dust_unlocked = true
+	# earth_shield / earth_dust
+	if !GameManager.chosen_attack2.is_empty():
+		_unlock_attack(GameManager.chosen_attack2)
+	elif OS.is_debug_build():
+		if debug_attacks & 4:
+			_unlock_attack("earth_shield")
+		if debug_attacks & 8:
+			_unlock_attack("earth_dust")
+			
+	# Air Abilites
+
+	
+func _unlock_attack(attack_name: String):
+	print("Adding attack %s." % attack_name)
+	match attack_name:
+		"hydro_cleanse":
+			hydro_cleanse = true
+		"hydro_purify":
+			hydro_purify = true
+		"earth_shield":
+			earth_shield_unlocked = true
+		"earth_dust":
+			earth_dust_unlocked = true
 		
 	var attack_to_add_1 = GameManager.chosen_attack
 	var attack_to_add_2 = GameManager.chosen_attack2

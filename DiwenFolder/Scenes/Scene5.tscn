@@ -155,7 +155,7 @@ offset_bottom = 149.0
 [node name="Cat" type="Node2D" parent="." unique_id=1154421596]
 z_index = 2
 script = ExtResource("11_fli6e")
-debug_attacks = Array[String](["hydro_cleanse", "earth_dust"])
+debug_attacks = 10
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1074048238]
 position = Vector2(-223, 4.7683716e-07)
