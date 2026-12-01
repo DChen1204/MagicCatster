@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3om3rm0lajfm"]
 
-[ext_resource type="Script" uid="uid://buksoph12sy8f" path="res://DiwenFolder/Scenes/BabyDragon.gd" id="1_lclkl"]
+[ext_resource type="Script" uid="uid://buksoph12sy8f" path="res://DiwenFolder/Scripts/CharacterScripts/BabyDragon.gd" id="1_lclkl"]
 [ext_resource type="Texture2D" uid="uid://bwwsnugw7sv2h" path="res://BrookynArt/Magic_Catster_Sprite.png" id="2_c43kr"]
 [ext_resource type="Script" uid="uid://bvnhvb5r30n2" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/ShieldDisplay.gd" id="2_w1sdk"]
 [ext_resource type="Script" uid="uid://c42f4g7ui5vxg" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/ShieldBar.gd" id="3_f0rjr"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://c5qyujajafno8" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/SPBar.gd" id="15_pmdw7"]
 [ext_resource type="AudioStream" uid="uid://dv2a1tefu34d6" path="res://BSmallAudio/lightAttack1.wav" id="16_ster1"]
 [ext_resource type="AudioStream" uid="uid://dna2fher5k6x" path="res://BSmallAudio/sfx_heal1.wav" id="17_rd205"]
+[ext_resource type="Texture2D" uid="uid://dcv0slrwy6eff" path="res://TempImages/CatDustedIcon.png" id="18_bl1cp"]
 [ext_resource type="AudioStream" uid="uid://dg7ij70o8aa4" path="res://BSmallAudio/sfx_heal2.wav" id="18_en4e6"]
 [ext_resource type="AudioStream" uid="uid://dviiit2vrnk0p" path="res://BSmallAudio/sfx_block.wav" id="19_obk7t"]
 [ext_resource type="Texture2D" uid="uid://c5itn0fbc7hf1" path="res://TempImages/GoldfishHealingTideIcon.jpg" id="20_646s2"]
@@ -63,8 +64,14 @@ bg_color = Color(0.4045111, 0.40451118, 0.40451103, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jtow5"]
 bg_color = Color(0.23028189, 0.62517625, 0.9409401, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24hyh"]
-bg_color = Color(0.45106512, 0.5983496, 0.8733546, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ufcws"]
+bg_color = Color(0.3602897, 0.6972323, 0.17914945, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxdub"]
+bg_color = Color(0.86159027, 0.20457613, 0.24049276, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joie7"]
+bg_color = Color(0.97, 0.72265005, 0.097000025, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tj44o"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
@@ -109,21 +116,57 @@ bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 
 [node name="World" type="Node2D" unique_id=1320953261]
 
+[node name="Background" type="Node2D" parent="." unique_id=1607882503]
+z_index = -2
+metadata/_edit_lock_ = true
+
+[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=964021149]
+position = Vector2(-2, -2)
+scale = Vector2(0.89453125, 1)
+texture = ExtResource("22_7lu87")
+metadata/_edit_lock_ = true
+
+[node name="BottomPanel" type="ColorRect" parent="." unique_id=1167321972]
+z_index = -1
+offset_left = -575.0
+offset_top = 176.0
+offset_right = 571.0
+offset_bottom = 323.0
+color = Color(0.43137255, 0.22352941, 0.43529412, 1)
+metadata/_edit_lock_ = true
+
+[node name="SkillLabel" type="RichTextLabel" parent="BottomPanel" unique_id=1974636739]
+layout_mode = 0
+offset_left = 823.0
+offset_top = 5.0
+offset_right = 986.0
+offset_bottom = 45.0
+theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/mono_font_size = 16
+text = "SKILLS"
+
+[node name="Separator" type="ColorRect" parent="BottomPanel" unique_id=1876541316]
+layout_mode = 0
+offset_left = 569.0
+offset_top = -1.0
+offset_right = 583.0
+offset_bottom = 149.0
+
 [node name="Cat" type="Node2D" parent="." unique_id=1154421596]
 z_index = 2
 script = ExtResource("11_fli6e")
-debug_attacks = Array[String](["hydro_purify", "hydro_cleanse"])
+debug_attacks = Array[String](["hydro_cleanse", "earth_dust"])
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1074048238]
-position = Vector2(-223, 17)
+position = Vector2(-223, 4.7683716e-07)
 scale = Vector2(0.17448555, 0.18338948)
 texture = ExtResource("2_c43kr")
 
 [node name="CatHealthBar" type="ProgressBar" parent="Cat" unique_id=417177107 node_paths=PackedStringArray("character")]
-offset_left = -566.0
-offset_top = -30.0
-offset_right = -349.0
-offset_bottom = 9.0
+offset_left = -567.0
+offset_top = 195.0
+offset_right = -367.0
+offset_bottom = 235.0
 theme_override_styles/background = SubResource("StyleBoxFlat_qjirr")
 theme_override_styles/fill = SubResource("StyleBoxFlat_rifod")
 value = 100.0
@@ -133,10 +176,10 @@ character = NodePath("..")
 metadata/_edit_use_anchors_ = true
 
 [node name="BlockButton" type="Button" parent="Cat" unique_id=2105937267 node_paths=PackedStringArray("attacker", "target")]
-offset_left = -542.0
-offset_top = 192.0
-offset_right = -427.0
-offset_bottom = 234.0
+offset_left = 36.0
+offset_top = 217.0
+offset_right = 161.0
+offset_bottom = 257.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_njfqp")
 text = "BLOCK "
@@ -146,10 +189,10 @@ attacker = NodePath("..")
 target = NodePath("..")
 
 [node name="PounceButton" type="Button" parent="Cat" unique_id=71261408 node_paths=PackedStringArray("attacker", "target")]
-offset_left = -387.0
-offset_top = 195.0
-offset_right = -267.0
-offset_bottom = 233.0
+offset_left = 221.0
+offset_top = 217.0
+offset_right = 346.0
+offset_bottom = 257.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_5iflk")
 text = "POUNCE"
@@ -158,10 +201,10 @@ attacker = NodePath("..")
 target = NodePath("../../Dragon")
 
 [node name="UltButton" type="Button" parent="Cat" unique_id=1261521388 node_paths=PackedStringArray("attacker", "target")]
-offset_left = -216.0
-offset_top = 197.0
-offset_right = -44.0
-offset_bottom = 233.0
+offset_left = 386.0
+offset_top = 217.0
+offset_right = 566.0
+offset_bottom = 257.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_buhw0")
 text = "ULTIMATE SCRATCH"
@@ -171,10 +214,10 @@ attacker = NodePath("..")
 target = NodePath("../../Dragon")
 
 [node name="CleanseButton" type="Button" parent="Cat" unique_id=1135360458 node_paths=PackedStringArray("attacker", "target")]
-offset_left = -563.0
-offset_top = 262.0
-offset_right = -400.0
-offset_bottom = 298.0
+offset_left = 20.0
+offset_top = 272.0
+offset_right = 180.0
+offset_bottom = 312.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_ngtsu")
 text = "HYDRO CLEANSE"
@@ -184,10 +227,10 @@ attacker = NodePath("..")
 target = NodePath("..")
 
 [node name="PurifyButton" type="Button" parent="Cat" unique_id=2087100941 node_paths=PackedStringArray("attacker", "target")]
-offset_left = -563.0
-offset_top = 262.0
-offset_right = -400.0
-offset_bottom = 298.0
+offset_left = 20.0
+offset_top = 272.0
+offset_right = 180.0
+offset_bottom = 312.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_ngtsu")
 text = "HYDRO PURIFY"
@@ -209,21 +252,20 @@ metadata/_edit_use_anchors_ = true
 
 [node name="CatSPDisplay" type="RichTextLabel" parent="Cat" unique_id=1844899165 node_paths=PackedStringArray("target")]
 z_index = 1
-offset_left = -563.0
-offset_top = 30.0
-offset_right = -322.0
-offset_bottom = 70.0
-theme_override_font_sizes/normal_font_size = 21
+offset_left = -325.0
+offset_top = 200.0
+offset_right = -175.0
+offset_bottom = 240.0
+theme_override_font_sizes/normal_font_size = 20
 text = "Character SP"
 script = ExtResource("14_bkw6w")
 target = NodePath("..")
-metadata/_edit_use_anchors_ = true
 
 [node name="CatSPBar" type="ProgressBar" parent="Cat" unique_id=742552313 node_paths=PackedStringArray("character")]
-offset_left = -566.0
-offset_top = 25.0
-offset_right = -349.0
-offset_bottom = 64.0
+offset_left = -331.0
+offset_top = 195.0
+offset_right = -131.0
+offset_bottom = 235.0
 theme_override_styles/background = SubResource("StyleBoxFlat_12p04")
 theme_override_styles/fill = SubResource("StyleBoxFlat_jtow5")
 value = 100.0
@@ -233,11 +275,11 @@ character = NodePath("..")
 metadata/_edit_use_anchors_ = true
 
 [node name="CatHealthDisplay" type="RichTextLabel" parent="Cat" unique_id=763118556 node_paths=PackedStringArray("target")]
-offset_left = -556.0
-offset_top = -24.0
-offset_right = -346.0
-offset_bottom = 16.0
-theme_override_font_sizes/normal_font_size = 21
+offset_left = -562.0
+offset_top = 200.0
+offset_right = -352.0
+offset_bottom = 240.0
+theme_override_font_sizes/normal_font_size = 20
 text = "Character HP"
 script = ExtResource("5_bl1cp")
 target = NodePath("..")
@@ -265,37 +307,105 @@ stream = ExtResource("6_ufcws")
 stream = ExtResource("19_obk7t")
 
 [node name="CatCleanseIcon" type="TextureRect" parent="Cat" unique_id=296574127 node_paths=PackedStringArray("target")]
-offset_left = -558.0
-offset_top = -97.0
-offset_right = -503.0
-offset_bottom = -44.0
+offset_left = -565.0
+offset_top = 276.0
+offset_right = -521.0
+offset_bottom = 318.0
 texture = ExtResource("20_646s2")
 expand_mode = 1
 script = ExtResource("8_y77v2")
 target = NodePath("..")
-metadata/_edit_use_anchors_ = true
 
 [node name="CatSPDisplay2" type="RichTextLabel" parent="Cat" unique_id=182289964]
 z_index = 1
-offset_left = -564.0
-offset_top = 70.0
-offset_right = -346.0
-offset_bottom = 100.0
+offset_left = -120.0
+offset_top = 200.0
+offset_right = -15.0
+offset_bottom = 230.0
+theme_override_font_sizes/normal_font_size = 15
+text = "20 SP per turn"
+
+[node name="ShieldButton" type="Button" parent="Cat" unique_id=396620484 node_paths=PackedStringArray("attacker", "target")]
+offset_left = 206.0
+offset_top = 272.0
+offset_right = 366.0
+offset_bottom = 312.0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_ufcws")
+text = "EARTH SHIELD"
+script = ExtResource("13_ychh6")
+skill = 5
+attacker = NodePath("..")
+target = NodePath("../../Dragon")
+
+[node name="DustButton" type="Button" parent="Cat" unique_id=1737597778 node_paths=PackedStringArray("attacker", "target")]
+offset_left = 205.0
+offset_top = 272.0
+offset_right = 365.0
+offset_bottom = 312.0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_ufcws")
+text = "EARTH DUST"
+script = ExtResource("13_ychh6")
+skill = 6
+attacker = NodePath("..")
+target = NodePath("../../Dragon")
+
+[node name="CatShieldBar" type="ProgressBar" parent="Cat" unique_id=2055704434 node_paths=PackedStringArray("character")]
+z_index = 1
+offset_left = -566.0
+offset_top = 245.0
+offset_right = -366.0
+offset_bottom = 270.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bxdub")
+theme_override_styles/fill = SubResource("StyleBoxFlat_joie7")
+value = 100.0
+show_percentage = false
+script = ExtResource("3_f0rjr")
+character = NodePath("..")
+
+[node name="CatShieldDisplay" type="RichTextLabel" parent="Cat" unique_id=1389854557 node_paths=PackedStringArray("target")]
+z_index = 2
+offset_left = -560.0
+offset_top = 244.0
+offset_right = -364.0
+offset_bottom = 272.0
 theme_override_font_sizes/normal_font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_24hyh")
-text = "SP Recovery: 20 per turn"
+text = " Shield: 100/100"
+script = ExtResource("2_w1sdk")
+target = NodePath("..")
+
+[node name="CatShieldCover" type="ColorRect" parent="Cat" unique_id=677013890]
+visible = false
+offset_left = -316.0
+offset_top = -110.0
+offset_right = -110.0
+offset_bottom = 102.0
+color = Color(0.7177393, 0.45552713, 0.72069496, 0.49411765)
+
+[node name="CatDustIcon" type="TextureRect" parent="Cat" unique_id=1746528098 node_paths=PackedStringArray("target")]
+offset_left = 296.0
+offset_top = -96.0
+offset_right = 356.0
+offset_bottom = -44.0
+texture = ExtResource("18_bl1cp")
+expand_mode = 1
+script = ExtResource("8_y77v2")
+icon = 1
+target = NodePath("..")
+metadata/_edit_use_anchors_ = true
 
 [node name="Dragon" type="Node2D" parent="." unique_id=138299319]
 script = ExtResource("1_lclkl")
 
 [node name="DragonShieldDisplay" type="RichTextLabel" parent="Dragon" unique_id=1134562490 node_paths=PackedStringArray("target")]
 z_index = 2
-offset_left = 297.0
+offset_left = 300.0
 offset_top = 32.0
-offset_right = 549.0
+offset_right = 552.0
 offset_bottom = 67.0
 theme_override_font_sizes/normal_font_size = 20
-text = "Character Shield: 100/100"
+text = "Shield: 100/100"
 script = ExtResource("2_w1sdk")
 target = NodePath("..")
 metadata/_edit_use_anchors_ = true
@@ -310,8 +420,8 @@ texture = SubResource("CompressedTexture2D_tj44o")
 z_index = 1
 offset_left = 292.0
 offset_top = 25.0
-offset_right = 558.0
-offset_bottom = 67.0
+offset_right = 522.0
+offset_bottom = 65.0
 theme_override_styles/background = SubResource("StyleBoxFlat_s252l")
 theme_override_styles/fill = SubResource("StyleBoxFlat_mteoh")
 value = 100.0
@@ -323,8 +433,8 @@ character = NodePath("..")
 top_level = true
 offset_left = 293.0
 offset_top = -36.0
-offset_right = 557.0
-offset_bottom = 3.0
+offset_right = 523.0
+offset_bottom = 4.0
 theme_override_styles/background = SubResource("StyleBoxFlat_rj2fo")
 theme_override_styles/fill = SubResource("StyleBoxFlat_tv826")
 max_value = 50.0
@@ -346,12 +456,12 @@ metadata/_edit_use_anchors_ = true
 
 [node name="DragonHealthDisplay" type="RichTextLabel" parent="Dragon" unique_id=167151586 node_paths=PackedStringArray("target")]
 top_level = true
-offset_left = 292.0
+offset_left = 301.0
 offset_top = -31.0
-offset_right = 582.0
+offset_right = 459.0
 offset_bottom = 9.0
 theme_override_font_sizes/normal_font_size = 20
-text = "Character Health: 100/100"
+text = "Health: 100/100"
 script = ExtResource("5_bl1cp")
 target = NodePath("..")
 
@@ -359,40 +469,39 @@ target = NodePath("..")
 stream = ExtResource("6_ufcws")
 
 [node name="DragonScaleArmor" type="TextureRect" parent="Dragon" unique_id=1590753847 node_paths=PackedStringArray("target")]
-offset_left = 503.0
-offset_top = 74.0
-offset_right = 546.0
-offset_bottom = 118.0
+offset_left = 447.0
+offset_top = 75.0
+offset_right = 490.0
+offset_bottom = 119.0
 texture = ExtResource("7_bxdub")
 expand_mode = 1
 script = ExtResource("8_y77v2")
-icon = 5
+icon = 8
 target = NodePath("..")
 metadata/_edit_use_anchors_ = true
 
 [node name="DragonCharging" type="TextureRect" parent="Dragon" unique_id=1582524650 node_paths=PackedStringArray("target")]
-offset_left = 494.0
-offset_top = -96.0
-offset_right = 548.0
-offset_bottom = -44.0
+offset_left = 443.0
+offset_top = -97.0
+offset_right = 497.0
+offset_bottom = -45.0
 texture = SubResource("CompressedTexture2D_c43kr")
 expand_mode = 1
 script = ExtResource("8_y77v2")
-icon = 6
+icon = 9
 target = NodePath("..")
 metadata/_edit_use_anchors_ = true
 
 [node name="DragonHeal" type="TextureRect" parent="Dragon" unique_id=826470009 node_paths=PackedStringArray("target")]
-offset_left = -481.0
-offset_top = -96.0
-offset_right = -421.0
-offset_bottom = -44.0
+offset_left = 373.0
+offset_top = -93.0
+offset_right = 423.0
+offset_bottom = -47.0
 texture = ExtResource("20_646s2")
 expand_mode = 1
 script = ExtResource("8_y77v2")
-icon = 7
+icon = 10
 target = NodePath("..")
-metadata/_edit_use_anchors_ = true
 
 [node name="DragonShieldCover" type="ColorRect" parent="Dragon" unique_id=1067559967]
 offset_left = 62.0
@@ -402,15 +511,6 @@ offset_bottom = 104.0
 color = Color(1, 0.79607844, 0.16078432, 0.3764706)
 
 [node name="ExitMenu" parent="." unique_id=800030418 instance=ExtResource("21_r8wxx")]
-
-[node name="Background" type="Node2D" parent="." unique_id=1607882503]
-metadata/_edit_lock_ = true
-
-[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=964021149]
-position = Vector2(-2, -2)
-scale = Vector2(0.89453125, 1)
-texture = ExtResource("22_7lu87")
-metadata/_edit_lock_ = true
 
 [node name="TurnManager" type="Node" parent="." unique_id=839747884]
 script = ExtResource("23_gt6wq")
@@ -516,10 +616,10 @@ show_percentage = false
 script = ExtResource("31_tj44o")
 
 [node name="PotionButton" type="TextureButton" parent="InventoryManager" unique_id=450811940]
-offset_left = -555.0
-offset_top = 108.0
-offset_right = -500.0
-offset_bottom = 164.0
+offset_left = -333.0
+offset_top = 249.0
+offset_right = -271.0
+offset_bottom = 315.0
 texture_normal = ExtResource("31_rav2m")
 ignore_texture_size = true
 stretch_mode = 0

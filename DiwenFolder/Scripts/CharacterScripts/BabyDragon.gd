@@ -156,14 +156,14 @@ func decide_action():
 # Tooltip text for the status icons above the boss
 func get_icon_tooltip(icon_name = "") -> String:
 	match str(icon_name).to_lower():
-		"dragon scale armor":
+		"dragon_scale_armor":
 			return "Scale Armor: a shield that soaks up damage before health."
-		"dragon charging":
+		"dragon_charging":
 			return "Fire Breath: charging! Block next turn to halve the blast."
-		"dragon heal":
+		"dragon_heal":
 			return "Dragon's Spirit: heals over 2 turns."
 		_:
-			return ""
+			return "ERROR"
 
 # List of Skills
 

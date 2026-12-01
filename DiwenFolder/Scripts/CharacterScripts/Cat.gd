@@ -41,7 +41,7 @@ const ULT_SCRATCH_POWER: float = 400.0
 
 #const HYDRO_CLEANSE_COST: int = 30
 const HYDRO_CLEANSE_COOLDOWN: int = 5
-const HYDRO_CLEANSE_AMOUNT: float = 25
+const HYDRO_CLEANSE_AMOUNT: float = 30
 const HYDRO_CLEANSE_TURN: int = 5
 
 #const HYDRO_PURIFY_COST: int = 30
@@ -620,7 +620,10 @@ func add_chosen_attack():
 				hydro_cleanse = true
 			"hydro_purify":
 				hydro_purify = true
-		
+			"earth_shield":
+				earth_shield_unlocked = true
+			"earth_dust":
+				earth_dust_unlocked = true
 		
 	var attack_to_add_1 = GameManager.chosen_attack
 	var attack_to_add_2 = GameManager.chosen_attack2

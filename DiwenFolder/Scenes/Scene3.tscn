@@ -136,6 +136,7 @@ offset_bottom = 149.0
 [node name="Cat" type="Node2D" parent="." unique_id=2021096576]
 z_index = 2
 script = ExtResource("1_y1nwd")
+debug_attacks = Array[String](["hydro_purify"])
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1528609748]
 position = Vector2(-218.00002, 1)
@@ -306,7 +307,7 @@ offset_top = 200.0
 offset_right = -5.0
 offset_bottom = 230.0
 theme_override_font_sizes/normal_font_size = 15
-text = "30 SP per turn"
+text = "20 SP per turn"
 
 [node name="Background" type="Node2D" parent="." unique_id=1396674784]
 z_index = -2

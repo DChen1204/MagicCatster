@@ -52,9 +52,6 @@ bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ypm2"]
 bg_color = Color(0.23028189, 0.62517625, 0.9409401, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kiahr"]
-bg_color = Color(0.45106512, 0.5983496, 0.8733546, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ushx"]
 bg_color = Color(0.2123048, 0.21230489, 0.21230471, 1)
 
@@ -81,24 +78,61 @@ script = ExtResource("1_amivq")
 [node name="ExitMenu" parent="." unique_id=800030418 instance=ExtResource("2_g03e7")]
 
 [node name="AttackChoicePopup" parent="." unique_id=5521783 instance=ExtResource("2_2ushx")]
+visible = false
 next_scene = "uid://c3xcyqqr6cci6"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1419763036]
+
+[node name="Background" type="Node2D" parent="." unique_id=1780150100]
+z_index = -2
+metadata/_edit_lock_ = true
+
+[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=1605119711]
+position = Vector2(-2, -2)
+scale = Vector2(0.89453125, 1)
+texture = ExtResource("11_8lyrt")
+metadata/_edit_lock_ = true
+
+[node name="BottomPanel" type="ColorRect" parent="." unique_id=1513686364]
+z_index = -1
+offset_left = -575.0
+offset_top = 176.0
+offset_right = 571.0
+offset_bottom = 323.0
+color = Color(0.43137255, 0.22352941, 0.43529412, 1)
+metadata/_edit_lock_ = true
+
+[node name="SkillLabel" type="RichTextLabel" parent="BottomPanel" unique_id=1112690597]
+layout_mode = 0
+offset_left = 823.0
+offset_top = 5.0
+offset_right = 986.0
+offset_bottom = 45.0
+theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/mono_font_size = 16
+text = "SKILLS"
+
+[node name="Separator" type="ColorRect" parent="BottomPanel" unique_id=1967863593]
+layout_mode = 0
+offset_left = 569.0
+offset_top = -1.0
+offset_right = 583.0
+offset_bottom = 149.0
 
 [node name="Cat" type="Node2D" parent="." unique_id=1256070123]
 z_index = 2
 script = ExtResource("3_rcx44")
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1428940964]
-position = Vector2(-206.00002, 18.000002)
+position = Vector2(-204.00002, 1)
 scale = Vector2(0.17448555, 0.18338948)
 texture = ExtResource("5_urdjd")
 
 [node name="CatHealthBar" type="ProgressBar" parent="Cat" unique_id=1218942256 node_paths=PackedStringArray("character")]
-offset_left = -558.0
-offset_top = -42.0
-offset_right = -324.0
-offset_bottom = -3.0
+offset_left = -567.0
+offset_top = 195.0
+offset_right = -367.0
+offset_bottom = 235.0
 theme_override_styles/background = SubResource("StyleBoxFlat_xrivr")
 theme_override_styles/fill = SubResource("StyleBoxFlat_13qdw")
 value = 100.0
@@ -107,10 +141,10 @@ script = ExtResource("5_g03e7")
 character = NodePath("..")
 
 [node name="BlockButton" type="Button" parent="Cat" unique_id=2131501139 node_paths=PackedStringArray("attacker", "target")]
-offset_left = -529.0
-offset_top = 195.0
-offset_right = -407.0
-offset_bottom = 236.0
+offset_left = 36.0
+offset_top = 217.0
+offset_right = 161.0
+offset_bottom = 257.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_pjtp4")
 text = "BLOCK"
@@ -120,10 +154,10 @@ attacker = NodePath("..")
 target = NodePath("..")
 
 [node name="PounceButton" type="Button" parent="Cat" unique_id=1397001259 node_paths=PackedStringArray("attacker", "target")]
-offset_left = -364.0
-offset_top = 192.0
-offset_right = -235.0
-offset_bottom = 234.0
+offset_left = 221.0
+offset_top = 217.0
+offset_right = 346.0
+offset_bottom = 257.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_pjtp4")
 text = "POUNCE"
@@ -132,10 +166,10 @@ attacker = NodePath("..")
 target = NodePath("../../Goldfish")
 
 [node name="UltButton" type="Button" parent="Cat" unique_id=778740610 node_paths=PackedStringArray("attacker", "target")]
-offset_left = -205.0
-offset_top = 194.0
-offset_right = -24.0
-offset_bottom = 234.0
+offset_left = 386.0
+offset_top = 217.0
+offset_right = 566.0
+offset_bottom = 257.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_pjtp4")
 text = "ULTIMATE SCRATCH"
@@ -155,21 +189,21 @@ text = "Catster"
 horizontal_alignment = 1
 
 [node name="CatSPDisplay" type="RichTextLabel" parent="Cat" unique_id=1323602701 node_paths=PackedStringArray("target")]
-offset_left = -553.0
-offset_top = 30.0
-offset_right = -416.0
-offset_bottom = 69.0
-theme_override_font_sizes/normal_font_size = 21
+offset_left = -325.0
+offset_top = 200.0
+offset_right = -188.0
+offset_bottom = 239.0
+theme_override_font_sizes/normal_font_size = 20
 text = "SP 100/100"
 script = ExtResource("7_kiahr")
 target = NodePath("..")
 
 [node name="CatSPBar" type="ProgressBar" parent="Cat" unique_id=1784342234 node_paths=PackedStringArray("character")]
 show_behind_parent = true
-offset_left = -557.0
-offset_top = 29.0
-offset_right = -329.0
-offset_bottom = 64.0
+offset_left = -331.0
+offset_top = 195.0
+offset_right = -131.0
+offset_bottom = 235.0
 theme_override_styles/background = SubResource("StyleBoxFlat_m6a0m")
 theme_override_styles/fill = SubResource("StyleBoxFlat_1ypm2")
 value = 100.0
@@ -178,11 +212,11 @@ script = ExtResource("8_mvohu")
 character = NodePath("..")
 
 [node name="CatHealthDisplay" type="RichTextLabel" parent="Cat" unique_id=1680723035 node_paths=PackedStringArray("target")]
-offset_left = -553.0
-offset_top = -38.0
-offset_right = -312.0
-offset_bottom = -2.0
-theme_override_font_sizes/normal_font_size = 21
+offset_left = -562.0
+offset_top = 200.0
+offset_right = -377.0
+offset_bottom = 236.0
+theme_override_font_sizes/normal_font_size = 20
 text = "HP 500/500"
 script = ExtResource("9_vewk3")
 target = NodePath("..")
@@ -208,22 +242,12 @@ stream = ExtResource("12_2ushx")
 
 [node name="CatSPDisplay2" type="RichTextLabel" parent="Cat" unique_id=833824068]
 z_index = 1
-offset_left = -555.0
-offset_top = 72.0
-offset_right = -337.0
-offset_bottom = 102.0
-theme_override_font_sizes/normal_font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_kiahr")
-text = "SP Recovery: 30 per turn"
-
-[node name="Background" type="Node2D" parent="." unique_id=1780150100]
-metadata/_edit_lock_ = true
-
-[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=1605119711]
-position = Vector2(-2, -2)
-scale = Vector2(0.89453125, 1)
-texture = ExtResource("11_8lyrt")
-metadata/_edit_lock_ = true
+offset_left = -120.0
+offset_top = 200.0
+offset_right = -14.0
+offset_bottom = 230.0
+theme_override_font_sizes/normal_font_size = 15
+text = "20 SP per turn"
 
 [node name="TurnManager" type="Node" parent="." unique_id=2006292496]
 script = ExtResource("12_q3cm8")
@@ -242,15 +266,15 @@ turn_manager = NodePath("..")
 script = ExtResource("15_go3hv")
 
 [node name="GoldfishSprite" type="Sprite2D" parent="Goldfish" unique_id=982258047]
-position = Vector2(193.00002, -27)
-scale = Vector2(0.26416665, 0.34)
+position = Vector2(190.99998, -27)
+scale = Vector2(0.30166665, 0.34)
 texture = ExtResource("18_urdjd")
 
 [node name="GoldfishHealthBar" type="ProgressBar" parent="Goldfish" unique_id=322728773 node_paths=PackedStringArray("character")]
-offset_left = 340.0
-offset_top = -40.0
-offset_right = 564.0
-offset_bottom = 2.0
+offset_left = 330.0
+offset_top = -12.0
+offset_right = 560.0
+offset_bottom = 28.0
 theme_override_styles/background = SubResource("StyleBoxFlat_xrivr")
 theme_override_styles/fill = SubResource("StyleBoxFlat_13qdw")
 max_value = 50.0
@@ -260,10 +284,10 @@ script = ExtResource("5_g03e7")
 character = NodePath("..")
 
 [node name="GoldfishNameLabel" type="RichTextLabel" parent="Goldfish" unique_id=1145737620]
-offset_left = 109.0
-offset_top = 121.0
-offset_right = 271.0
-offset_bottom = 168.0
+offset_left = 105.0
+offset_top = 116.0
+offset_right = 267.0
+offset_bottom = 163.0
 theme_override_font_sizes/normal_font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_mwn8k")
 text = "Poseidon"
@@ -274,11 +298,11 @@ stream = ExtResource("10_urdjd")
 volume_db = -9.0
 
 [node name="GoldfishHealthDisplay" type="RichTextLabel" parent="Goldfish" unique_id=1640335290 node_paths=PackedStringArray("target")]
-offset_left = 351.0
-offset_top = -35.0
-offset_right = 533.0
-offset_bottom = -1.0
-theme_override_font_sizes/normal_font_size = 21
+offset_left = 339.0
+offset_top = -9.0
+offset_right = 521.0
+offset_bottom = 25.0
+theme_override_font_sizes/normal_font_size = 20
 text = "HP: 100/100"
 script = ExtResource("9_vewk3")
 target = NodePath("..")
@@ -290,10 +314,10 @@ stream = ExtResource("18_e4jyd")
 stream = ExtResource("19_g03e7")
 
 [node name="GoldfishHealingTideIcon" type="TextureRect" parent="Goldfish" unique_id=1373944270 node_paths=PackedStringArray("target")]
-offset_left = 363.0
-offset_top = -102.0
-offset_right = 419.0
-offset_bottom = -46.0
+offset_left = 341.0
+offset_top = -77.0
+offset_right = 397.0
+offset_bottom = -21.0
 texture = ExtResource("21_pxbdf")
 expand_mode = 1
 script = ExtResource("22_kiahr")
@@ -379,10 +403,10 @@ script = ExtResource("21_amivq")
 script = ExtResource("28_urdjd")
 
 [node name="PotionButton" type="TextureButton" parent="InventoryManager" unique_id=48489924]
-offset_left = -555.0
-offset_top = 108.0
-offset_right = -500.0
-offset_bottom = 164.0
+offset_left = -331.0
+offset_top = 250.0
+offset_right = -271.0
+offset_bottom = 315.0
 texture_normal = ExtResource("14_mvohu")
 ignore_texture_size = true
 stretch_mode = 0

@@ -16,7 +16,7 @@ func _ready() -> void:
 		option_b.text = "Hydro Purify"
 		
 		# Hover text describing what each attack does
-		option_a.tooltip_text = "Hydro Cleanse: Heals 25 HP per turn for 5 turns."
+		option_a.tooltip_text = "Hydro Cleanse: Heals 30 HP per turn for 5 turns."
 		option_b.tooltip_text = "Hydro Purify: Heals 90 HP. Cost. Cooldown: 3 turns."
 		
 		option_a.pressed.connect(_choose.bind("hydro_cleanse"))
