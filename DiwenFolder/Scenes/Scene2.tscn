@@ -30,6 +30,7 @@
 [ext_resource type="AudioStream" uid="uid://lola6yesy8bi" path="res://BSmallAudio/TestBattleMusic.wav" id="21_vola3"]
 [ext_resource type="Script" uid="uid://cs5h6pu4tq0ti" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/Icons.gd" id="22_kiahr"]
 [ext_resource type="Script" uid="uid://cnee6sgsvxtd1" path="res://DiwenFolder/Scripts/ManagerScripts/InventoryManager.gd" id="28_urdjd"]
+[ext_resource type="Script" uid="uid://dwxpko2o7qocc" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/PotionBar.gd" id="31_8lyrt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
 bg_color = Color(0.9647059, 0.07058824, 0.043137256, 1)
@@ -53,6 +54,11 @@ bg_color = Color(0.45106512, 0.5983496, 0.8733546, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ushx"]
 bg_color = Color(0.2123048, 0.21230489, 0.21230471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q3cm8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_77foi"]
+bg_color = Color(0.4, 0.6, 0.91764706, 1)
 
 [node name="World" type="Node2D" unique_id=42255485]
 script = ExtResource("1_amivq")
@@ -366,3 +372,15 @@ texture_normal = ExtResource("14_mvohu")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("15_vewk3")
+
+[node name="PotionBar" type="ProgressBar" parent="InventoryManager" unique_id=1643987862]
+offset_left = -264.0
+offset_top = 246.0
+offset_right = -252.0
+offset_bottom = 318.0
+theme_override_styles/background = SubResource("StyleBoxFlat_q3cm8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_77foi")
+value = 50.0
+fill_mode = 3
+show_percentage = false
+script = ExtResource("31_8lyrt")

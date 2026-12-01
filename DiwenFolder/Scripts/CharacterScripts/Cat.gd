@@ -268,19 +268,19 @@ func play_turn():
 	
 	# disable buttons
 	disable_buttons(true)
-		# Resolve Turtle Dust
-		if earth_dust_on:
-			cat_resolve_earth_dust()
-			
-		# resolve companion ability countdowns
-		cat_resolve_countdowns()
+	# Resolve Turtle Dust
+	if earth_dust_on:
+		cat_resolve_earth_dust()
 		
-		# Update icon tooltips
-		if cleanse_icon != null:
-			cleanse_icon.update_tooltip()
-		if dust_icon != null:
-			dust_icon.update_tooltip()
-				
+	# resolve companion ability countdowns
+	cat_resolve_countdowns()
+	
+	# Update icon tooltips
+	if cleanse_icon != null:
+		cleanse_icon.update_tooltip()
+	if dust_icon != null:
+		dust_icon.update_tooltip()
+			
 
 		await action_finished
 		
@@ -533,12 +533,31 @@ func _receive_hit(attacker: Character, dmg_percentage: float):
 	var damage = (attacker.attack / self.defense) * dmg_percentage
 	if is_blocking:
 		damage *= BLOCK_DAMAGE_MULT
-	if damage:
-		print("Cat takes %f damages." % damage)
-		take_damage(damage)
+	var health_damage = damage
+	
+	# When there is a shield
+	if shield > 0:
+		# When shield is greater or equal to than the ability damage,
+		# Subtract the ability damage from the shield 
+		# Make health_damage 0
+		if shield >= damage:
+			shield = shield - damage
+			health_damage = 0
 		
+		# When the shield is smaller than the ability damage (shield break)
+		# Subtract the remaining shield from the ability damage to get health damage
+		else:
+			health_damage = damage - shield
+			shield = 0
+			shield_cover.hide()
+		shield_changed.emit()
 
-# Dragon List
+	if health_damage:
+		print("Cat takes %f damages." % health_damage)
+		take_damage(health_damage)
+		
+		
+		# Dragon List
 # Burn (from the Baby Dragon's Fire Breath)
 const BURN_DURATION: int = 3			# Number of the Cat's turns it lasts
 const BURN_TICK_DAMAGE: float = 20.0	# Chip damage at the start of each turn
@@ -574,28 +593,6 @@ func _resolve_burn() -> bool:
 	print("Cat takes %f burn damage." % BURN_TICK_DAMAGE)
 	take_damage(BURN_TICK_DAMAGE)
 	return true
-	var health_damage = damage	
-	
-	# When there is a shield
-	if shield > 0:
-		# When shield is greater or equal to than the ability damage,
-		# Subtract the ability damage from the shield 
-		# Make health_damage 0
-		if shield >= damage:
-			shield = shield - damage
-			health_damage = 0
-		
-		# When the shield is smaller than the ability damage (shield break)
-		# Subtract the remaining shield from the ability damage to get health damage
-		else:
-			health_damage = damage - shield
-			shield = 0
-			shield_cover.hide()
-		shield_changed.emit()
-
-	if health_damage:
-		print("Cat takes %f damages." % health_damage)
-		take_damage(health_damage)
 
 
 # Turn Block on or off, and tint the sprite so the player can see it
