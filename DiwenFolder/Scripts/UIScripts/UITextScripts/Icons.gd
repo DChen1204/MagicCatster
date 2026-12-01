@@ -3,11 +3,12 @@ extends TextureRect
 # This script to organize the tool tip of the status effect icons
 
 enum Icon {
-	CAT_CLEANSE,
+	CAT_CLEANSE, CAT_DUST,
 	GOLDFISH_HEALING_TIDE, 
 	TURTLE_CRAZY_DIAMOND, TURTLE_STUN, TURTLE_DUST,
 	
 	DRAGON_SCALE_ARMOR, DRAGON_CHARGING, DRAGON_HEAL
+	CANARY_SWAY_BEAT,
 }
 
 @export var icon: Icon
