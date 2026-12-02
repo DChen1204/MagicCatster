@@ -36,10 +36,10 @@
 [ext_resource type="Texture2D" uid="uid://bmmsnpaiv1v22" path="res://TempImages/CanarySprite2.jpg" id="34_5ijur"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
-bg_color = Color(0.9647059, 0.07058824, 0.043137256, 1)
+bg_color = Color(0.49411765, 0.5176471, 0.59607846, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qdw"]
-bg_color = Color(0.3196685, 0.69887894, 0.29762772, 1)
+bg_color = Color(0.98039216, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pjtp4"]
 bg_color = Color(0.8168608, 0.528142, 0.12982893, 1)

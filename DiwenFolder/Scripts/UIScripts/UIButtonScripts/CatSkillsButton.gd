@@ -2,7 +2,7 @@ extends Button
 
 # This script is to control Cat Skills. Pick which skill in the Inspector.
 
-enum Skill { BLOCK, POUNCE, ULT, CLEANSE, PURIFY, SHIELD, DUST }
+enum Skill { BLOCK, POUNCE, ULT, CLEANSE, PURIFY, SHIELD, DUST, SONG, NOVA }
 
 @export var skill: Skill = Skill.POUNCE
 @export var attacker: Character
@@ -39,4 +39,8 @@ func _on_pressed() -> void:
 		Skill.SHIELD:
 			attacker.cat_earth_shield()
 		Skill.DUST:
-			attacker.cat_earth_dust()
+			attacker.cat_earth_dust(target)
+		Skill.SONG:
+			attacker.cat_canary_song()
+		Skill.NOVA:
+			attacker.cat_canary_nova(target)

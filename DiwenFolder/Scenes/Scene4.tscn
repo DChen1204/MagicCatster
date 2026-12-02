@@ -37,6 +37,7 @@
 [ext_resource type="Script" uid="uid://dt70ijot2wppe" path="res://DiwenFolder/Scripts/ManagerScripts/PartyManager.gd" id="35_n7lin"]
 [ext_resource type="Texture2D" uid="uid://bk8blwefqr11i" path="res://BrookynArt/Posideon_Sprite.png" id="35_ve11w"]
 [ext_resource type="Texture2D" uid="uid://7vgevvjo4cfx" path="res://BrookynArt/Rock_ver.1.png" id="36_n7lin"]
+[ext_resource type="PackedScene" uid="uid://tham7ji8np0c" path="res://attack_choice_popup.tscn" id="38_jplfu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ny50f"]
 bg_color = Color(0.9647059, 0.07058824, 0.043137256, 1)
@@ -103,6 +104,10 @@ bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 [node name="Scene4" type="Node2D" unique_id=900728075]
 
 [node name="ExitMenu" parent="." unique_id=800030418 instance=ExtResource("1_47454")]
+
+[node name="AttackChoicePopup" parent="." unique_id=5521783 instance=ExtResource("38_jplfu")]
+visible = false
+next_scene = "uid://d21j0cfw1qel7"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=690108775]
 
