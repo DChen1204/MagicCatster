@@ -180,30 +180,48 @@ func reset():
 		dust_icon.update_tooltip()
 	
 	# Reset other stats
+	
+	# hydro cleanse reset 
 	hydro_cleanse_on = false
 	hydro_cleanse_current_turn = 1
-	flashed_once = false
-	add_chosen_attack()
-	detect_attack_buttons()
-	burn_turns_left = 0
-	is_burned = false
-	super.assign_stats(base_attack, defense, max_health, is_play_character, max_sp)
+	hydro_cleanse_countdown = HYDRO_CLEANSE_COOLDOWN
+	hydro_cleanse_on_cooldown = false
+	if hydro_cleanse_button:
+		hydro_cleanse_button.disabled = false
+	
+	# hydro purify reset
+	hydro_purify_countdown = HYDRO_PURIFY_COOLDOWN
+	hydro_purify_on_cooldown = false
+	if hydro_purify_button:
+		hydro_purify_button.disabled = false
+	
+	# earth shield reset
 	earth_shield_countdown = EARTH_SHIELD_COOLDOWN
 	earth_shield_on_cooldown = false
-	hydro_purify_countdown = HYDRO_PURIFY_COOLDOWN
-	hydro_cleanse_countdown = HYDRO_CLEANSE_COOLDOWN
-	hydro_purify_on_cooldown = false
-	hydro_cleanse_on_cooldown = false
-	is_blocking = false
-	has_acted = false
-	earth_dust_countdown = EARTH_DUST_COOLDOWN
-	earth_dust_on_cooldown = false
+	if earth_shield_button:
+		earth_dust_button.disabled = false
+	
+	# earth dust reset
 	earth_dust_on = false
 	earth_dust_current_turn = 1
-	skip_next_turn = false
-	detect_attack_buttons()
+	earth_dust_countdown = EARTH_DUST_COOLDOWN
+	earth_dust_on_cooldown = false
+	if earth_dust_button:
+		earth_dust_button.disabled = false
 	
-	# Enable buttons
+	# dragon burn reset
+	is_burned = false
+	burn_turns_left = 0
+	
+	# Other stuff 
+	flashed_once = false
+	is_blocking = false
+	has_acted = false
+	skip_next_turn = false
+	
+	# reset attacks
+	add_chosen_attack()
+	detect_attack_buttons()
 	disable_buttons(false)
 
 # Called when it's its turn
@@ -484,6 +502,12 @@ func got_turtle_emerald_splash(attacker: Character, dmg_percentage: float):
 	if !flashed_once:
 		got_hit_effect()
 		flashed_once = true
+func got_turtle_reflect_damage(attacker: Character, dmg: float):
+	if health > 2:
+		if dmg > health - 2:
+			take_damage(health - 2)
+		take_damage(dmg)
+		got_hit_effect()
 		
 func cat_resolve_earth_dust():
 	earth_dust_current_turn += 1
@@ -717,6 +741,7 @@ func disable_buttons(disable_button: bool):
 		if earth_shield_on_cooldown == false:
 			earth_shield_button.disabled == disable_button
 			
-	if earth_dust_button != null:
-		if earth_dust_on_cooldown == false:
-			earth_dust_button.disabled == disable_button		
+	#if earth_dust_button != null:
+		#if earth_dust_on_cooldown == false:
+			#earth_dust_button.disabled == disable_button		
+			

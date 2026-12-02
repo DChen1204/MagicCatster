@@ -386,7 +386,7 @@ offset_right = 247.0
 offset_bottom = 163.0
 theme_override_font_sizes/normal_font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_5tq84")
-text = "Rock"
+text = "Basalt"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 

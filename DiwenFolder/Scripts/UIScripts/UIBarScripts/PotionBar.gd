@@ -9,5 +9,5 @@ extends ProgressBar
 	
 # Update the bar when potion count changes
 func on_potion_count_changed() -> void:
-	max_value = GameManager.sp_potion_on_record
+	max_value = GameManager.STARTING_SP_POTION_AMOUNT
 	value = GameManager.inventory_manager.inventory["SP_potion"]
