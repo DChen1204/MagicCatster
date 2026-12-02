@@ -31,6 +31,15 @@ var stunned: bool = false
 
 #SFX for attacks
 @onready var sfx_basicAttack2 = $sfx_basicAttack2
+@onready var sfx_tick_damage = get_node_or_null("sfx_tick_damage")
+@onready var sfx_shield = get_node_or_null("sfx_shield")
+@onready var sfx_shield_break = get_node_or_null("sfx_shield_break")
+
+# Play a sound if that node exists
+func _play_sfx(sfx):
+	if sfx != null:
+		sfx.play()
+		
 
 # Sprite variables
 @onready var sprite: Sprite2D = $TurtleSprite
@@ -187,6 +196,7 @@ func turtle_bite_dust():
 # And the turtle is stunt (can not take action) for the next z turns.
 func turtle_crazy_diamond():
 	print("Turtle used Crazy Diamond.")
+	_play_sfx(sfx_shield)
 	GameManager.turn_log.animate("Rock used Crazy Diamond! It has retreated to its shell.", 1.5)
 	shield = max_shield
 	shield_changed.emit()
@@ -227,6 +237,7 @@ func turtle_has_shield():
 		
 # Resolve Tick damage
 func turtle_resolve_tick_damage():
+	_play_sfx(sfx_tick_damage)
 	player_dusted_duration += 1
 	if player_dusted_duration >= BITE_DUST_DURATION:
 		player_dusted = false
@@ -304,6 +315,7 @@ func got_cat_pounce(attacker: Character, dmg_percentage: float):
 			shield = shield - shield_damage
 			shield = clampf(shield, 0, shield)
 			health_damage = ability_damage - shield
+			_play_sfx(sfx_shield_break)
 			shield = 0
 			stunned = true
 			crazy_diamond_icon.hide()
@@ -338,6 +350,7 @@ func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 		# When the shield is smaller than the ability damage (shield break)
 		# Subtract the remaining shield from the ability damage to get health damage
 		else:
+			_play_sfx(sfx_shield_break)
 			health_damage = ability_damage - shield
 			shield = 0
 			stunned = true
@@ -354,5 +367,6 @@ func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 		super.take_damage(health_damage)
 		got_hit_effect()
 		
+
 
 	

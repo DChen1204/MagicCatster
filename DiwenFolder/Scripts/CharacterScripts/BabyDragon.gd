@@ -15,9 +15,9 @@ SP = 0
 Character Name = Baby Dragon
 """
 # Tuning (placeholder numbers, not balance-tested yet)
-const PHASE_HEALTH: float = 700.0
+const PHASE_HEALTH: float = 1000.0
 
-const PHASE_TW0_HEALTH: float = 800.0
+const PHASE_TW0_HEALTH: float = 1500.0
 
 const FIRE_BREATH_POWER: float = 250.0 # Strong hit when the charge is released
 
@@ -33,6 +33,14 @@ const AERIAL_HIT_POWER: float = 50.0 # Damage power of each hit
 const AERIAL_MIN_HITS: int = 2
 const AERIAL_MAX_HITS: int = 4
 const AERIAL_CHANCE: float = 0.5 # Chance to pick it over Fire Breath (phase 2)
+
+const PHASE_PAUSE: float = 1.2    # the bar stays empty, the dragon staggers
+const REFILL_TIME: float = 1.5    # the new bar fills up
+
+signal phase_change_finished
+var changing_phase: bool = false
+var phase_token: int = 0          # lets reset() cancel a transition in progress
+var refill_tween: Tween
 
 # Sprites: assign the flying texture in the Inspector
 @export var flying_texture: Texture2D
@@ -58,9 +66,14 @@ func _set_ui(node, on: bool):
 		node.update_tooltip()
 	node.visible = on
 
-# sfx for attacks
-#@onready var sfx_fire = get_node_or_null("sfx_fire")
-#@onready var sfx_claw = get_node_or_null("sfx_air_strike")
+# Sfx for attacks
+@onready var sfx_fire_attack = get_node_or_null("sfx_fire_attack")
+@onready var sfx_charge = get_node_or_null("sfx_charge")
+@onready var sfx_air_strike = get_node_or_null("sfx_air_strike")
+@onready var sfx_shield = get_node_or_null("sfx_shield")
+@onready var sfx_heal1 = get_node_or_null("sfx_heal1")
+@onready var sfx_phase = get_node_or_null("sfx_air_strike")
+@onready var sfx_tick_damage = get_node_or_null("sfx_tick_damage")
 
 # Shield stats
 var shield: float
@@ -114,6 +127,13 @@ func reset():
 	shield_changed.emit()
 	max_shield = max_health
 	GameManager.turn_log.text = ""
+	phase_token += 1
+	changing_phase = false
+	if refill_tween:
+		refill_tween.kill()
+	phase_change_finished.emit()
+	if GameManager.player != null:
+		GameManager.player.unlock_input()
 	
 # Clear shield, charge, cooldown and heal state (reset and phase change)
 func _reset_skill_state():
@@ -129,6 +149,9 @@ func _reset_skill_state():
 	
 # Play its turn
 func play_turn():
+	if changing_phase:
+		await phase_change_finished
+		
 	# Undim when it is its turn
 	sprite.modulate = Color(1, 1, 1)
 	
@@ -140,7 +163,6 @@ func play_turn():
 	var intro_wait := 1.5
 	if announce_phase_two:
 		announce_phase_two = false
-		intro = "Baby Dragon takes to the sky with a roar! Its wounds are gone!"
 		intro_wait = 2.5
 	elif mend_ticks_left > 0:
 		mend_ticks_left -= 1
@@ -200,6 +222,7 @@ func fire_breath_charge():
 	charging_fire = true
 	_set_ui(dragon_charging, true)
 	print("The Dragon is charging its Fire Breath")
+	_play_sfx(sfx_charge)
 	GameManager.turn_log.animate("Baby Dragon is inhaling...", 1.5)
 	
 # Fire Breath, turn 2: Unleash hell anad burns
@@ -207,7 +230,7 @@ func fire_breath_release():
 	charging_fire = false
 	_set_ui(dragon_charging, false)
 	print("Dragon used Fire Breath")
-	#_play_sfx(sfx_fire)
+	_play_sfx(sfx_fire_attack)
 	GameManager.turn_log.animate("Baby Dragon unleashed Fire Breath! Catster is burning!", 1.5)
 	GameManager.player.got_dragon_fire_breath(self, FIRE_BREATH_POWER)
 	
@@ -235,6 +258,7 @@ func scale_armor():
 	armor_cooldown = ARMOR_COOLDOWN
 	shield_changed.emit()
 	_show_shield_ui(true)
+	_play_sfx(sfx_shield)
 	print("Dragon used Scale Armor.")
 	GameManager.turn_log.animate("Baby Dragon hardened its scales!", 1.5)
 
@@ -245,6 +269,7 @@ func dragon_spirit():
 	mend_ticks_left = MEND_TICKS - 1
 	_set_ui(dragon_heal, true)
 	print("Dragon used Dragon Spirit.")
+	_play_sfx(sfx_heal1)
 	GameManager.turn_log.animate("Baby Dragon bathed in embers! Its wounds begin to close.", 1.5)
 
 # Aerial Strike (flying phase): 2-4 hits
@@ -254,7 +279,7 @@ func aerial_strike():
 	GameManager.turn_log.animate("Baby Dragon dives from the sky!", 1.0)
 	for i in hits:
 		await get_tree().create_timer(0.4).timeout
-		#_play_sfx(sfx_claw)
+		_play_sfx(sfx_air_strike)
 		GameManager.player.got_dragon_aerial_strike(self, AERIAL_HIT_POWER)
 		if GameManager.player.is_dead:
 			break
@@ -263,23 +288,69 @@ func aerial_strike():
 	
 # Phase change: the first time it "dies", it refills its HP bar and takes flight
 func on_dead():
+	print("on_dead called. phase = ", phase, ", health = ", health)
 	if phase == 1:
 		phase = 2
-		_enter_flying_phase.call_deferred()
+		_enter_flying_phase()
 		return
 	super.on_dead()
 
 func _enter_flying_phase():
-	phase = 2
+	print("TRANSITION start")
+	var token := phase_token
+	changing_phase = true
+	_lock_player(true)
 	print("Baby Dragon enters the flying phase!")
 	_reset_skill_state()
+	GameManager.turn_log.animate("Baby Dragon staggers... but it isn't finished!", 1.5)
+	
+	# 1. The bar sits empty for a moment
+	await get_tree().create_timer(PHASE_PAUSE).timeout
+	if token != phase_token:
+		return
+	
+	# 2. It changes form and the bar starts empty
+	_play_sfx(sfx_phase)
+	got_hit_effect()   # white flash
+	sprite.texture = flying_texture
+	GameManager.turn_log.animate("Baby Dragon takes to the air", 1.5)
 	max_health = PHASE_TW0_HEALTH
 	max_shield = max_health
-	health = max_health
-	sprite.texture = flying_texture
-	announce_phase_two = true
+	health = 0.0
 	health_changed.emit()
 	shield_changed.emit()
+	
+	# 3. The new bar fills up
+	refill_tween = create_tween()
+	refill_tween.tween_method(_set_fill, 0.0, max_health, REFILL_TIME)
+	await refill_tween.finished
+	if token != phase_token:
+		return
+	
+	# 4. Make sure it ends exactly full, then give control back
+	health = max_health
+	health_changed.emit()
+	changing_phase = false
+	_lock_player(false)
+	phase_change_finished.emit()
+	
+	print("TRANSITION done, health = ", health, " / ", max_health)
+
+# Called by the tween every frame
+func _set_fill(value: float):
+	if not changing_phase:
+		return
+	health = value
+	health_changed.emit()
+
+func _lock_player(on: bool):
+	var player = GameManager.player
+	if player == null:
+		return
+	if on:
+		player.lock_input()
+	else:
+		player.unlock_input()
 	
 # List of affected skills
 func got_cat_pounce(attacker: Character, dmg_percentage: float):
@@ -297,6 +368,7 @@ func got_cat_canary_nova(attacker: Character, dmg_percentage: float):
 
 # The shield absorbs damage first, the rest hits health
 func _receive_hit(damage: float):
+	if changing_phase: return
 	if shield > 0:
 		if shield >= damage:
 			shield -= damage
@@ -311,6 +383,7 @@ func _receive_hit(damage: float):
 	if damage > 0:
 		print("Baby Dragon takes %f damage." % damage)
 		super.take_damage(damage)
+		print("After hit: health = ", health, ", phase = ", phase)
 	got_hit_effect()
 
 # Got hit special affect

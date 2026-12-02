@@ -8,6 +8,13 @@ extends Character
 @onready var sfx_block = get_node_or_null("sfx_block")
 @onready var sfx_heal1 = get_node_or_null("sfx_heal1")
 @onready var sfx_heal2 = get_node_or_null("sfx_heal2")
+@onready var sfx_shield = get_node_or_null("sfx_shield")
+@onready var sfx_tick_damage = get_node_or_null("sfx_tick_damage")
+@onready var sfx_song = get_node_or_null("sfx_song")
+@onready var sfx_nova1 = get_node_or_null("sfx_nova1")
+@onready var sfx_nova2 = get_node_or_null("sfx_nova2")
+@onready var sfx_burn = get_node_or_null("sfx_burn")
+@onready var sfx_shield_break = get_node_or_null("sfx_shield_break")
 
 
 """
@@ -234,6 +241,8 @@ func reset():
 	canary_song_on_cooldown = false
 	canary_nova_countdown = CANARY_NOVA_COOLDOWN
 	canary_nova_on_cooldown = false
+	input_locked = false
+	is_my_turn = false
 	_refresh_attack()
 	detect_attack_buttons()
 	
@@ -242,7 +251,6 @@ func reset():
 
 # Called when it's its turn
 func play_turn():
-	
 	# Undim when it is its turn
 	sprite.modulate = Color(1, 1, 1,) 
 	GameManager.party_manager.undim_party()
@@ -268,6 +276,7 @@ func play_turn():
 		GameManager.turn_log.animate("Catster prepares her next move.", 0.5)
 		
 		has_acted = false
+		is_my_turn = true
 		# Block from the last turn wears off
 		_set_blocking(false)
 		# Refills SP every turn 
@@ -294,6 +303,7 @@ func play_turn():
 			dust_icon.update_tooltip()
 				
 		await action_finished
+		is_my_turn = false
 		
 		# The burn's attack penalty ends after its last turn
 		if is_burned and burn_turns_left == 0:
@@ -347,6 +357,7 @@ func cat_ult_scratch(target: Character):
 	
 # Hydro Cleanse: Heal hp over time
 func cat_hydro_cleanse():
+	if input_locked: return
 	if hydro_cleanse_on_cooldown:
 		return
 	await get_tree().create_timer(0.5).timeout
@@ -366,6 +377,7 @@ func cat_hydro_cleanse():
 	#_end_action()
 	
 func cat_hydro_purify():
+	if input_locked: return
 	if hydro_purify_on_cooldown:
 		return
 	await get_tree().create_timer(0.5).timeout
@@ -381,6 +393,7 @@ func cat_hydro_purify():
 	#_end_action()
 	
 func cat_earth_shield():
+	if input_locked: return
 	if earth_shield_on_cooldown:
 		return
 	await get_tree().create_timer(0.5).timeout
@@ -395,11 +408,13 @@ func cat_earth_shield():
 	shield_display.show()
 	shield_cover.show()
 	earth_shield_on_cooldown = true
+	_play_sfx(sfx_shield)
 	await get_tree().create_timer(2.0).timeout
 	GameManager.party_manager.call_turtle()
 	#_end_action()
 	
 func cat_earth_dust():
+	if input_locked: return
 	if earth_dust_on_cooldown:
 		return
 	await get_tree().create_timer(0.5).timeout
@@ -413,16 +428,19 @@ func cat_earth_dust():
 	GameManager.party_manager.shake_turtle()
 	dust_icon.show()
 	dust_icon.update_tooltip()
+	_play_sfx(sfx_ult_scratch)
 	await get_tree().create_timer(2.0).timeout
 	GameManager.party_manager.call_turtle()
 	#_end_action()
 	
 func cat_canary_song():
+	if input_locked: return
 	if canary_song_on or canary_song_on_cooldown:
 		return
 	await get_tree().create_timer(0.5).timeout
 	print("Cat used Canary Song.")
 	GameManager.turn_log.animate("Catster asked Turbina to sing! Her attacks grow stronger.", 1.0)
+	_play_sfx(sfx_song)
 	canary_song_on = true
 	canary_song_turns_left = CANARY_SONG_DURATION
 	canary_song_on_cooldown = true
@@ -439,22 +457,23 @@ func cat_canary_song():
 
 
 func cat_canary_nova():
+	if input_locked: return
 	if canary_nova_on_cooldown:
-		return
-	if not _begin_action(0):
 		return
 	canary_nova_on_cooldown = true
 	canary_nova_button.disabled = true
 	GameManager.turn_log.animate("Catster called Turbina for Canary Nova!", 1.0)
+	_play_sfx(sfx_nova1)
+	_play_sfx(sfx_nova2)
 	if GameManager.party_manager.has_method("shake_canary"):
 		GameManager.party_manager.shake_canary()
 	await get_tree().create_timer(1.2).timeout
 	GameManager.enemy.got_cat_canary_nova(self, CANARY_NOVA_POWER)
+	_play_sfx(sfx_ult_scratch)
 	print("Cat used Canary Nova.")
 	await get_tree().create_timer(1.0).timeout
 	if GameManager.party_manager.has_method("call_canary"):
 		GameManager.party_manager.call_canary()
-	#_end_action()
 	
 	
 # Hover text for the skill buttons
@@ -495,6 +514,8 @@ func get_icon_tooltip(skill_name: String) -> String:
 # Return false (and changes nothing) if it can't be taken, so a failed
 # click doesn't use up the turn
 func _begin_action(cost: int) -> bool:
+	if input_locked or has_acted or sp < cost:
+		return false
 	if has_acted or sp < cost:
 		return false
 	has_acted = true
@@ -583,6 +604,7 @@ func got_turtle_bite_dust(attacker: Character, dmg_percentage: float):
 func got_turtle_tick_damage(attacker: Character, dmg_percentage: float):
 	_receive_hit(attacker, dmg_percentage)
 	got_hit_effect()
+	_play_sfx(sfx_tick_damage)
 func got_turtle_emerald_splash(attacker: Character, dmg_percentage: float):
 	_receive_hit(attacker, dmg_percentage)
 	if !flashed_once:
@@ -596,18 +618,28 @@ func cat_resolve_earth_dust():
 		dust_icon.hide()
 	print("Cat continue Dust.")
 	GameManager.enemy.got_cat_earth_dust_tick(self, EARTH_DUST_TICK_DAMAGE)
+	_play_sfx(sfx_tick_damage)
 		
 # Canary list
 func got_canary_bubble_bomb(attacker: Character, dmg_percentage: float):
+	_play_sfx(sfx_ult_scratch)
 	_receive_hit(attacker, dmg_percentage)
 	if !flashed_once:
 		got_hit_effect()
 		flashed_once = true
 func got_canary_lux_arrow(attacker: Character, dmg_percentage: float):
+	_play_sfx(sfx_ult_scratch)
 	_receive_hit(attacker, dmg_percentage)
 	got_hit_effect()
 func got_canary_whirlwind(attacker: Character):
 	skip_next_turn = true
+	
+
+# Show or hide the Cat's shield bar, label and cover together
+func _show_shield_ui(on: bool):
+	for node in [shield_bar, shield_display, shield_cover]:
+		if node != null:
+			node.visible = on
 
 # Shared damage handling for every enemy attack
 func _receive_hit(attacker: Character, dmg_percentage: float):
@@ -629,9 +661,11 @@ func _receive_hit(attacker: Character, dmg_percentage: float):
 		# Subtract the remaining shield from the ability damage to get health damage
 		else:
 			health_damage = damage - shield
+			_play_sfx(sfx_shield_break)
 			shield = 0
-			shield_cover.hide()
 		shield_changed.emit()
+		if shield <= 0:
+			_show_shield_ui(false)
 
 	if health_damage:
 		print("Cat takes %f damages." % health_damage)
@@ -639,6 +673,21 @@ func _receive_hit(attacker: Character, dmg_percentage: float):
 		
 		
 # Dragon List
+
+# Set by the Baby Dragon while it changes phase, so nothing can be used meanwhile
+var input_locked: bool = false
+# True from the moment her turn opens until her action finishes
+var is_my_turn: bool = false
+
+func lock_input():
+	input_locked = true
+	disable_buttons(true)
+
+func unlock_input():
+	input_locked = false
+	if is_my_turn and not has_acted:
+		disable_buttons(false)
+
 # Burn (from the Baby Dragon's Fire Breath)
 const BURN_DURATION: int = 3			# Number of the Cat's turns it lasts
 const BURN_TICK_DAMAGE: float = 20.0	# Chip damage at the start of each turn
@@ -663,6 +712,7 @@ func got_dragon_aerial_strike(attacker: Character, dmg_percentage: float):
 func _apply_burn():
 	burn_turns_left = BURN_DURATION
 	is_burned = true
+	_play_sfx(sfx_burn)
 	_refresh_attack()
 	
 # Attack = base, minus burn, plus song boost
@@ -679,6 +729,7 @@ func _resolve_burn() -> bool:
 		return false
 	burn_turns_left -= 1
 	print("Cat takes %f burn damage." % BURN_TICK_DAMAGE)
+	_play_sfx(sfx_burn)
 	take_damage(BURN_TICK_DAMAGE)
 	return true
 
@@ -823,6 +874,8 @@ func detect_attack_buttons():
 
 # Disable buttons, for turn transition and sp cost
 func disable_buttons(disable_button: bool):
+	if input_locked:
+		disable_button = true
 	if disable_button == false:
 		if sp >= BLOCK_COST:
 			block_button.disabled = false

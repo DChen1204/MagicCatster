@@ -43,4 +43,4 @@ func _on_pressed() -> void:
 		Skill.SONG:
 			attacker.cat_canary_song()
 		Skill.NOVA:
-			attacker.cat_canary_nova(target)
+			attacker.cat_canary_nova()

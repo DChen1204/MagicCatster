@@ -12,14 +12,21 @@
 [ext_resource type="Script" uid="uid://dp4dyqlg1bfek" path="res://DiwenFolder/Scripts/CharacterScripts/Cat.gd" id="11_fli6e"]
 [ext_resource type="Script" uid="uid://cqw0gi1hv8xd" path="res://DiwenFolder/Scripts/UIScripts/UIButtonScripts/CatSkillsButton.gd" id="13_ychh6"]
 [ext_resource type="Script" uid="uid://rmqta1r33kom" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/SPDisplay.gd" id="14_bkw6w"]
+[ext_resource type="AudioStream" uid="uid://sdkm82n2ibhr" path="res://BSmallAudio/sfx_burn.wav" id="14_ychh6"]
+[ext_resource type="AudioStream" uid="uid://ckhernniqpwbi" path="res://BSmallAudio/sfx_canary_song.wav" id="15_bkw6w"]
 [ext_resource type="Script" uid="uid://c5qyujajafno8" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/SPBar.gd" id="15_pmdw7"]
+[ext_resource type="AudioStream" uid="uid://c2k8mvsjuhtyt" path="res://BSmallAudio/sfx_nova1.wav" id="16_pmdw7"]
 [ext_resource type="AudioStream" uid="uid://dv2a1tefu34d6" path="res://BSmallAudio/lightAttack1.wav" id="16_ster1"]
 [ext_resource type="AudioStream" uid="uid://dna2fher5k6x" path="res://BSmallAudio/sfx_heal1.wav" id="17_rd205"]
+[ext_resource type="AudioStream" uid="uid://c5jvoqiv73rx8" path="res://BSmallAudio/sfx_nova2.wav" id="17_ster1"]
 [ext_resource type="Texture2D" uid="uid://dcv0slrwy6eff" path="res://TempImages/CatDustedIcon.png" id="18_bl1cp"]
 [ext_resource type="AudioStream" uid="uid://dg7ij70o8aa4" path="res://BSmallAudio/sfx_heal2.wav" id="18_en4e6"]
+[ext_resource type="AudioStream" uid="uid://dp3hbievlltn8" path="res://BSmallAudio/sfx_shield.wav" id="18_rd205"]
+[ext_resource type="AudioStream" uid="uid://bi3216wv3u6cb" path="res://BSmallAudio/sfx_shield_break.wav" id="19_en4e6"]
 [ext_resource type="AudioStream" uid="uid://dviiit2vrnk0p" path="res://BSmallAudio/sfx_block.wav" id="19_obk7t"]
 [ext_resource type="Texture2D" uid="uid://dcmmfoxnk0ic5" path="res://TempImages/CanaryIncreaseAttackIcon.png" id="19_ufcws"]
 [ext_resource type="Texture2D" uid="uid://c5itn0fbc7hf1" path="res://TempImages/GoldfishHealingTideIcon.jpg" id="20_646s2"]
+[ext_resource type="AudioStream" uid="uid://dctieldxj00sv" path="res://BSmallAudio/sfx_tick_damage.mp3" id="20_obk7t"]
 [ext_resource type="PackedScene" uid="uid://b0g65i3s7clm6" path="res://DiwenFolder/Scenes/ExitMenu.tscn" id="21_r8wxx"]
 [ext_resource type="Texture2D" uid="uid://spamqhfd3f5" path="res://TempImages/alchemy_lab_blue_glow.png" id="22_7lu87"]
 [ext_resource type="Script" uid="uid://i8qsk8dfiahs" path="res://DiwenFolder/Scripts/ManagerScripts/TurnManager.gd" id="23_gt6wq"]
@@ -29,8 +36,11 @@
 [ext_resource type="Script" uid="uid://bb8khp5mjwqbe" path="res://DiwenFolder/Scripts/UIScripts/GameOverDefeat.gd" id="27_jndh3"]
 [ext_resource type="AudioStream" uid="uid://bofmufwx3d1e1" path="res://BSmallAudio/TestVictoryMusic.wav" id="28_8q0h8"]
 [ext_resource type="AudioStream" uid="uid://byqwc6df2j51n" path="res://BSmallAudio/TestDefeatMusic.wav" id="29_drtol"]
+[ext_resource type="AudioStream" uid="uid://cvsun128m6kbf" path="res://BSmallAudio/sfx_fire_attack.wav" id="29_pmdw7"]
 [ext_resource type="Script" uid="uid://cnee6sgsvxtd1" path="res://DiwenFolder/Scripts/ManagerScripts/InventoryManager.gd" id="30_sckf5"]
+[ext_resource type="AudioStream" uid="uid://d1dq3ww4s7gy7" path="res://BSmallAudio/sfx_charge.mp3" id="30_ster1"]
 [ext_resource type="Texture2D" uid="uid://d4p0q3r5avi3" path="res://TempImages/PotionIcon2.jpg" id="31_rav2m"]
+[ext_resource type="AudioStream" uid="uid://buyawibsaplht" path="res://BSmallAudio/sfx_air_strike.wav" id="31_ster1"]
 [ext_resource type="Script" uid="uid://dwxpko2o7qocc" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/PotionBar.gd" id="31_tj44o"]
 [ext_resource type="Script" uid="uid://dt70ijot2wppe" path="res://DiwenFolder/Scripts/ManagerScripts/PartyManager.gd" id="32_fnxmr"]
 [ext_resource type="Script" uid="uid://ctdp18b1b50qh" path="res://DiwenFolder/Scripts/UIScripts/UIButtonScripts/PotionButton.gd" id="32_ovhl8"]
@@ -159,7 +169,7 @@ offset_bottom = 149.0
 [node name="Cat" type="Node2D" parent="." unique_id=1154421596]
 z_index = 2
 script = ExtResource("11_fli6e")
-debug_attacks = 21
+debug_attacks = 37
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1074048238]
 position = Vector2(-223, 4.7683716e-07)
@@ -309,6 +319,27 @@ stream = ExtResource("6_ufcws")
 
 [node name="sfx_block" type="AudioStreamPlayer" parent="Cat" unique_id=344632996]
 stream = ExtResource("19_obk7t")
+
+[node name="sfx_burn" type="AudioStreamPlayer" parent="Cat" unique_id=1789846653]
+stream = ExtResource("14_ychh6")
+
+[node name="sfx_song" type="AudioStreamPlayer" parent="Cat" unique_id=1343780437]
+stream = ExtResource("15_bkw6w")
+
+[node name="sfx_nova1" type="AudioStreamPlayer" parent="Cat" unique_id=1882145286]
+stream = ExtResource("16_pmdw7")
+
+[node name="sfx_nova2" type="AudioStreamPlayer" parent="Cat" unique_id=1709405797]
+stream = ExtResource("17_ster1")
+
+[node name="sfx_shield" type="AudioStreamPlayer" parent="Cat" unique_id=1201023220]
+stream = ExtResource("18_rd205")
+
+[node name="sfx_shield_break" type="AudioStreamPlayer" parent="Cat" unique_id=1299744006]
+stream = ExtResource("19_en4e6")
+
+[node name="sfx_tick_damage" type="AudioStreamPlayer" parent="Cat" unique_id=1975744277]
+stream = ExtResource("20_obk7t")
 
 [node name="CatCleanseIcon" type="TextureRect" parent="Cat" unique_id=296574127 node_paths=PackedStringArray("target")]
 offset_left = -565.0
@@ -506,9 +537,6 @@ text = "Health: 100/100"
 script = ExtResource("5_bl1cp")
 target = NodePath("..")
 
-[node name="sfx_basicAttack2" type="AudioStreamPlayer" parent="Dragon" unique_id=552224211]
-stream = ExtResource("6_ufcws")
-
 [node name="DragonScaleArmor" type="TextureRect" parent="Dragon" unique_id=1590753847 node_paths=PackedStringArray("target")]
 offset_left = 447.0
 offset_top = 75.0
@@ -550,6 +578,33 @@ offset_top = -129.0
 offset_right = 275.0
 offset_bottom = 104.0
 color = Color(1, 0.79607844, 0.16078432, 0.3764706)
+
+[node name="sfx_basicAttack2" type="AudioStreamPlayer" parent="Dragon" unique_id=552224211]
+stream = ExtResource("6_ufcws")
+
+[node name="sfx_fire_attack" type="AudioStreamPlayer" parent="Dragon" unique_id=295755674]
+stream = ExtResource("29_pmdw7")
+
+[node name="sfx_charge" type="AudioStreamPlayer" parent="Dragon" unique_id=1036220645]
+stream = ExtResource("30_ster1")
+
+[node name="sfx_air_strike" type="AudioStreamPlayer" parent="Dragon" unique_id=2108775318]
+stream = ExtResource("6_ufcws")
+
+[node name="sfx_shield" type="AudioStreamPlayer" parent="Dragon" unique_id=1140097373]
+stream = ExtResource("18_rd205")
+
+[node name="sfx_shield_break" type="AudioStreamPlayer" parent="Dragon" unique_id=742137269]
+stream = ExtResource("19_en4e6")
+
+[node name="sfx_phase" type="AudioStreamPlayer" parent="Dragon" unique_id=1255955597]
+stream = ExtResource("31_ster1")
+
+[node name="sfx_tick_damage" type="AudioStreamPlayer" parent="Dragon" unique_id=568769902]
+stream = ExtResource("20_obk7t")
+
+[node name="sfx_heal1" type="AudioStreamPlayer" parent="Dragon" unique_id=162184592]
+stream = ExtResource("17_rd205")
 
 [node name="ExitMenu" parent="." unique_id=800030418 instance=ExtResource("21_r8wxx")]
 
