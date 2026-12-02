@@ -2,7 +2,7 @@ extends Character
 
 # This is the script for the Turtle Enemy 2 of the game.
 # It has the earth element magic and focuses on shield. 
-# Variation: It has one hp and a high shield. 
+# Variation: It has two hp and a high shield. 
 
 """
 Stats of the Turtle 2
@@ -11,7 +11,7 @@ Base Defense = 500
 Base Health = 500
 Play Character = false
 SP = 0
-Character Name = Rock
+Character Name = Obsidian
 """
 
 # Constants 
@@ -25,6 +25,8 @@ const CRAZY_DIAMOND_SHIELD_TURN: int = 4			# Number of turns before shield repai
 const EMERALD_SPLASH_EMERALD_DAMAGE_LOW: float = 15 	# Lowest damage for one emerald
 const EMERALD_SPLASH_EMERALD_DAMAGE_HIGH: float = 25	# Highest damage for one emerald
 const EMERALD_SPLASH_EMERALD_COUNT: int = 4				# The number of emeralds shot in one emerald splash
+
+const SHIELD_MODIFIER: float = 2.0
 
 const STUN_TURN: int = 3	# The number of turns the turtle is stunt after shield down
 var stun_counter: int = 1
@@ -64,13 +66,13 @@ var crazy_diamond_current_turn: int = 0
 func _ready():
 	# Assign stats and name to itself
 	super.assign_stats(200, 500, 500, false)
-	super.set_character_name("Rock")
+	super.set_character_name("Obsidian")
 
 	health_changed.emit()
 	
 	# The shield is based on max health * 3
 	# No shield at the beginning 
-	max_shield = max_health * 2.5
+	max_shield = max_health * SHIELD_MODIFIER
 	shield = 0
 	shield_changed.emit()
 	#turtle_crazy_diamond()
@@ -95,7 +97,7 @@ func _ready():
 	
 	# Register itself with GameManager
 	GameManager.register_enemy(self)
-	print("Rock registered!")
+	print("Obsidian registered!")
 	
 	
 # Reset itself when called
@@ -125,7 +127,7 @@ func play_turn():
 	sprite.modulate = Color(1, 1, 1) 
 	
 	# Pause for some time to pretend thinking
-	GameManager.turn_log.animate("Rock is preparing to attack...", 1.0)
+	GameManager.turn_log.animate("Obsidian is preparing to attack...", 1.0)
 	await get_tree().create_timer(1.5).timeout
 	decide_action()
 	
@@ -171,7 +173,7 @@ func decide_action():
 # Dusted: Take BITE_DUST_TICK_DAMAGE damage per turn for BITE_DUST_DURATION turns
 func turtle_bite_dust():
 	print("Turtle used Bite Dust.")
-	GameManager.turn_log.animate("Rock used Bite Dust! Some dust got into Catster's eyes!", 1.5)
+	GameManager.turn_log.animate("Obsidian used Bite Dust! Some dust got into Catster's eyes!", 1.5)
 	player_dusted = true
 	player_dusted_duration = 0
 	sfx_basicAttack2.play()
@@ -189,8 +191,8 @@ func turtle_bite_dust():
 # And the turtle is stunt (can not take action) for the next z turns.
 func turtle_crazy_diamond():
 	print("Turtle used Crazy Diamond.")
-	GameManager.turn_log.animate("Rock used Crazy Diamond! It has retreated to its shell.", 1.5)
-	shield = max_shield
+	GameManager.turn_log.animate("Obsidian used Crazy Diamond! It made its shell extra hard.", 1.5)
+	shield = (max_shield / SHIELD_MODIFIER) + health
 	shield_changed.emit()
 	var damage = health - 2
 	take_damage(damage)
@@ -209,7 +211,7 @@ func turtle_crazy_diamond():
 # Deals a total of 100% damage across multiple emeralds 
 func turtle_emerald_splash():
 	print("Turtle used Emerald Splash.")
-	GameManager.turn_log.animate("Rock used Emerald Splash! It splashed Catster with shiny emeralds.", 1.5)
+	GameManager.turn_log.animate("Obsidian used Emerald Splash! It splashed Catster with shiny emeralds.", 1.5)
 	for i in range(EMERALD_SPLASH_EMERALD_COUNT):
 		await get_tree().create_timer(0.3).timeout
 		sfx_basicAttack2.play()	
@@ -221,7 +223,7 @@ func turtle_emerald_splash():
 func turtle_has_shield():
 	if crazy_diamond_current_turn >= CRAZY_DIAMOND_SHIELD_TURN and shield < max_shield:
 		print("Turtled repaired shield.")
-		GameManager.turn_log.animate("Rock repaired its earth shield!", 1.0)
+		GameManager.turn_log.animate("Obsidian repaired its earth shield!", 1.0)
 		shield += max_shield * CRAZY_DIAMOND_SHEILD_REPAIR
 		shield = clampf(shield, shield, max_shield)
 		shield_changed.emit()
@@ -243,11 +245,11 @@ func turtle_resolve_tick_damage():
 func turtle_stunned():
 	if stun_counter < STUN_TURN:
 		print("Turtled stunned.")
-		GameManager.turn_log.animate("Rock is still stunned from the shield break.", 1.0)
+		GameManager.turn_log.animate("Obsidian is still stunned from the shield break.", 1.0)
 		stun_counter += 1
 	else:
 		print("Turtled recovered.")
-		GameManager.turn_log.animate("Rock is recovering from the stun.", 1.0)
+		GameManager.turn_log.animate("Obsidian is recovering from the stun.", 1.0)
 		stunned = false
 		stun_icon.hide()
 		sprite.rotation_degrees = 0
@@ -308,7 +310,7 @@ func got_cat_pounce(attacker: Character, dmg_percentage: float):
 		else:
 			shield = shield - shield_damage
 			shield = clampf(shield, 0, shield)
-			health_damage = ability_damage - shield
+			health_damage = 0
 			shield = 0
 			stunned = true
 			crazy_diamond_icon.hide()
@@ -343,7 +345,7 @@ func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 		# When the shield is smaller than the ability damage (shield break)
 		# Subtract the remaining shield from the ability damage to get health damage
 		else:
-			health_damage = ability_damage - shield
+			health_damage = 0
 			shield = 0
 			stunned = true
 			crazy_diamond_icon.hide()
