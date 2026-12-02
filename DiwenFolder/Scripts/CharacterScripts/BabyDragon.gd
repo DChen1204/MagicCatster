@@ -233,15 +233,18 @@ func _enter_flying_phase():
 	
 # List of affected skills
 func got_cat_pounce(attacker: Character, dmg_percentage: float):
-	_take_hit((attacker.attack / self.defense) * dmg_percentage)
-
+	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
 func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
-	_take_hit((attacker.attack / self.defense) * dmg_percentage)
+	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
+func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
+	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
+func got_cat_earth_dust_tick(attacker: Character, dmg_percentage: float):
+	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
 	
 # ADD THE OTHER ABILITIES WHEN READY
 
 # The shield absorbs damage first, the rest hits health
-func _take_hit(damage: float):
+func _receive_hit(damage: float):
 	if shield > 0:
 		if shield >= damage:
 			shield -= damage
