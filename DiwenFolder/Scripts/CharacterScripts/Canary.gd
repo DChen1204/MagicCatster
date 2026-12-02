@@ -5,7 +5,7 @@ extends Character
 
 """
 Stats of the Canary
-Base Attack = 300
+Base Attack = 250
 Base Defense = 300
 Base Health = 1000
 Play Character = false
@@ -15,10 +15,10 @@ Character Name = Turbina
 
 # Constants
 const BUBBLE_BOMB_DAMAGE_COUNTS: int = 3
-const BUBBLE_BOMB_DAMAGE_LOW: float = 30
-const BUBBLE_BOMB_DAMAGE_HIGH: float = 50
+const BUBBLE_BOMB_DAMAGE_LOW: float = 25
+const BUBBLE_BOMB_DAMAGE_HIGH: float = 45
 
-const LUX_ARROW_DAMAGE: float = 400
+const LUX_ARROW_DAMAGE: float = 350
 const LUX_ARROW_COOLDOWN: int = 4
 var lux_arrow_countdown: int = 3
 var lux_arrow_on_cooldown: bool = true
@@ -34,8 +34,8 @@ var whirlwind_countdown: int = 4
 var whirlwind_on_cooldown: bool = true
 
 const DRAIN_HEALTH_COOLDOWN: int = 2
-const DRAIN_HEALTH_DAMAGE: float = 0.05
-const DRAIN_HEALTH_STOP_LIMIT: float = 0.2
+const DRAIN_HEALTH_DAMAGE: float = 0.1
+const DRAIN_HEALTH_STOP_LIMIT: float = 0.1
 var drain_health_countdown: int = 1
 var drain_health_on_cooldown: bool = true
 
@@ -64,7 +64,7 @@ func _play_sfx(sfx):
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(300, 300, 1000, false)
+	super.assign_stats(250, 300, 1000, false)
 	super.set_character_name("Turbina")
 	
 	health_changed.emit()
@@ -172,7 +172,7 @@ func canary_bubble_bomb():
 # Deal a very high damage
 func canary_lux_arrow():
 	print("Canary used Lux Arrow.")
-	GameManager.turn_log.animate("Turbina shot a devastating Sky-Shattering Lux Arrow!", 1.5)
+	GameManager.turn_log.animate("Turbina shot the devastating Sky-Shattering Lux Arrow!", 1.5)
 	_play_sfx(sfx_nova1)
 	_play_sfx(sfx_nova2)
 	GameManager.player.got_canary_lux_arrow(self, LUX_ARROW_DAMAGE)
