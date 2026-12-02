@@ -11,7 +11,8 @@ var turn_manager: Node
 var turn_log: Node
 # the inventory manager
 var inventory_manager: Node
-var sp_potion_on_record: int = 10
+const STARTING_SP_POTION_AMOUNT: int = 10
+var sp_potion_on_record: int = STARTING_SP_POTION_AMOUNT
 # the party manager
 var party_manager: Node
 
@@ -32,7 +33,6 @@ signal game_over(victor: String)
 # Make important objects register themselves with the GameManager.
 # Crucial to ensure everything load before the game starts. 
 func register_player(p: Node):
-	# players.append(p)
 	player = p
 	_try_start()
 func register_enemy(e: Node):
@@ -80,11 +80,17 @@ func register_dead(d: Node):
 # Reset the game
 func reset_game():
 	player.reset()
+	#await get_tree().create_timer(1.0).timeout
 	enemy.reset()
+	#await get_tree().create_timer(1.0).timeout
 	turn_manager.reset()
+	#await get_tree().create_timer(1.0).timeout
 	turn_log.reset()
+	#await get_tree().create_timer(1.0).timeout
 	inventory_manager.reset()
+	#await get_tree().create_timer(1.0).timeout
 	party_manager.reset()
+	#await get_tree().create_timer(1.0).timeout
 	
 # Choices that carry over between fights
 var chosen_attack: String = ""

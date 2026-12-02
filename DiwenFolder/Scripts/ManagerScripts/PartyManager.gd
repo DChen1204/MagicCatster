@@ -45,6 +45,10 @@ func show_portraits():
 		goldfish_portrait.show()
 		turtle_portrait.show()
 		canary_portrait.hide()
+	else:
+		goldfish_portrait.hide()
+		turtle_portrait.hide()
+		canary_portrait.hide()
 		
 func hide_combat_pics():
 	goldfish_combat_pic.hide()

@@ -164,6 +164,7 @@ turn_manager = NodePath("..")
 [node name="Cat" type="Node2D" parent="." unique_id=1485739970]
 z_index = 2
 script = ExtResource("5_dn70o")
+debug_attacks = Array[String](["hydro_cleanse", "earth_dust"])
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1771500039]
 position = Vector2(-206, -7)
