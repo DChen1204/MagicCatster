@@ -34,6 +34,19 @@ func _ready() -> void:
 		
 		option_a.pressed.connect(_choose.bind("earth_shield"))
 		option_b.pressed.connect(_choose.bind("earth_dust"))
+		
+	elif get_tree().get_current_scene().scene_file_path == "res://DiwenFolder/Scenes/Scene4.tscn":	
+		message.text = "Victory! Turbina will aid you in future fights"
+		message.text = "Choose a new skill that Turbina will perform for you in future fights"
+		option_a.text = "Canary Song"
+		option_b.text = "Whirlwind Nova"
+		
+		# Hover text describing what each attack does
+		option_a.tooltip_text = "Canary Song: Get an attack boost for 3 turns. Goes on 3 turn cooldown once the turn ends" 
+		option_b.tooltip_text = "Whirlwind Nova: 600 power but goes on cooldown for 5 turns."
+		
+		option_a.pressed.connect(_choose.bind("canary_song"))
+		option_b.pressed.connect(_choose.bind("canary_nova"))
 	
 	
 	GameManager.game_over.connect(_on_game_over)

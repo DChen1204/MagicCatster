@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://dcv0slrwy6eff" path="res://TempImages/CatDustedIcon.png" id="18_bl1cp"]
 [ext_resource type="AudioStream" uid="uid://dg7ij70o8aa4" path="res://BSmallAudio/sfx_heal2.wav" id="18_en4e6"]
 [ext_resource type="AudioStream" uid="uid://dviiit2vrnk0p" path="res://BSmallAudio/sfx_block.wav" id="19_obk7t"]
+[ext_resource type="Texture2D" uid="uid://dcmmfoxnk0ic5" path="res://TempImages/CanaryIncreaseAttackIcon.png" id="19_ufcws"]
 [ext_resource type="Texture2D" uid="uid://c5itn0fbc7hf1" path="res://TempImages/GoldfishHealingTideIcon.jpg" id="20_646s2"]
 [ext_resource type="PackedScene" uid="uid://b0g65i3s7clm6" path="res://DiwenFolder/Scenes/ExitMenu.tscn" id="21_r8wxx"]
 [ext_resource type="Texture2D" uid="uid://spamqhfd3f5" path="res://TempImages/alchemy_lab_blue_glow.png" id="22_7lu87"]
@@ -67,6 +68,9 @@ bg_color = Color(0.23028189, 0.62517625, 0.9409401, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ufcws"]
 bg_color = Color(0.3602897, 0.6972323, 0.17914945, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bl1cp"]
+bg_color = Color(0.78060776, 0.5265727, 0.4723338, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxdub"]
 bg_color = Color(0.86159027, 0.20457613, 0.24049276, 1)
 
@@ -83,10 +87,10 @@ bg_color = Color(0.86159027, 0.20457613, 0.24049276, 1)
 bg_color = Color(0.97, 0.72265005, 0.097000025, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rj2fo"]
-bg_color = Color(0.9647059, 0.07058824, 0.043137256, 1)
+bg_color = Color(0.49411765, 0.5176471, 0.59607846, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tv826"]
-bg_color = Color(0.3196685, 0.69887894, 0.29762772, 1)
+bg_color = Color(0.98039216, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhsjm"]
 bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
@@ -155,7 +159,7 @@ offset_bottom = 149.0
 [node name="Cat" type="Node2D" parent="." unique_id=1154421596]
 z_index = 2
 script = ExtResource("11_fli6e")
-debug_attacks = 10
+debug_attacks = 21
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1074048238]
 position = Vector2(-223, 4.7683716e-07)
@@ -214,10 +218,10 @@ attacker = NodePath("..")
 target = NodePath("../../Dragon")
 
 [node name="CleanseButton" type="Button" parent="Cat" unique_id=1135360458 node_paths=PackedStringArray("attacker", "target")]
-offset_left = 20.0
-offset_top = 272.0
-offset_right = 180.0
-offset_bottom = 312.0
+offset_left = 30.0
+offset_top = 271.0
+offset_right = 167.0
+offset_bottom = 311.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_ngtsu")
 text = "HYDRO CLEANSE"
@@ -227,9 +231,9 @@ attacker = NodePath("..")
 target = NodePath("..")
 
 [node name="PurifyButton" type="Button" parent="Cat" unique_id=2087100941 node_paths=PackedStringArray("attacker", "target")]
-offset_left = 20.0
+offset_left = 29.0
 offset_top = 272.0
-offset_right = 180.0
+offset_right = 166.0
 offset_bottom = 312.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_ngtsu")
@@ -326,10 +330,10 @@ theme_override_font_sizes/normal_font_size = 15
 text = "20 SP per turn"
 
 [node name="ShieldButton" type="Button" parent="Cat" unique_id=396620484 node_paths=PackedStringArray("attacker", "target")]
-offset_left = 206.0
-offset_top = 272.0
-offset_right = 366.0
-offset_bottom = 312.0
+offset_left = 221.0
+offset_top = 271.0
+offset_right = 345.0
+offset_bottom = 311.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_ufcws")
 text = "EARTH SHIELD"
@@ -339,15 +343,41 @@ attacker = NodePath("..")
 target = NodePath("../../Dragon")
 
 [node name="DustButton" type="Button" parent="Cat" unique_id=1737597778 node_paths=PackedStringArray("attacker", "target")]
-offset_left = 205.0
+offset_left = 220.0
 offset_top = 272.0
-offset_right = 365.0
+offset_right = 345.0
 offset_bottom = 312.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_ufcws")
 text = "EARTH DUST"
 script = ExtResource("13_ychh6")
 skill = 6
+attacker = NodePath("..")
+target = NodePath("../../Dragon")
+
+[node name="SongButton" type="Button" parent="Cat" unique_id=402830827 node_paths=PackedStringArray("attacker", "target")]
+offset_left = 388.0
+offset_top = 269.0
+offset_right = 569.0
+offset_bottom = 309.0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_bl1cp")
+text = "CANARY SONG"
+script = ExtResource("13_ychh6")
+skill = 7
+attacker = NodePath("..")
+target = NodePath("..")
+
+[node name="NovaButton" type="Button" parent="Cat" unique_id=1220565054 node_paths=PackedStringArray("attacker", "target")]
+offset_left = 388.0
+offset_top = 269.0
+offset_right = 569.0
+offset_bottom = 309.0
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_bl1cp")
+text = "WHIRLWIND NOVA"
+script = ExtResource("13_ychh6")
+skill = 8
 attacker = NodePath("..")
 target = NodePath("../../Dragon")
 
@@ -394,6 +424,17 @@ script = ExtResource("8_y77v2")
 icon = 1
 target = NodePath("..")
 metadata/_edit_use_anchors_ = true
+
+[node name="CatBuffIcon" type="TextureRect" parent="Cat" unique_id=645361780 node_paths=PackedStringArray("target")]
+offset_left = -163.0
+offset_top = -133.0
+offset_right = -107.0
+offset_bottom = -78.0
+texture = ExtResource("19_ufcws")
+expand_mode = 1
+script = ExtResource("8_y77v2")
+icon = 6
+target = NodePath("..")
 
 [node name="Dragon" type="Node2D" parent="." unique_id=138299319]
 script = ExtResource("1_lclkl")

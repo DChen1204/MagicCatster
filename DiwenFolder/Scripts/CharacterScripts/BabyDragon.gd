@@ -19,7 +19,7 @@ const PHASE_HEALTH: float = 700.0
 
 const PHASE_TW0_HEALTH: float = 800.0
 
-const FIRE_BREATH_POWER: float = 100.0 # Strong hit when the charge is released
+const FIRE_BREATH_POWER: float = 250.0 # Strong hit when the charge is released
 
 const ARMOR_SHIELD_PERCENT: float = 0.12 # Shield gained per use (share of max HP)
 const ARMOR_COOLDOWN: int = 3 # Usable once every 3 turns
@@ -37,8 +37,26 @@ const AERIAL_CHANCE: float = 0.5 # Chance to pick it over Fire Breath (phase 2)
 # Sprites: assign the flying texture in the Inspector
 @export var flying_texture: Texture2D
 @onready var sprite: Sprite2D = $DragonSprite
+
 var grounded_texture: Texture2D
 var original_modulate: Color
+
+# Shield & Status UI 
+@onready var shield_bar = get_node_or_null("DragonShieldBar")
+@onready var shield_display = get_node_or_null("DragonShieldDisplay")
+@onready var dragon_armor = get_node_or_null("DragonScaleArmor")
+@onready var dragon_heal = get_node_or_null("DragonHeal")
+@onready var dragon_charging = get_node_or_null("DragonCharging")
+@onready var shield_cover = get_node_or_null("DragonShieldCover")
+var shield_cover_modulate: Color
+
+# Show or hide a UI node. Icons refresh their tooltip when they appear.
+func _set_ui(node, on: bool):
+	if node == null:
+		return
+	if on and node.has_method("update_tooltip"):
+		node.update_tooltip()
+	node.visible = on
 
 # sfx for attacks
 #@onready var sfx_fire = get_node_or_null("sfx_fire")
@@ -70,6 +88,12 @@ func _ready():
 	
 	grounded_texture = sprite.texture
 	
+	if shield_cover != null:
+		shield_cover_modulate = shield_cover.modulate
+	_show_shield_ui(false)
+	_set_ui(dragon_heal, false)
+	_set_ui(dragon_charging, false)
+	
 	# Dim itself until its turn
 	sprite.modulate = Color(0.5, 0.5, 0.5)
 	original_modulate = sprite.modulate
@@ -77,7 +101,6 @@ func _ready():
 	# Register itself with GameManager
 	GameManager.register_enemy(self)
 	print("Baby Dragon registered!")
-	
 	
 
 # Reset itself when called
@@ -95,13 +118,16 @@ func reset():
 # Clear shield, charge, cooldown and heal state (reset and phase change)
 func _reset_skill_state():
 	shield = 0
+	_show_shield_ui(false)
+	_set_ui(dragon_heal, false)
+	_set_ui(dragon_charging, false)
 	charging_fire = false
 	armor_cooldown = 0
 	mend_used = false
 	mend_ticks_left = 0
 	
 	
-# Play its turn	
+# Play its turn
 func play_turn():
 	# Undim when it is its turn
 	sprite.modulate = Color(1, 1, 1)
@@ -120,6 +146,8 @@ func play_turn():
 		mend_ticks_left -= 1
 		super.heal(max_health * MEND_HEAL_PERCENT)
 		intro = "Embers close Baby Dragon's wounds..."
+		if mend_ticks_left == 0:
+			_set_ui(dragon_heal, false)
 	GameManager.turn_log.animate(intro, 1.0)
 	await get_tree().create_timer(intro_wait).timeout
 	
@@ -170,22 +198,43 @@ func get_icon_tooltip(icon_name = "") -> String:
 # Fire Breath, turn 1: gather fire (no damage). Bturn 2: Unleash hell
 func fire_breath_charge():
 	charging_fire = true
+	_set_ui(dragon_charging, true)
 	print("The Dragon is charging its Fire Breath")
 	GameManager.turn_log.animate("Baby Dragon is inhaling...", 1.5)
 	
 # Fire Breath, turn 2: Unleash hell anad burns
 func fire_breath_release():
 	charging_fire = false
+	_set_ui(dragon_charging, false)
 	print("Dragon used Fire Breath")
 	#_play_sfx(sfx_fire)
 	GameManager.turn_log.animate("Baby Dragon unleashed Fire Breath! Catster is burning!", 1.5)
 	GameManager.player.got_dragon_fire_breath(self, FIRE_BREATH_POWER)
+	
+
+#The shield bar, label, cover and armor icon always appear and disappear togethe
+func _show_shield_ui(on: bool):
+	_set_ui(shield_bar, on)
+	_set_ui(shield_display, on)
+	_set_ui(shield_cover, on)
+	_set_ui(dragon_armor, on)
+	
+# Flash the cover when the shield absorbs a hit
+func shield_flash():
+	if shield_cover == null:
+		return
+	for i in 2:
+		shield_cover.modulate = Color(3, 3, 3)
+		await get_tree().create_timer(0.1).timeout
+		shield_cover.modulate = shield_cover_modulate
+		await get_tree().create_timer(0.1).timeout
 	
 # Scale Armor: adds a small shield every time
 func scale_armor():
 	shield = minf(shield + max_shield * ARMOR_SHIELD_PERCENT, max_shield)
 	armor_cooldown = ARMOR_COOLDOWN
 	shield_changed.emit()
+	_show_shield_ui(true)
 	print("Dragon used Scale Armor.")
 	GameManager.turn_log.animate("Baby Dragon hardened its scales!", 1.5)
 
@@ -194,6 +243,7 @@ func dragon_spirit():
 	mend_used = true
 	super.heal(max_health * MEND_HEAL_PERCENT)
 	mend_ticks_left = MEND_TICKS - 1
+	_set_ui(dragon_heal, true)
 	print("Dragon used Dragon Spirit.")
 	GameManager.turn_log.animate("Baby Dragon bathed in embers! Its wounds begin to close.", 1.5)
 
@@ -223,7 +273,7 @@ func _enter_flying_phase():
 	phase = 2
 	print("Baby Dragon enters the flying phase!")
 	_reset_skill_state()
-	health = PHASE_TW0_HEALTH
+	max_health = PHASE_TW0_HEALTH
 	max_shield = max_health
 	health = max_health
 	sprite.texture = flying_texture
@@ -240,6 +290,8 @@ func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
 	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
 func got_cat_earth_dust_tick(attacker: Character, dmg_percentage: float):
 	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
+func got_cat_canary_nova(attacker: Character, dmg_percentage: float):
+	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
 	
 # ADD THE OTHER ABILITIES WHEN READY
 
@@ -249,10 +301,13 @@ func _receive_hit(damage: float):
 		if shield >= damage:
 			shield -= damage
 			damage = 0.0
+			shield_flash()
 		else:
 			damage -= shield
 			shield = 0.0
 		shield_changed.emit()
+	if shield <= 0:
+		_show_shield_ui(false)
 	if damage > 0:
 		print("Baby Dragon takes %f damage." % damage)
 		super.take_damage(damage)
