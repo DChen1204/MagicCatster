@@ -254,11 +254,11 @@ func reset():
 	skip_next_turn = false
 	
   # Canary Song reset
-  canary_song_on = false
+	canary_song_on = false
 	canary_song_turns_left = 0
 	canary_song_countdown = CANARY_SONG_COOLDOWN
 	canary_song_on_cooldown = false
-  
+
   # Canary Nova Reset
 	canary_nova_countdown = CANARY_NOVA_COOLDOWN
 	canary_nova_on_cooldown = false

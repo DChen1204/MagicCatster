@@ -361,5 +361,81 @@ func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 		super.take_damage(health_damage)
 		got_hit_effect()
 		
+func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
+	# Different damage types to resolve shields
+	var ability_damage = (attacker.attack / self.defense) * dmg_percentage
+	var health_damage = ability_damage
+	
+	# When there is a shield
+	if shield > 0:
+		# When shield is greater or equal to than the ability damage,
+		# Subtract the ability damage from the shield 
+		# Make health_damage 0
+		if shield >= ability_damage:
+			shield = shield - ability_damage
+			health_damage = 0
+			#shield_flash()
+		
+		# When the shield is smaller than the ability damage (shield break)
+		# Subtract the remaining shield from the ability damage to get health damage
+		else:
+			health_damage = 0
+			shield = 0
+			stunned = true
+			crazy_diamond_icon.hide()
+			stun_icon.show()
+			sprite.rotation_degrees = 180
+			sprite.texture = tex_normal
+			#shield_cover.hide()
+		shield_changed.emit()
+
+	# Calculate health loss
+	if health_damage > 0:
+		print("Turtle takes %f health damage." % health_damage)
+		super.take_damage(health_damage)
+		got_hit_effect()
+			
+func got_cat_earth_dust_tick(attacker: Character, dmg_percentage: float):
+	# Damage over time ignores the shield
+	var damage = (attacker.attack / self.defense) * dmg_percentage
+	if damage > 0:
+		print("Turtle takes %f health damage." % damage)
+		super.take_damage(damage)
+		got_hit_effect()
+	
+func got_cat_canary_nova(attacker: Character, dmg_percentage: float):
+		# Different damage types to resolve shields
+	var ability_damage = (attacker.attack / self.defense) * dmg_percentage
+	var health_damage = ability_damage
+	
+	# When there is a shield
+	if shield > 0:
+		# When shield is greater or equal to than the ability damage,
+		# Subtract the ability damage from the shield 
+		# Make health_damage 0
+		if shield >= ability_damage:
+			shield = shield - ability_damage
+			health_damage = 0
+			#shield_flash()
+		
+		# When the shield is smaller than the ability damage (shield break)
+		# Subtract the remaining shield from the ability damage to get health damage
+		else:
+			health_damage = 0
+			shield = 0
+			stunned = true
+			crazy_diamond_icon.hide()
+			stun_icon.show()
+			sprite.rotation_degrees = 180
+			sprite.texture = tex_normal
+			#shield_cover.hide()
+		shield_changed.emit()
+
+	# Calculate health loss
+	if health_damage > 0:
+		print("Turtle takes %f health damage." % health_damage)
+		super.take_damage(health_damage)
+		got_hit_effect()
+		
 
 	

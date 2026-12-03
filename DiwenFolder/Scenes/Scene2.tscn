@@ -35,11 +35,11 @@
 [ext_resource type="Texture2D" uid="uid://7vgevvjo4cfx" path="res://BrookynArt/Rock_ver.1.png" id="33_go3hv"]
 [ext_resource type="Texture2D" uid="uid://bmmsnpaiv1v22" path="res://TempImages/CanarySprite2.jpg" id="34_5ijur"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
-bg_color = Color(0.49411765, 0.5176471, 0.59607846, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5k067"]
+bg_color = Color(0.98039216, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qdw"]
-bg_color = Color(0.98039216, 0, 0, 1)
+bg_color = Color(0.32156864, 0.69803923, 0.29803923, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pjtp4"]
 bg_color = Color(0.8168608, 0.528142, 0.12982893, 1)
@@ -51,6 +51,12 @@ bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ypm2"]
 bg_color = Color(0.23028189, 0.62517625, 0.9409401, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go3hv"]
+bg_color = Color(0.49502134, 0.5171434, 0.59459734, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ijur"]
+bg_color = Color(0.98039216, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ushx"]
 bg_color = Color(0.2123048, 0.21230489, 0.21230471, 1)
@@ -133,7 +139,7 @@ offset_left = -567.0
 offset_top = 195.0
 offset_right = -367.0
 offset_bottom = 235.0
-theme_override_styles/background = SubResource("StyleBoxFlat_xrivr")
+theme_override_styles/background = SubResource("StyleBoxFlat_5k067")
 theme_override_styles/fill = SubResource("StyleBoxFlat_13qdw")
 value = 100.0
 show_percentage = false
@@ -270,13 +276,13 @@ position = Vector2(190.99998, -27)
 scale = Vector2(0.30166665, 0.34)
 texture = ExtResource("18_urdjd")
 
-[node name="GoldfishHealthBar" type="ProgressBar" parent="Goldfish" unique_id=322728773 node_paths=PackedStringArray("character")]
-offset_left = 330.0
-offset_top = -12.0
-offset_right = 560.0
-offset_bottom = 28.0
-theme_override_styles/background = SubResource("StyleBoxFlat_xrivr")
-theme_override_styles/fill = SubResource("StyleBoxFlat_13qdw")
+[node name="GoldfishHealthBar" type="ProgressBar" parent="Goldfish" unique_id=955418897 node_paths=PackedStringArray("character")]
+offset_left = 326.0
+offset_top = -13.0
+offset_right = 556.0
+offset_bottom = 27.0
+theme_override_styles/background = SubResource("StyleBoxFlat_go3hv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5ijur")
 max_value = 50.0
 value = 50.0
 show_percentage = false

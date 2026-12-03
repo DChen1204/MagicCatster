@@ -246,6 +246,8 @@ func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
 	_receive_hit(attacker, dmg_percentage)
 func got_cat_earth_dust_tick(attacker: Character, dmg_percentage: float):
 	_receive_hit(attacker, dmg_percentage)
+func got_cat_canary_nova(attacker: Character, dmg_percentage: float):
+	_receive_hit(attacker, dmg_percentage)
 	
 func _receive_hit(attacker: Character, dmg_percentage: float):
 	var damage = (attacker.attack / self.defense) * dmg_percentage
