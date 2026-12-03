@@ -25,15 +25,21 @@ func _ready():
 	GameManager.register_game_over_screen(self)
 	print("Game Over Music Controller registered!")
 
-# Appear when game over
+# How long to let the win sound play before the next arcade fight loads
+const ARCADE_WIN_DELAY: float = 3.0
+
 func _on_game_over(victor: String):
-	#Stop the battle music when the fight ends
+	# Stop the battle music when the fight ends
 	if battle_music:
 		battle_music.stop()
 		
 	if victor == "Player":
-		# See AttackChoicePopup
+		# Story mode: see AttackChoicePopup
 		victory_music.play()
+		# Arcade mode: no popup, go straight to the next fight
+		if GameManager.arcade_mode:
+			await get_tree().create_timer(ARCADE_WIN_DELAY).timeout
+			GameManager.arcade_fight_won()
 	else:
 		defeat_music.play()
 		self.show()

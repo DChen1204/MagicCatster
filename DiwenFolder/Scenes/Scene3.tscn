@@ -30,6 +30,9 @@
 [ext_resource type="Script" uid="uid://cs5h6pu4tq0ti" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/Icons.gd" id="22_fcldl"]
 [ext_resource type="AudioStream" uid="uid://lola6yesy8bi" path="res://BSmallAudio/TestBattleMusic.wav" id="22_mcm55"]
 [ext_resource type="Texture2D" uid="uid://bhjv01kwvdxaj" path="res://TempImages/TurtleStunIcon.png" id="23_wfap5"]
+[ext_resource type="AudioStream" uid="uid://dctieldxj00sv" path="res://BSmallAudio/sfx_tick_damage.mp3" id="24_pph7p"]
+[ext_resource type="AudioStream" uid="uid://dp3hbievlltn8" path="res://BSmallAudio/sfx_shield.wav" id="25_xqvke"]
+[ext_resource type="AudioStream" uid="uid://bi3216wv3u6cb" path="res://BSmallAudio/sfx_shield_break.wav" id="26_8rndc"]
 [ext_resource type="Script" uid="uid://cnee6sgsvxtd1" path="res://DiwenFolder/Scripts/ManagerScripts/InventoryManager.gd" id="31_52703"]
 [ext_resource type="Texture2D" uid="uid://d4p0q3r5avi3" path="res://TempImages/PotionIcon2.jpg" id="32_h4o0k"]
 [ext_resource type="Script" uid="uid://ctdp18b1b50qh" path="res://DiwenFolder/Scripts/UIScripts/UIButtonScripts/PotionButton.gd" id="33_mj11a"]
@@ -105,6 +108,10 @@ bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 
 [node name="ExitMenu" parent="." unique_id=800030418 instance=ExtResource("1_wdwy1")]
 
+[node name="AttackChoicePopup" parent="." unique_id=5521783 instance=ExtResource("34_h4o0k")]
+visible = false
+next_scene = "uid://d21j0cfw1qel7"
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=921198973]
 
 [node name="BottomPanel" type="ColorRect" parent="." unique_id=1346790836]
@@ -136,7 +143,7 @@ offset_bottom = 149.0
 [node name="Cat" type="Node2D" parent="." unique_id=2021096576]
 z_index = 2
 script = ExtResource("1_y1nwd")
-debug_attacks = Array[String](["hydro_purify"])
+debug_attacks = 1
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1528609748]
 position = Vector2(-218.00002, 1)
@@ -403,6 +410,15 @@ target = NodePath("..")
 [node name="sfx_basicAttack2" type="AudioStreamPlayer" parent="Turtle" unique_id=612572846]
 stream = ExtResource("10_y1nwd")
 
+[node name="sfx_tick_damage" type="AudioStreamPlayer" parent="Turtle" unique_id=1166589996]
+stream = ExtResource("24_pph7p")
+
+[node name="sfx_shield" type="AudioStreamPlayer" parent="Turtle" unique_id=1128942883]
+stream = ExtResource("25_xqvke")
+
+[node name="sfx_shield_break" type="AudioStreamPlayer" parent="Turtle" unique_id=1964802390]
+stream = ExtResource("26_8rndc")
+
 [node name="TurtleCrazyDiamondIcon" type="TextureRect" parent="Turtle" unique_id=1171220417 node_paths=PackedStringArray("target")]
 offset_left = 294.0
 offset_top = 73.0
@@ -546,10 +562,6 @@ value = 50.0
 fill_mode = 3
 show_percentage = false
 script = ExtResource("34_uubjq")
-
-[node name="AttackChoicePopup" parent="." unique_id=5521783 instance=ExtResource("34_h4o0k")]
-visible = false
-next_scene = "uid://d21j0cfw1qel7"
 
 [node name="PartySystem" type="Node" parent="." unique_id=716607264]
 script = ExtResource("36_8f00t")

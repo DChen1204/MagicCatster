@@ -43,6 +43,19 @@ var drain_health_on_cooldown: bool = true
 @onready var sprite: Sprite2D = $CanarySprite
 var original_modulate: Color
 
+# Sfx for attacks
+@onready var sfx_song = get_node_or_null("sfx_song")
+@onready var sfx_nova1 = get_node_or_null("sfx_nova1")
+@onready var sfx_nova2 = get_node_or_null("sfx_nova2")
+@onready var sfx_tick_damage = get_node_or_null("sfx_tick_damage")
+@onready var sfx_basicAttack2 = get_node_or_null("sfx_basicAttack2")
+
+# Play a sound if that node exists
+func _play_sfx(sfx):
+	if sfx != null:
+		sfx.play()
+		
+
 # UI elements
 @onready var sway_beat_icon = get_node("CanarySwayBeatIcon")
 @onready var lux_arrow_cover = get_node("CanaryArrowCover")
@@ -152,6 +165,7 @@ func canary_bubble_bomb():
 		await get_tree().create_timer(0.3).timeout
 		var this_bubble_bomb_damage = randf_range(BUBBLE_BOMB_DAMAGE_LOW, BUBBLE_BOMB_DAMAGE_HIGH)
 		GameManager.player.got_canary_bubble_bomb(self, this_bubble_bomb_damage)
+		_play_sfx(sfx_basicAttack2)
 	GameManager.player.flashed_once = false
 	
 # Ultimate attack
@@ -159,6 +173,8 @@ func canary_bubble_bomb():
 func canary_lux_arrow():
 	print("Canary used Lux Arrow.")
 	GameManager.turn_log.animate("Turbina shot the devastating Sky-Shattering Lux Arrow!", 1.5)
+	_play_sfx(sfx_nova1)
+	_play_sfx(sfx_nova2)
 	GameManager.player.got_canary_lux_arrow(self, LUX_ARROW_DAMAGE)
 	lux_arrow_countdown = LUX_ARROW_COOLDOWN
 	lux_arrow_on_cooldown = true
@@ -168,6 +184,7 @@ func canary_lux_arrow():
 # Attack Increase Move
 func canary_sway_beat():
 	print("Canary used Sway Beat.")
+	_play_sfx(sfx_song)
 	GameManager.turn_log.animate("Turbina used Sway to My Beat! Her attack is increased permanently.", 1.5)
 	attack += SWAY_BEAT_ATTACK_INCREASE
 	sway_beat_total_attack_increased += SWAY_BEAT_ATTACK_INCREASE
@@ -179,6 +196,7 @@ func canary_sway_beat():
 # Skip turn move
 func canary_whirlwind():
 	print("Canary used Whirl Wind.")
+	_play_sfx(sfx_nova2)
 	GameManager.turn_log.animate("Turbina flapped some whirlwind! Catster lost her balance.", 1.5)
 	GameManager.player.got_canary_whirlwind(self)
 	whirlwind_countdown = WHIRLWIND_COOLDOWN
@@ -194,6 +212,7 @@ func canary_drain_health():
 		else:
 			print("Canary used Drain Health.")
 			super.take_damage(damage)
+			_play_sfx(sfx_tick_damage)
 			drain_health_countdown = DRAIN_HEALTH_COOLDOWN
 			drain_health_on_cooldown = true
 			drain_health_icon.show()

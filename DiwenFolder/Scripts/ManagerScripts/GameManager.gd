@@ -92,9 +92,10 @@ func reset_game():
 	party_manager.reset()
 	#await get_tree().create_timer(1.0).timeout
 	
-	# Choices that carry over between fights
+# Choices that carry over between fights
 var chosen_attack: String = ""
 var chosen_attack2: String = ""
+var chosen_attack3: String = ""
 
 # Clear everything tied to the current battle scene
 func clear_battle_state():
@@ -117,15 +118,56 @@ const START_SCREEN: String = "res://DiwenFolder/StartScreen.tscn"
 
 # Begin a fresh run from the start screen
 func start_new_game(first_scene: String):
+	end_arcade()
 	chosen_attack = ""
 	chosen_attack2 = ""
+	chosen_attack3 = ""
 	go_to_scene(first_scene)
 
 # Leave the current fight and return to the start screen (restarts the game)
 func go_to_start_screen():
+	end_arcade()
 	chosen_attack = ""
 	chosen_attack2 = ""
+	chosen_attack3 = ""
 	go_to_scene(ProjectSettings.get_setting("application/run/main_scene"))
 	
 func get_turn_number() -> int:
 	return turn_manager.turn_number
+	
+# ---------- Arcade mode ----------
+var arcade_mode: bool = false
+var arcade_fights: Array[String] = []   # scene paths, in order
+var arcade_index: int = 0
+
+# Called by the Arcade loadout screen
+func start_arcade(fight_scenes: Array[String], loadout: Array[String]):
+	clear_battle_state()
+	arcade_mode = true
+	arcade_fights = fight_scenes
+	arcade_index = 0
+	# The Cat reads these three slots in add_chosen_attack()
+	chosen_attack = loadout[0]    # hydro_cleanse / hydro_purify
+	chosen_attack2 = loadout[1]   # earth_shield / earth_dust
+	chosen_attack3 = loadout[2]   # canary_song / canary_nova
+	go_to_scene(arcade_fights[0])
+
+# Called when a fight is won in arcade mode
+func arcade_fight_won():
+	arcade_index += 1
+	if arcade_index >= arcade_fights.size():
+		arcade_complete()
+	else:
+		go_to_scene(arcade_fights[arcade_index])
+
+func arcade_complete():
+	# Swap this for a congratulations scene later
+	go_to_start_screen()
+
+func end_arcade():
+	arcade_mode = false
+	arcade_fights = []
+	arcade_index = 0
+
+func get_arcade_progress_text() -> String:
+	return "Arcade: Fight %d / %d" % [arcade_index + 1, arcade_fights.size()]

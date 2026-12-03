@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cgn3uu8y2fm8h" path="res://DiwenFolder/Scripts/ManagerScripts/StartScreen.gd" id="1_ql5wk"]
 [ext_resource type="PackedScene" uid="uid://nv0asuka4fli" path="res://DiwenFolder/Scenes/Scene2.tscn" id="2_oj7qt"]
+[ext_resource type="PackedScene" uid="uid://ee7oyera4j6f" path="res://DiwenFolder/Scenes/ArcadeMode.tscn" id="3_gifdd"]
 
 [node name="StartScreeen" type="Control" unique_id=1821180603]
 layout_mode = 3
@@ -12,6 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ql5wk")
 first_scene = ExtResource("2_oj7qt")
+arcade_scene = ExtResource("3_gifdd")
 
 [node name="Background" type="ColorRect" parent="." unique_id=594502925]
 layout_mode = 0
@@ -48,4 +50,9 @@ horizontal_alignment = 1
 [node name="StartButton" type="Button" parent="Center/VBox" unique_id=1609467824]
 custom_minimum_size = Vector2(220, 60)
 layout_mode = 2
-text = "START"
+text = "STORY MODE"
+
+[node name="ArcadeButton" type="Button" parent="Center/VBox" unique_id=1536914764]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+text = "ARCADE MODE"
