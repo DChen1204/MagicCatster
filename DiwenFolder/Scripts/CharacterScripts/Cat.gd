@@ -57,10 +57,10 @@ const HYDRO_PURIFY_AMOUNT: float = 90
 
 
 const EARTH_SHIELD_COOLDOWN: int = 5
-const EARTH_SHIELD_PERCENTAGE: float = 0.5
+const EARTH_SHIELD_PERCENTAGE: float = 0.4
 
-const EARTH_DUST_DAMAGE: float = 40.0
-const EARTH_DUST_TICK_DAMAGE: float = 40.0 
+const EARTH_DUST_DAMAGE: float = 100.0
+const EARTH_DUST_TICK_DAMAGE: float = 100.0 
 const EARTH_DUST_DURATION: int = 5
 const EARTH_DUST_COOLDOWN: int = 5
 
@@ -292,12 +292,8 @@ func play_turn():
 			if is_dead:
 				return  # the burn finished her off, the turn manager stops on its own
 		else:
-			GameManager.turn_log.animate("Catster prepares her next move", 1.0)
+			GameManager.turn_log.animate("Catster prepares her next move.", 0.5)
 
-		# Default text while the player picks an action
-		await get_tree().create_timer(0.5).timeout
-		GameManager.turn_log.animate("Catster prepares her next move.", 0.5)
-		
 		has_acted = false
 		is_my_turn = true
 		# Block from the last turn wears off
@@ -421,8 +417,8 @@ func cat_earth_shield():
 		return
 	await get_tree().create_timer(0.5).timeout
 	print("Cat used Earth Shield.")
-	GameManager.turn_log.animate("Catster called Rock for Earth Shield.", 1.0)
-	shield = max_shield * EARTH_SHIELD_PERCENTAGE
+	GameManager.turn_log.animate("Catster called Basalt for Earth Shield.", 1.0)
+	shield += max_shield * EARTH_SHIELD_PERCENTAGE
 	shield = clampf(shield, shield, max_shield)
 	earth_shield_button.disabled = true
 	GameManager.party_manager.shake_turtle()
@@ -442,7 +438,7 @@ func cat_earth_dust():
 		return
 	await get_tree().create_timer(0.5).timeout
 	print("Cat used Earth Dust.")
-	GameManager.turn_log.animate("Catster called Rock for Earth Dust.", 1.0)
+	GameManager.turn_log.animate("Catster called Basalt for Earth Dust.", 1.0)
 	earth_dust_on = true
 	earth_dust_current_turn = 0
 	earth_dust_on_cooldown = true
@@ -469,12 +465,10 @@ func cat_canary_song():
 	canary_song_on_cooldown = true
 	canary_song_countdown = CANARY_SONG_COOLDOWN
 	canary_song_button.disabled = true
+	GameManager.party_manager.shake_canary()
 	_refresh_attack()
-	if GameManager.party_manager.has_method("shake_canary"):
-		GameManager.party_manager.shake_canary()
 	await get_tree().create_timer(2.0).timeout
-	if GameManager.party_manager.has_method("call_canary"):
-		GameManager.party_manager.call_canary()
+	GameManager.party_manager.call_canary()
 	sway_beat_icon.show()
 	sway_beat_icon.update_tooltip()
 
@@ -488,15 +482,13 @@ func cat_canary_nova():
 	GameManager.turn_log.animate("Catster called Turbina for Canary Nova!", 1.0)
 	_play_sfx(sfx_nova1)
 	_play_sfx(sfx_nova2)
-	if GameManager.party_manager.has_method("shake_canary"):
-		GameManager.party_manager.shake_canary()
+	GameManager.party_manager.shake_canary()
 	await get_tree().create_timer(1.2).timeout
 	GameManager.enemy.got_cat_canary_nova(self, CANARY_NOVA_POWER)
 	_play_sfx(sfx_ult_scratch)
 	print("Cat used Canary Nova.")
 	await get_tree().create_timer(1.0).timeout
-	if GameManager.party_manager.has_method("call_canary"):
-		GameManager.party_manager.call_canary()
+	GameManager.party_manager.call_canary()
 	
 	
 # Hover text for the skill buttons
@@ -513,9 +505,9 @@ func get_skill_tooltip(skill_name: String) -> String:
 		"purify":
 			return "Cooldown: %d turns.\nCall Poseidon to heal %d HP." % [HYDRO_PURIFY_COOLDOWN, HYDRO_PURIFY_AMOUNT]
 		"shield":
-			return "Cooldown: %d turns.\nCall Rock to create a %d HP Shield." % [EARTH_SHIELD_COOLDOWN, EARTH_SHIELD_PERCENTAGE * max_shield]
+			return "Cooldown: %d turns.\nCall Basalt to create a %d HP Shield." % [EARTH_SHIELD_COOLDOWN, EARTH_SHIELD_PERCENTAGE * max_shield]
 		"dust":
-			return "Cooldown: %d turns.\nCall Rock to deal %d power damage per turn for %d turns." % [EARTH_DUST_COOLDOWN, EARTH_DUST_DAMAGE, EARTH_DUST_DURATION]
+			return "Cooldown: %d turns.\nCall Basalt to deal %d power damage per turn for %d turns." % [EARTH_DUST_COOLDOWN, EARTH_DUST_DAMAGE, EARTH_DUST_DURATION]
 		"song":
 			return "Cooldown: %d turns after it ends.\nCall Turbina to sing: +%d%% attack for %d turns." % [CANARY_SONG_COOLDOWN, (CANARY_SONG_ATTACK_MULT - 1.0) * 100, CANARY_SONG_DURATION]
 		"nova":
@@ -612,13 +604,15 @@ func cat_resolve_countdowns():
 			canary_song_on_cooldown = false
 			canary_song_countdown = CANARY_SONG_COOLDOWN
 			canary_song_button.disabled = false
+			GameManager.party_manager.call_canary()
 	
 	if canary_nova_unlocked and canary_nova_on_cooldown:
 		canary_nova_countdown -= 1
 		if canary_nova_countdown < 1:
 			canary_nova_on_cooldown = false
 			canary_nova_countdown = CANARY_NOVA_COOLDOWN
-			canary_nova_button.disabled = false		
+			canary_nova_button.disabled = false
+			GameManager.party_manager.call_canary()		
 
 # Turtle list
 func got_turtle_bite_dust(attacker: Character, dmg_percentage: float):

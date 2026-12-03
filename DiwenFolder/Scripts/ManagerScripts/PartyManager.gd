@@ -46,9 +46,9 @@ func show_portraits():
 		turtle_portrait.show()
 		canary_portrait.hide()
 	else:
-		goldfish_portrait.hide()
-		turtle_portrait.hide()
-		canary_portrait.hide()
+		goldfish_portrait.show()
+		turtle_portrait.show()
+		canary_portrait.show()
 		
 func hide_combat_pics():
 	goldfish_combat_pic.hide()
@@ -85,7 +85,10 @@ func call_turtle():
 		brighten_portrait(turtle_portrait)
 		
 func call_canary():
-	print("NOT IMPLEMENTED YET!")
+	if (GameManager.player.canary_song_unlocked == true and GameManager.player.canary_song_on_cooldown == true) or (GameManager.player.canary_nova_unlocked == true and GameManager.player.canary_nova_on_cooldown == true):
+		darken_portrait(canary_portrait)
+	elif (GameManager.player.canary_song_unlocked == true and GameManager.player.canary_song_on_cooldown == false) or (GameManager.player.canary_nova_unlocked == true and GameManager.player.canary_nova_on_cooldown == false):
+		brighten_portrait(canary_portrait)
 
 func undim_party():
 	call_goldfish()

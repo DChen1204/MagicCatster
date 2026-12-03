@@ -6,9 +6,9 @@ extends Character
 
 """
 Stats of the Canary 2
-Base Attack = 250
-Base Defense = 300
-Base Health = 1000
+Base Attack = 300
+Base Defense = 350
+Base Health = 1100
 Play Character = false
 SP = 0
 Character Name = Surbina
@@ -54,7 +54,7 @@ var original_modulate: Color
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(250, 300, 1000, false)
+	super.assign_stats(300, 350, 1100, false)
 	super.set_character_name("Surbina")
 	
 	health_changed.emit()

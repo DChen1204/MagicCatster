@@ -125,6 +125,17 @@ func reset():
 	sprite.texture = tex_normal
 	sprite.rotation_degrees = 0
 	
+	# Hide icons and UI
+	crazy_diamond_icon.update_tooltip()
+	crazy_diamond_icon.hide()
+	stun_icon.update_tooltip()
+	stun_icon.hide()
+	dust_icon.update_tooltip()
+	dust_icon.hide()
+	#shield_cover.hide()
+	shield_bar.hide()
+	shield_display.hide()
+	
 
 # Play its turn
 func play_turn():

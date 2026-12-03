@@ -6,24 +6,24 @@ extends Character
 
 """
 Stats of the Turtle 2
-Base Attack = 200
-Base Defense = 500
-Base Health = 500
+Base Attack = 250
+Base Defense = 550
+Base Health = 600
 Play Character = false
 SP = 0
 Character Name = Obsidian
 """
 
 # Constants 
-const BITE_DUST_DAMAGE: float = 20.0		# Initial damage of Bite Dust
+const BITE_DUST_DAMAGE: float = 25.0		# Initial damage of Bite Dust
 const BITE_DUST_TICK_DAMAGE: float = 20.0 	# Tick damage of Bite Dust per turn
 const BITE_DUST_DURATION: int = 5			# Number of turns Bite Dust ticks
 
 const CRAZY_DIAMOND_SHEILD_REPAIR: float = 0.10		# The percentage of every shield repair
 const CRAZY_DIAMOND_SHIELD_TURN: int = 4			# Number of turns before shield repair
 
-const EMERALD_SPLASH_EMERALD_DAMAGE_LOW: float = 15 	# Lowest damage for one emerald
-const EMERALD_SPLASH_EMERALD_DAMAGE_HIGH: float = 25	# Highest damage for one emerald
+const EMERALD_SPLASH_EMERALD_DAMAGE_LOW: float = 18 	# Lowest damage for one emerald
+const EMERALD_SPLASH_EMERALD_DAMAGE_HIGH: float = 28	# Highest damage for one emerald
 const EMERALD_SPLASH_EMERALD_COUNT: int = 4				# The number of emeralds shot in one emerald splash
 
 const SHIELD_MODIFIER: float = 2.0
@@ -65,7 +65,7 @@ var crazy_diamond_current_turn: int = 0
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(200, 500, 500, false)
+	super.assign_stats(250, 550, 600, false)
 	super.set_character_name("Obsidian")
 
 	health_changed.emit()
@@ -120,6 +120,17 @@ func reset():
 	sprite.texture = tex_normal
 	sprite.rotation_degrees = 0
 	
+	# Hide icons and UI
+	crazy_diamond_icon.update_tooltip()
+	crazy_diamond_icon.hide()
+	stun_icon.update_tooltip()
+	stun_icon.hide()
+	dust_icon.update_tooltip()
+	dust_icon.hide()
+	#shield_cover.hide()
+	shield_bar.hide()
+	shield_display.hide()
+	
 
 # Play its turn
 func play_turn():
@@ -144,6 +155,8 @@ func play_turn():
 # Enemy AI deciding what to do in its turn
 func decide_action():
 	
+	turtle_resolve_tick_damage()
+	
 	# Stunned after shield break
 	if stunned:
 		turtle_stunned()
@@ -162,7 +175,6 @@ func decide_action():
 	# If play is dusted, resolve tick damage and do emerald sp'ash
 	# Else just do emerald splash
 	if player_dusted:
-		turtle_resolve_tick_damage()
 		turtle_emerald_splash()
 	else:
 		turtle_bite_dust()
@@ -197,8 +209,8 @@ func turtle_crazy_diamond():
 	var damage = health - 2
 	take_damage(damage)
 	sprite.texture = tex_shield
-	player_dusted = false
-	dust_icon.hide()
+	#player_dusted = false
+	#dust_icon.hide()
 	crazy_diamond_used = true
 	crazy_diamond_icon.show()
 	#shield_cover.show()
@@ -230,7 +242,10 @@ func turtle_has_shield():
 		crazy_diamond_current_turn = 0
 	else:
 		crazy_diamond_current_turn += 1
-		turtle_emerald_splash()
+		if !player_dusted:
+			turtle_bite_dust()
+		else:
+			turtle_emerald_splash()
 		
 # Resolve Tick damage
 func turtle_resolve_tick_damage():
@@ -397,10 +412,45 @@ func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
 			
 func got_cat_earth_dust_tick(attacker: Character, dmg_percentage: float):
 	# Damage over time ignores the shield
-	var damage = (attacker.attack / self.defense) * dmg_percentage
-	if damage > 0:
-		print("Turtle takes %f health damage." % damage)
-		super.take_damage(damage)
+	
+	#var damage = (attacker.attack / self.defense) * dmg_percentage
+	#if damage > 0:
+	#	print("Turtle takes %f health damage." % damage)
+	#	super.take_damage(damage)
+	#	got_hit_effect()
+	
+	# DO NOT ignore shields! 
+	# Different damage types to resolve shields
+	var ability_damage = (attacker.attack / self.defense) * dmg_percentage
+	var health_damage = ability_damage
+	
+	# When there is a shield
+	if shield > 0:
+		# When shield is greater or equal to than the ability damage,
+		# Subtract the ability damage from the shield 
+		# Make health_damage 0
+		if shield >= ability_damage:
+			shield = shield - ability_damage
+			health_damage = 0
+			#shield_flash()
+		
+		# When the shield is smaller than the ability damage (shield break)
+		# Subtract the remaining shield from the ability damage to get health damage
+		else:
+			health_damage = 0
+			shield = 0
+			stunned = true
+			crazy_diamond_icon.hide()
+			stun_icon.show()
+			sprite.rotation_degrees = 180
+			sprite.texture = tex_normal
+			#shield_cover.hide()
+		shield_changed.emit()
+
+	# Calculate health loss
+	if health_damage > 0:
+		print("Turtle takes %f health damage." % health_damage)
+		super.take_damage(health_damage)
 		got_hit_effect()
 	
 func got_cat_canary_nova(attacker: Character, dmg_percentage: float):

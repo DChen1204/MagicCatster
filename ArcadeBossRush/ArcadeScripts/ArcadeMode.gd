@@ -18,8 +18,8 @@ const ABILITIES = [
 		{"id": "hydro_purify", "name": "Hydro Purify", "desc": "Heal 90 HP at once. Cooldown 3 turns."},
 	],
 	[
-		{"id": "earth_shield", "name": "Earth Shield", "desc": "Gain a shield worth half your max HP. Cooldown 5 turns."},
-		{"id": "earth_dust", "name": "Earth Dust", "desc": "40 damage now and 40 per turn for 5 turns. Cooldown 5 turns."},
+		{"id": "earth_shield", "name": "Earth Shield", "desc": "Gain a shield worth 40% your max HP. Cooldown 5 turns."},
+		{"id": "earth_dust", "name": "Earth Dust", "desc": "100 damage now and 100 per turn for 5 turns. Cooldown 5 turns."},
 	],
 	[
 		{"id": "canary_song", "name": "Canary Song", "desc": "+50% attack for 3 turns. Usable again 3 turns after it ends."},

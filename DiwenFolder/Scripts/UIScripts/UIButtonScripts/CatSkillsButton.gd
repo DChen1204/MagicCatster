@@ -39,7 +39,7 @@ func _on_pressed() -> void:
 		Skill.SHIELD:
 			attacker.cat_earth_shield()
 		Skill.DUST:
-			attacker.cat_earth_dust(target)
+			attacker.cat_earth_dust()
 		Skill.SONG:
 			attacker.cat_canary_song()
 		Skill.NOVA:

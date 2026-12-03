@@ -500,7 +500,7 @@ offset_right = 56.003998
 offset_bottom = 16.543999
 theme_override_font_sizes/normal_font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_67d8c")
-text = "Rock"
+text = "Basalt"
 horizontal_alignment = 1
 
 [node name="Background" type="ColorRect" parent="PartySystem/TurtlePortrait" unique_id=220700175]

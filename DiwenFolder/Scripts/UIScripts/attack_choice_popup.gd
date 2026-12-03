@@ -23,14 +23,14 @@ func _ready() -> void:
 		option_b.pressed.connect(_choose.bind("hydro_purify"))
 		
 	elif get_tree().get_current_scene().scene_file_path == "res://DiwenFolder/Scenes/Scene3.tscn":	
-		message.text = "Victory! Rock will aid you in future fights"
-		message.text = "Choose a new skill that Rock will perform for you in future fights"
+		message.text = "Victory! Basalt will aid you in future fights"
+		message.text = "Choose a new skill that Basalt will perform for you in future fights"
 		option_a.text = "Earth Shield"
 		option_b.text = "Earth Dust"
 		
 		# Hover text describing what each attack does
-		option_a.tooltip_text = "Earth Shield: Gain a 50% health shield. Cooldown: 5 turns."
-		option_b.tooltip_text = "Earth Dust: Deals 40 power damage per turn for 5 turns."
+		option_a.tooltip_text = "Earth Shield: Gain a 40% health shield. Cooldown: 5 turns."
+		option_b.tooltip_text = "Earth Dust: Deals 100 power damage per turn for 5 turns."
 		
 		option_a.pressed.connect(_choose.bind("earth_shield"))
 		option_b.pressed.connect(_choose.bind("earth_dust"))
@@ -62,6 +62,8 @@ func _choose(attack_id: String) -> void:
 		GameManager.chosen_attack = attack_id
 	elif get_tree().get_current_scene().scene_file_path == "res://DiwenFolder/Scenes/Scene3.tscn":
 		GameManager.chosen_attack2 = attack_id
+	elif get_tree().get_current_scene().scene_file_path == "res://DiwenFolder/Scenes/Scene4.tscn":	
+		GameManager.chosen_attack3 = attack_id
 	print("Player chose: ", attack_id)
 	GameManager.sp_potion_on_record = GameManager.inventory_manager.inventory["SP_potion"]
 	GameManager.go_to_scene(next_scene)
