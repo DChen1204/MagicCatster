@@ -202,9 +202,9 @@ attacker = NodePath("..")
 target = NodePath("../../Canary2")
 
 [node name="UltButton" type="Button" parent="Cat" unique_id=1546503324 node_paths=PackedStringArray("attacker", "target")]
-offset_left = 386.0
+offset_left = 374.0
 offset_top = 217.0
-offset_right = 566.0
+offset_right = 554.0
 offset_bottom = 257.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_phslf")
@@ -374,10 +374,10 @@ attacker = NodePath("..")
 target = NodePath("../../Canary2")
 
 [node name="SongButton" type="Button" parent="Cat" unique_id=1501727688 node_paths=PackedStringArray("attacker", "target")]
-offset_left = 388.0
-offset_top = 269.0
-offset_right = 569.0
-offset_bottom = 309.0
+offset_left = 375.0
+offset_top = 271.0
+offset_right = 556.0
+offset_bottom = 311.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_odmnn")
 text = "CANARY SONG"
@@ -387,10 +387,10 @@ attacker = NodePath("..")
 target = NodePath("..")
 
 [node name="NovaButton" type="Button" parent="Cat" unique_id=798602917 node_paths=PackedStringArray("attacker", "target")]
-offset_left = 388.0
-offset_top = 269.0
-offset_right = 569.0
-offset_bottom = 309.0
+offset_left = 375.0
+offset_top = 271.0
+offset_right = 556.0
+offset_bottom = 311.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_odmnn")
 text = "WHIRLWIND NOVA"
@@ -432,10 +432,10 @@ offset_bottom = 102.0
 color = Color(0.7177393, 0.45552713, 0.72069496, 0.49411765)
 
 [node name="CatDustIcon" type="TextureRect" parent="Cat" unique_id=31873300 node_paths=PackedStringArray("target")]
-offset_left = 296.0
-offset_top = -96.0
-offset_right = 356.0
-offset_bottom = -44.0
+offset_left = 322.0
+offset_top = 22.0
+offset_right = 382.0
+offset_bottom = 74.0
 texture = ExtResource("21_dy3r3")
 expand_mode = 1
 script = ExtResource("18_i5b2b")
@@ -618,6 +618,7 @@ expand_mode = 1
 script = ExtResource("18_i5b2b")
 icon = 6
 target = NodePath("..")
+metadata/_edit_lock_ = true
 
 [node name="CanaryDrainHealthIcon" type="TextureRect" parent="Canary2" unique_id=563417672 node_paths=PackedStringArray("target")]
 offset_left = 399.0
@@ -636,6 +637,7 @@ offset_top = -93.0
 offset_right = 307.0
 offset_bottom = 101.0
 color = Color(0.6212375, 0.16343307, 0.09321395, 0.3764706)
+metadata/_edit_lock_ = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Canary2" unique_id=100887766]
 offset_left = 69.0
@@ -715,7 +717,7 @@ offset_right = 56.003998
 offset_bottom = 16.543999
 theme_override_font_sizes/normal_font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_87ia2")
-text = "Rock"
+text = "Basalt"
 horizontal_alignment = 1
 
 [node name="Background" type="ColorRect" parent="PartySystem/TurtlePortrait" unique_id=806742646]

@@ -113,7 +113,7 @@ bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 
 [node name="AttackChoicePopup" parent="." unique_id=5521783 instance=ExtResource("38_jplfu")]
 visible = false
-next_scene = "uid://d21j0cfw1qel7"
+next_scene = "uid://c3om3rm0lajfm"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=690108775]
 
@@ -170,6 +170,7 @@ turn_manager = NodePath("..")
 [node name="Cat" type="Node2D" parent="." unique_id=1485739970]
 z_index = 2
 script = ExtResource("5_dn70o")
+debug_attacks = 10
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1771500039]
 position = Vector2(-206, -7)
@@ -672,7 +673,7 @@ offset_right = 56.003998
 offset_bottom = 16.543999
 theme_override_font_sizes/normal_font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_87ia2")
-text = "Rock"
+text = "Basalt"
 horizontal_alignment = 1
 
 [node name="Background" type="ColorRect" parent="PartySystem/TurtlePortrait" unique_id=806742646]

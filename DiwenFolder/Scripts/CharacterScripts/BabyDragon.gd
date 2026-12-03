@@ -354,7 +354,43 @@ func _lock_player(on: bool):
 	
 # List of affected skills
 func got_cat_pounce(attacker: Character, dmg_percentage: float):
-	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
+	#_receive_hit((attacker.attack / self.defense) * dmg_percentage)
+	if changing_phase: return
+	# Different damage types to resolve shields
+	var ability_damage = (attacker.attack / self.defense) * dmg_percentage
+	var shield_damage = (attacker.attack / self.defense) * dmg_percentage * 2
+	var combined_damage = ability_damage + shield_damage
+	var health_damage = ability_damage
+	
+	# When there is a shield
+	if shield > 0:
+		# When shield is greater or equal to than the combined damage,
+		# Subtract the combined damage from the shield 
+		# Make health_damage 0
+		if shield >= combined_damage:
+			shield = shield - combined_damage
+			health_damage = 0
+			shield_flash()
+		
+		# When the shield is smaller than the combined damage (shield break)
+		# Subtract the shield damage from the shield (clamped)
+		# Subtract the remaining shield from the ability damage to get health damage
+		else:
+			shield = shield - shield_damage
+			shield = clampf(shield, 0, shield)
+			health_damage = ability_damage - shield
+			shield = 0
+			#shield_cover.hide()
+		shield_changed.emit()
+	if shield <= 0:
+		_show_shield_ui(false)
+	# Calculate health loss
+	if health_damage > 0:
+		print("Baby Dragon takes %f damage." % health_damage)
+		super.take_damage(health_damage)
+		print("After hit: health = ", health, ", phase = ", phase)
+	got_hit_effect()
+		
 func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
 func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
