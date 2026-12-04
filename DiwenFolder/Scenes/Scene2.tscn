@@ -33,7 +33,7 @@
 [ext_resource type="Script" uid="uid://dwxpko2o7qocc" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/PotionBar.gd" id="31_8lyrt"]
 [ext_resource type="Script" uid="uid://dt70ijot2wppe" path="res://DiwenFolder/Scripts/ManagerScripts/PartyManager.gd" id="32_5k067"]
 [ext_resource type="Texture2D" uid="uid://7vgevvjo4cfx" path="res://BrookynArt/Rock_ver.1.png" id="33_go3hv"]
-[ext_resource type="Texture2D" uid="uid://bmmsnpaiv1v22" path="res://TempImages/CanarySprite2.jpg" id="34_5ijur"]
+[ext_resource type="Texture2D" uid="uid://dq8s38w1ow4ei" path="res://BrookynArt/Canary_Sprite.png" id="34_go3hv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5k067"]
 bg_color = Color(0.98039216, 0, 0, 1)
@@ -518,10 +518,10 @@ offset_bottom = 36.575993
 
 [node name="CanaryPortrait" type="TextureRect" parent="PartySystem" unique_id=1887340182]
 offset_left = -561.0
-offset_top = 86.0
+offset_top = 85.0
 offset_right = -478.0
-offset_bottom = 151.0
-texture = ExtResource("34_5ijur")
+offset_bottom = 150.0
+texture = ExtResource("34_go3hv")
 expand_mode = 1
 
 [node name="CanaryNameLabel" type="RichTextLabel" parent="PartySystem/CanaryPortrait" unique_id=1257081759]
@@ -540,6 +540,19 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_v0fhp")
 text = "Turbina"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="ColorRect" parent="PartySystem/CanaryPortrait" unique_id=1858295193]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.573
+anchor_right = 0.5
+anchor_bottom = 0.573
+offset_left = -42.5
+offset_top = -38.245
+offset_right = 40.5
+offset_bottom = 33.754997
 
 [node name="GoldfishCombatPic" type="TextureRect" parent="PartySystem" unique_id=274947767]
 visible = false
@@ -565,5 +578,5 @@ offset_left = -71.0
 offset_top = -44.0
 offset_right = 40.0
 offset_bottom = 50.0
-texture = ExtResource("34_5ijur")
+texture = ExtResource("34_go3hv")
 expand_mode = 1
