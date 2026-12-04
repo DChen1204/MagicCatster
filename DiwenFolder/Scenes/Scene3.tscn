@@ -40,7 +40,7 @@
 [ext_resource type="Script" uid="uid://dwxpko2o7qocc" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/PotionBar.gd" id="34_uubjq"]
 [ext_resource type="Script" uid="uid://dt70ijot2wppe" path="res://DiwenFolder/Scripts/ManagerScripts/PartyManager.gd" id="36_8f00t"]
 [ext_resource type="Texture2D" uid="uid://bk8blwefqr11i" path="res://BrookynArt/Posideon_Sprite.png" id="37_pph7p"]
-[ext_resource type="Texture2D" uid="uid://bmmsnpaiv1v22" path="res://TempImages/CanarySprite2.jpg" id="38_437qj"]
+[ext_resource type="Texture2D" uid="uid://dq8s38w1ow4ei" path="res://BrookynArt/Canary_Sprite.png" id="41_xqvke"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q2kye"]
 bg_color = Color(0.9647059, 0.07058824, 0.043137256, 1)
@@ -92,16 +92,16 @@ bg_color = Color(0.2123048, 0.21230489, 0.21230471, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f00t"]
 bg_color = Color(0.4, 0.6, 0.91764706, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqvke"]
-bg_color = Color(0, 0, 0, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rndc"]
-bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
+bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcm55"]
 bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8l53p"]
+bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0tvd"]
 bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 
 [node name="Scene3" type="Node2D" unique_id=1341640545]
@@ -563,27 +563,27 @@ fill_mode = 3
 show_percentage = false
 script = ExtResource("34_uubjq")
 
-[node name="PartySystem" type="Node" parent="." unique_id=716607264]
+[node name="PartySystem" type="Node" parent="." unique_id=681979677]
 script = ExtResource("36_8f00t")
 
-[node name="PartyLabel" type="RichTextLabel" parent="PartySystem" unique_id=2100454376]
+[node name="PartyLabel" type="RichTextLabel" parent="PartySystem" unique_id=1086298721]
 offset_left = -566.0
 offset_top = -126.0
 offset_right = -353.0
 offset_bottom = -91.0
 theme_override_font_sizes/normal_font_size = 23
-theme_override_styles/normal = SubResource("StyleBoxFlat_xqvke")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rndc")
 text = "Adventure Party"
 horizontal_alignment = 1
 
-[node name="GoldfishPortrait" type="TextureRect" parent="PartySystem" unique_id=32596215]
+[node name="GoldfishPortrait" type="TextureRect" parent="PartySystem" unique_id=1679089997]
 offset_left = -571.0
 offset_top = -96.0
 offset_right = -475.0
 texture = ExtResource("37_pph7p")
 expand_mode = 1
 
-[node name="GoldfishNameLabel" type="RichTextLabel" parent="PartySystem/GoldfishPortrait" unique_id=563414880]
+[node name="GoldfishNameLabel" type="RichTextLabel" parent="PartySystem/GoldfishPortrait" unique_id=508724643]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.562
@@ -595,11 +595,11 @@ offset_top = -16.04
 offset_right = 55.048004
 offset_bottom = 15.959999
 theme_override_font_sizes/normal_font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_8rndc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_mcm55")
 text = "Poseidon"
 horizontal_alignment = 1
 
-[node name="Background" type="ColorRect" parent="PartySystem/GoldfishPortrait" unique_id=1117823447]
+[node name="Background" type="ColorRect" parent="PartySystem/GoldfishPortrait" unique_id=1475559207]
 z_index = -1
 layout_mode = 1
 anchors_preset = -1
@@ -612,7 +612,7 @@ offset_top = -38.008003
 offset_right = 43.0
 offset_bottom = 37.991997
 
-[node name="TurtlePortrait" type="TextureRect" parent="PartySystem" unique_id=1494286505]
+[node name="TurtlePortrait" type="TextureRect" parent="PartySystem" unique_id=1264882849]
 offset_left = -562.0
 offset_top = -10.0
 offset_right = -476.0
@@ -620,7 +620,7 @@ offset_bottom = 78.0
 texture = ExtResource("21_mj11a")
 expand_mode = 1
 
-[node name="TurtleNameLabel" type="RichTextLabel" parent="PartySystem/TurtlePortrait" unique_id=1622013633]
+[node name="TurtleNameLabel" type="RichTextLabel" parent="PartySystem/TurtlePortrait" unique_id=753570603]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.6860001
@@ -632,11 +632,11 @@ offset_top = -16.456001
 offset_right = 56.003998
 offset_bottom = 16.543999
 theme_override_font_sizes/normal_font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_mcm55")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8l53p")
 text = "Basalt"
 horizontal_alignment = 1
 
-[node name="Background" type="ColorRect" parent="PartySystem/TurtlePortrait" unique_id=407615889]
+[node name="Background" type="ColorRect" parent="PartySystem/TurtlePortrait" unique_id=105053566]
 z_index = -1
 layout_mode = 1
 anchors_preset = -1
@@ -649,15 +649,15 @@ offset_top = -35.424
 offset_right = 40.0
 offset_bottom = 36.575993
 
-[node name="CanaryPortrait" type="TextureRect" parent="PartySystem" unique_id=2111660661]
+[node name="CanaryPortrait" type="TextureRect" parent="PartySystem" unique_id=390190385]
 offset_left = -561.0
-offset_top = 86.0
+offset_top = 85.0
 offset_right = -478.0
-offset_bottom = 151.0
-texture = ExtResource("38_437qj")
+offset_bottom = 150.0
+texture = ExtResource("41_xqvke")
 expand_mode = 1
 
-[node name="CanaryNameLabel" type="RichTextLabel" parent="PartySystem/CanaryPortrait" unique_id=428409416]
+[node name="CanaryNameLabel" type="RichTextLabel" parent="PartySystem/CanaryPortrait" unique_id=1677877670]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.7530001
@@ -669,12 +669,25 @@ offset_top = -14.994999
 offset_right = 56.50099
 offset_bottom = 15.005001
 theme_override_font_sizes/normal_font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_8l53p")
+theme_override_styles/normal = SubResource("StyleBoxFlat_k0tvd")
 text = "Turbina"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="GoldfishCombatPic" type="TextureRect" parent="PartySystem" unique_id=98474328]
+[node name="Background" type="ColorRect" parent="PartySystem/CanaryPortrait" unique_id=262282029]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.573
+anchor_right = 0.5
+anchor_bottom = 0.573
+offset_left = -42.5
+offset_top = -38.245
+offset_right = 40.5
+offset_bottom = 33.754997
+
+[node name="GoldfishCombatPic" type="TextureRect" parent="PartySystem" unique_id=1807122856]
 visible = false
 offset_left = -94.0
 offset_top = -89.0
@@ -683,7 +696,7 @@ offset_bottom = 60.0
 texture = ExtResource("37_pph7p")
 expand_mode = 1
 
-[node name="TurtleCombatPic" type="TextureRect" parent="PartySystem" unique_id=1247283203]
+[node name="TurtleCombatPic" type="TextureRect" parent="PartySystem" unique_id=731622680]
 visible = false
 offset_left = -81.0
 offset_top = -66.0
@@ -692,11 +705,11 @@ offset_bottom = 58.0
 texture = ExtResource("21_mj11a")
 expand_mode = 1
 
-[node name="CanaryCombatPic" type="TextureRect" parent="PartySystem" unique_id=860768564]
+[node name="CanaryCombatPic" type="TextureRect" parent="PartySystem" unique_id=2078333469]
 visible = false
 offset_left = -71.0
 offset_top = -44.0
 offset_right = 40.0
 offset_bottom = 50.0
-texture = ExtResource("38_437qj")
+texture = ExtResource("41_xqvke")
 expand_mode = 1

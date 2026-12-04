@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://ee7oyera4j6f"]
 
 [ext_resource type="Script" uid="uid://b14luvnoml15l" path="res://ArcadeBossRush/ArcadeScripts/ArcadeMode.gd" id="1_7jnho"]
+[ext_resource type="PackedScene" uid="uid://cysvbcnht5ldb" path="res://ArcadeBossRush/Goldfish2.tscn" id="2_6taow"]
 [ext_resource type="PackedScene" uid="uid://dadnjsgfsal5r" path="res://ArcadeBossRush/TurtleScene2.tscn" id="2_fb6lx"]
 [ext_resource type="PackedScene" uid="uid://c46icfnaqvmmd" path="res://ArcadeBossRush/CanaryScene2.tscn" id="3_mnmpg"]
+[ext_resource type="PackedScene" uid="uid://cnngako30f2p3" path="res://ArcadeBossRush/Dragon2.tscn" id="5_amnnh"]
+[ext_resource type="PackedScene" uid="uid://6cc8hjb263sy" path="res://ArcadeBossRush/Goldfish3.tscn" id="5_pwhen"]
+[ext_resource type="PackedScene" uid="uid://ccnmydbcikim1" path="res://ArcadeBossRush/TurtleScene3.tscn" id="6_0opwp"]
+[ext_resource type="PackedScene" uid="uid://dnqd3gh3v8qte" path="res://ArcadeBossRush/CanaryScene3.tscn" id="7_r70b3"]
+[ext_resource type="PackedScene" uid="uid://dmki2506oxdaa" path="res://ArcadeBossRush/Dragon3.tscn" id="9_hlpx3"]
 
 [node name="ArcadeMode" type="Control" unique_id=1007378721]
 layout_mode = 3
@@ -12,12 +18,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7jnho")
-fights = Array[PackedScene]([ExtResource("2_fb6lx"), ExtResource("3_mnmpg")])
+fights = Array[PackedScene]([ExtResource("2_6taow"), ExtResource("2_fb6lx"), ExtResource("3_mnmpg"), ExtResource("5_amnnh"), ExtResource("5_pwhen"), ExtResource("6_0opwp"), ExtResource("7_r70b3"), ExtResource("9_hlpx3")])
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=145477989]
 layout_mode = 0
-offset_right = 1150.0
-offset_bottom = 652.0
+offset_right = 1158.0
+offset_bottom = 649.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=32011049]
 layout_mode = 2
@@ -69,7 +75,6 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 100)
 layout_mode = 2
-text = "Fight 10 bosses in a row and you win"
 autowrap_mode = 1
 
 [node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=580487236]
@@ -81,3 +86,14 @@ text = "BEGIN"
 unique_name_in_owner = true
 layout_mode = 2
 text = "BACK"
+
+[node name="Summary" type="Label" parent="." unique_id=1744538598]
+custom_minimum_size = Vector2(420, 100)
+layout_mode = 0
+offset_left = 363.0
+offset_top = 38.0
+offset_right = 811.0
+offset_bottom = 138.0
+text = "Fight 10 bosses in a row and you win!
+You also have an 20 SP potions to work with for all of the fights. Use them wisely!"
+autowrap_mode = 1

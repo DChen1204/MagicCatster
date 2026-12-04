@@ -140,12 +140,19 @@ var arcade_mode: bool = false
 var arcade_fights: Array[String] = []   # scene paths, in order
 var arcade_index: int = 0
 
+const ARCADE_START_SP_POTIONS: int = 20
+
+# Persists across fights in arcade mode
+var arcade_sp_potions: int = ARCADE_START_SP_POTIONS
+
 # Called by the Arcade loadout screen
 func start_arcade(fight_scenes: Array[String], loadout: Array[String]):
 	clear_battle_state()
 	arcade_mode = true
 	arcade_fights = fight_scenes
 	arcade_index = 0
+	arcade_sp_potions = ARCADE_START_SP_POTIONS
+	sp_potion_on_record = ARCADE_START_SP_POTIONS
 	# The Cat reads these three slots in add_chosen_attack()
 	chosen_attack = loadout[0]    # hydro_cleanse / hydro_purify
 	chosen_attack2 = loadout[1]   # earth_shield / earth_dust
@@ -154,9 +161,14 @@ func start_arcade(fight_scenes: Array[String], loadout: Array[String]):
 
 # Called when a fight is won in arcade mode
 func arcade_fight_won():
+	# Remember the potions left for the next fight
+	if inventory_manager != null:
+		sp_potion_on_record = inventory_manager.inventory["SP_potion"]
+	
 	arcade_index += 1
 	if arcade_index >= arcade_fights.size():
 		arcade_complete()
+
 	else:
 		go_to_scene(arcade_fights[arcade_index])
 
