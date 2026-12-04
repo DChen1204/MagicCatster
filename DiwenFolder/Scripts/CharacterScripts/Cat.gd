@@ -2,21 +2,6 @@ extends Character
 
 # This is the script for the Cat Protagonist of the game.
 
-#SFX for attacks
-@onready var sfx_ult_scratch = get_node_or_null("sfx_ult_scratch")
-@onready var sfx_pounce = get_node_or_null("sfx_pounce")
-@onready var sfx_block = get_node_or_null("sfx_block")
-@onready var sfx_heal1 = get_node_or_null("sfx_heal1")
-@onready var sfx_heal2 = get_node_or_null("sfx_heal2")
-@onready var sfx_shield = get_node_or_null("sfx_shield")
-@onready var sfx_tick_damage = get_node_or_null("sfx_tick_damage")
-@onready var sfx_song = get_node_or_null("sfx_song")
-@onready var sfx_nova1 = get_node_or_null("sfx_nova1")
-@onready var sfx_nova2 = get_node_or_null("sfx_nova2")
-@onready var sfx_burn = get_node_or_null("sfx_burn")
-@onready var sfx_shield_break = get_node_or_null("sfx_shield_break")
-
-
 """
 Initial stats of the Cat
 Base Attack = 200
@@ -41,10 +26,10 @@ const BLOCK_COST: int = 10
 const BLOCK_DAMAGE_MULT: float = 0.5
 
 const POUNCE_COST: int = 30
-const POUNCE_POWER: float = 100.0
+const POUNCE_POWER: float = 300.0
 
 const ULT_SCRATCH_COST: int = 90
-const ULT_SCRATCH_POWER: float = 400.0
+const ULT_SCRATCH_POWER: float = 600.0
 
 
 const HYDRO_CLEANSE_COOLDOWN: int = 5
@@ -128,6 +113,21 @@ var skip_next_turn: bool = false
 @onready var sprite: Sprite2D = $CatSprite
 var original_modulate: Color
 var flashed_once: bool = false
+
+#SFX for attacks
+@onready var sfx_ult_scratch = get_node_or_null("sfx_ult_scratch")
+@onready var sfx_pounce = get_node_or_null("sfx_pounce")
+@onready var sfx_block = get_node_or_null("sfx_block")
+@onready var sfx_heal1 = get_node_or_null("sfx_heal1")
+@onready var sfx_heal2 = get_node_or_null("sfx_heal2")
+@onready var sfx_shield = get_node_or_null("sfx_shield")
+@onready var sfx_tick_damage = get_node_or_null("sfx_tick_damage")
+@onready var sfx_song = get_node_or_null("sfx_song")
+@onready var sfx_nova1 = get_node_or_null("sfx_nova1")
+@onready var sfx_nova2 = get_node_or_null("sfx_nova2")
+@onready var sfx_burn = get_node_or_null("sfx_burn")
+@onready var sfx_shield_break = get_node_or_null("sfx_shield_break")
+
 
 # Status effect icons
 @onready var cleanse_icon = get_node_or_null("CatCleanseIcon")
@@ -733,6 +733,9 @@ func got_dragon_aerial_strike(attacker: Character, dmg_percentage: float):
 
 # Burn: chip damage each turn, and weaker attacks while it lasts
 func _apply_burn():
+	# Already burning: don't refresh the timer or replay the effect
+	if is_burned and burn_turns_left > 0:
+		return
 	burn_turns_left = BURN_DURATION
 	is_burned = true
 	_play_sfx(sfx_burn)

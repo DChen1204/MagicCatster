@@ -21,6 +21,7 @@ func _ready() -> void:
 	potion_button.update_tooltip()
 	potion_bar.on_potion_count_changed()
 	
+	
 func reset():
 	inventory["SP_potion"] =  GameManager.sp_potion_on_record
 	potion_button.update_tooltip()
@@ -33,6 +34,7 @@ func consume_potion():
 		GameManager.player.restore_sp(SP_POTION_RESTORE_AMOUNT)
 		potion_button.press_flash_blue()
 		potion_bar.on_potion_count_changed()
+	
 	else:
 		potion_button.press_flash_red()
 	potion_button._on_mouse_exited()

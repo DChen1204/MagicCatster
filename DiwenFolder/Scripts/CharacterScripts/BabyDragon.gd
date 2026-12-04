@@ -9,17 +9,21 @@ extends Character
 Stats of the Baby Dragon
 Base Attack = 200
 Base Defense = 350
-Base Health = 750 (per HP bar, two bars)
+Base Health = 1000 (2nd Bar: 1500)
 Play Character = false
 SP = 0
 Character Name = Baby Dragon
 """
-# Tuning (placeholder numbers, not balance-tested yet)
-const PHASE_HEALTH: float = 1000.0
 
-const PHASE_TW0_HEALTH: float = 1500.0
-
-const FIRE_BREATH_POWER: float = 250.0 # Strong hit when the charge is released
+# ---- Variation settings (defaults = story dragon) ----
+# 0 = both phases (story), 1 = grounded only, 2 = flying only
+@export_enum("Both phases", "Grounded only", "Flying only") var phase_mode: int = 0
+@export var boss_name: String = "Baby Dragon"
+@export var base_attack: float = 200.0
+@export var phase_one_health: float = 1000.0   # grounded bar
+@export var phase_two_health: float = 1500.0   # flying bar
+@export var fire_breath_power: float = 250.0
+@export var aerial_hit_power: float = 50.0
 
 const ARMOR_SHIELD_PERCENT: float = 0.12 # Shield gained per use (share of max HP)
 const ARMOR_COOLDOWN: int = 3 # Usable once every 3 turns
@@ -29,13 +33,13 @@ const MEND_THRESHOLD: float = 0.5 # Only at or below 50% health
 const MEND_HEAL_PERCENT: float = 0.10 # Healed per tick (share of max HP)
 const MEND_TICKS: int = 2 # Number of heals
 
-const AERIAL_HIT_POWER: float = 50.0 # Damage power of each hit
 const AERIAL_MIN_HITS: int = 2
 const AERIAL_MAX_HITS: int = 4
 const AERIAL_CHANCE: float = 0.5 # Chance to pick it over Fire Breath (phase 2)
 
-const PHASE_PAUSE: float = 1.2    # the bar stays empty, the dragon staggers
+const PHASE_PAUSE: float = 2.0    # the bar stays empty, the dragon staggers
 const REFILL_TIME: float = 1.5    # the new bar fills up
+const PHASE_END_HOLD: float = 1.0
 
 signal phase_change_finished
 var changing_phase: bool = false
@@ -90,8 +94,8 @@ var mend_ticks_left: int = 0
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(200, 350, PHASE_HEALTH, false)
-	super.set_character_name("Baby Dragon")
+	super.assign_stats(base_attack, 350, _start_health(), false)
+	super.set_character_name(boss_name)
 	health_changed.emit()
 	
 	# The shield bar is scaled to max health. No shield at the start.
@@ -100,6 +104,9 @@ func _ready():
 	shield_changed.emit()
 	
 	grounded_texture = sprite.texture
+	phase = _start_phase()
+	if phase_mode == 2 and flying_texture != null:
+		sprite.texture = flying_texture
 	
 	if shield_cover != null:
 		shield_cover_modulate = shield_cover.modulate
@@ -113,19 +120,22 @@ func _ready():
 	
 	# Register itself with GameManager
 	GameManager.register_enemy(self)
-	print("Baby Dragon registered!")
+	print("%s registered!" % boss_name)
 	
 
 # Reset itself when called
 func reset():
-	super.assign_stats(attack, defense, PHASE_HEALTH, is_play_character)
+	super.assign_stats(attack, defense, _start_health(), is_play_character)
+	max_shield = max_health
 	_reset_skill_state()
-	phase = 1
+	phase = _start_phase()
 	announce_phase_two = false
-	sprite.texture = grounded_texture
+	if phase_mode == 2 and flying_texture != null:
+		sprite.texture = flying_texture
+	else:
+		sprite.texture = grounded_texture
 	health_changed.emit()
 	shield_changed.emit()
-	max_shield = max_health
 	GameManager.turn_log.text = ""
 	phase_token += 1
 	changing_phase = false
@@ -159,7 +169,7 @@ func play_turn():
 	armor_cooldown = maxi(0, armor_cooldown - 1)
 	
 	# What the log says before the dragon acts
-	var intro := "Baby Dragon eyes Catster..."
+	var intro := "%s eyes Catster..." % boss_name
 	var intro_wait := 1.5
 	if announce_phase_two:
 		announce_phase_two = false
@@ -167,7 +177,7 @@ func play_turn():
 	elif mend_ticks_left > 0:
 		mend_ticks_left -= 1
 		super.heal(max_health * MEND_HEAL_PERCENT)
-		intro = "Embers close Baby Dragon's wounds..."
+		intro = "Embers close %s's wounds..." % boss_name
 		if mend_ticks_left == 0:
 			_set_ui(dragon_heal, false)
 	GameManager.turn_log.animate(intro, 1.0)
@@ -223,7 +233,7 @@ func fire_breath_charge():
 	_set_ui(dragon_charging, true)
 	print("The Dragon is charging its Fire Breath")
 	_play_sfx(sfx_charge)
-	GameManager.turn_log.animate("Baby Dragon is inhaling...", 1.5)
+	GameManager.turn_log.animate("%s is inhaling..." % boss_name, 1.5)
 	
 # Fire Breath, turn 2: Unleash hell anad burns
 func fire_breath_release():
@@ -231,8 +241,8 @@ func fire_breath_release():
 	_set_ui(dragon_charging, false)
 	print("Dragon used Fire Breath")
 	_play_sfx(sfx_fire_attack)
-	GameManager.turn_log.animate("Baby Dragon unleashed Fire Breath! Catster is burning!", 1.5)
-	GameManager.player.got_dragon_fire_breath(self, FIRE_BREATH_POWER)
+	GameManager.turn_log.animate("%s unleashed Fire Breath! Catster is burning!" % boss_name, 1.5)
+	GameManager.player.got_dragon_fire_breath(self, fire_breath_power)
 	
 
 #The shield bar, label, cover and armor icon always appear and disappear togethe
@@ -260,7 +270,7 @@ func scale_armor():
 	_show_shield_ui(true)
 	_play_sfx(sfx_shield)
 	print("Dragon used Scale Armor.")
-	GameManager.turn_log.animate("Baby Dragon hardened its scales!", 1.5)
+	GameManager.turn_log.animate("%s hardened its scales!" % boss_name, 1.5)
 
 # Dragon Spirit: heals now and again at the start of its next turn
 func dragon_spirit():
@@ -270,26 +280,26 @@ func dragon_spirit():
 	_set_ui(dragon_heal, true)
 	print("Dragon used Dragon Spirit.")
 	_play_sfx(sfx_heal1)
-	GameManager.turn_log.animate("Baby Dragon bathed in embers! Its wounds begin to close.", 1.5)
+	GameManager.turn_log.animate("%s bathed in embers! Its wounds begin to close." % boss_name, 1.5)
 
 # Aerial Strike (flying phase): 2-4 hits
 func aerial_strike():
 	var hits := randi_range(AERIAL_MIN_HITS, AERIAL_MAX_HITS)
 	print("Dragon used Aerial Strike (%d hits)." % hits)
-	GameManager.turn_log.animate("Baby Dragon dives from the sky!", 1.0)
+	GameManager.turn_log.animate("%s dives from the sky!" % boss_name, 1.0)
 	for i in hits:
 		await get_tree().create_timer(0.4).timeout
 		_play_sfx(sfx_air_strike)
-		GameManager.player.got_dragon_aerial_strike(self, AERIAL_HIT_POWER)
+		GameManager.player.got_dragon_aerial_strike(self, aerial_hit_power)
 		if GameManager.player.is_dead:
 			break
 	GameManager.player.flashed_once = false
-	GameManager.turn_log.animate("Baby Dragon struck Catster %d times!" % hits, 1.5)
+	GameManager.turn_log.animate("%s struck Catster %d times!" % boss_name % hits, 1.5)
 	
 # Phase change: the first time it "dies", it refills its HP bar and takes flight
 func on_dead():
 	print("on_dead called. phase = ", phase, ", health = ", health)
-	if phase == 1:
+	if phase == 1 and phase_mode==0:
 		phase = 2
 		_enter_flying_phase()
 		return
@@ -300,9 +310,9 @@ func _enter_flying_phase():
 	var token := phase_token
 	changing_phase = true
 	_lock_player(true)
-	print("Baby Dragon enters the flying phase!")
+	print("%s enters the flying phase!" % boss_name)
 	_reset_skill_state()
-	GameManager.turn_log.animate("Baby Dragon staggers... but it isn't finished!", 1.5)
+	GameManager.turn_log.animate("%s staggers... but it isn't finished!" % boss_name, 1.5)
 	
 	# 1. The bar sits empty for a moment
 	await get_tree().create_timer(PHASE_PAUSE).timeout
@@ -313,8 +323,8 @@ func _enter_flying_phase():
 	_play_sfx(sfx_phase)
 	got_hit_effect()   # white flash
 	sprite.texture = flying_texture
-	GameManager.turn_log.animate("Baby Dragon takes to the air", 1.5)
-	max_health = PHASE_TW0_HEALTH
+	GameManager.turn_log.animate("%s takes to the air" % boss_name, 1.5)
+	max_health = phase_two_health
 	max_shield = max_health
 	health = 0.0
 	health_changed.emit()
@@ -324,6 +334,11 @@ func _enter_flying_phase():
 	refill_tween = create_tween()
 	refill_tween.tween_method(_set_fill, 0.0, max_health, REFILL_TIME)
 	await refill_tween.finished
+	if token != phase_token:
+		return
+	
+	# Let the player read before control returns
+	await get_tree().create_timer(PHASE_END_HOLD).timeout
 	if token != phase_token:
 		return
 	
@@ -434,3 +449,11 @@ func got_hit_effect():
 func _play_sfx(sfx):
 	if sfx != null:
 		sfx.play()
+		
+# Health bar the fight starts with
+func _start_health() -> float:
+	return phase_two_health if phase_mode == 2 else phase_one_health
+
+# Phase the fight starts in
+func _start_phase() -> int:
+	return 2 if phase_mode == 2 else 1
