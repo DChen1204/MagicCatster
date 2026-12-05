@@ -42,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://d4p0q3r5avi3" path="res://TempImages/PotionIcon2.jpg" id="32_2lvh8"]
 [ext_resource type="Script" uid="uid://ctdp18b1b50qh" path="res://DiwenFolder/Scripts/UIScripts/UIButtonScripts/PotionButton.gd" id="33_iyxq6"]
 [ext_resource type="Script" uid="uid://dwxpko2o7qocc" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/PotionBar.gd" id="34_h7mbx"]
+[ext_resource type="Texture2D" uid="uid://clxqa2l1djdj3" path="res://TempImages/TurtleReflectIcon.png" id="34_v5owy"]
 [ext_resource type="PackedScene" uid="uid://tham7ji8np0c" path="res://attack_choice_popup.tscn" id="35_u21ky"]
 [ext_resource type="Script" uid="uid://dt70ijot2wppe" path="res://DiwenFolder/Scripts/ManagerScripts/PartyManager.gd" id="36_58ejs"]
 [ext_resource type="Texture2D" uid="uid://bk8blwefqr11i" path="res://BrookynArt/Posideon_Sprite.png" id="37_ftvef"]
@@ -591,13 +592,16 @@ offset_right = 275.0
 offset_bottom = 104.0
 color = Color(1, 0.79607844, 0.16078432, 0.3764706)
 
-[node name="TurtleShieldReflectText" type="RichTextLabel" parent="Turtle3" unique_id=1576347018]
-offset_left = 87.0
-offset_top = -132.0
-offset_right = 279.0
-offset_bottom = -58.0
-text = "His shield reflects 25% of damage dealt. 
-Not deadly. "
+[node name="TurtleReflect" type="TextureRect" parent="Turtle3" unique_id=2018603731 node_paths=PackedStringArray("target")]
+offset_left = 351.0
+offset_top = 74.0
+offset_right = 391.0
+offset_bottom = 114.0
+texture = ExtResource("34_v5owy")
+expand_mode = 1
+script = ExtResource("15_dnko4")
+icon = 11
+target = NodePath("..")
 
 [node name="TurnLog" type="RichTextLabel" parent="." unique_id=1420293552]
 offset_left = -414.0

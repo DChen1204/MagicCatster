@@ -33,12 +33,13 @@ const WHIRLWIND_COOLDOWN: int = 4
 var whirlwind_countdown: int = 4
 var whirlwind_on_cooldown: bool = true
 
+"""
 const DRAIN_HEALTH_COOLDOWN: int = 2
 const DRAIN_HEALTH_DAMAGE: float = 0.1
 const DRAIN_HEALTH_STOP_LIMIT: float = 0.1
 var drain_health_countdown: int = 1
 var drain_health_on_cooldown: bool = true
-
+"""
 # Sprite variables
 @onready var sprite: Sprite2D = $CanarySprite
 var original_modulate: Color
@@ -99,9 +100,9 @@ func reset():
 	sway_beat_total_attack_increased = 0
 	whirlwind_countdown = 4
 	whirlwind_on_cooldown = true
-	drain_health_countdown = 1
-	drain_health_on_cooldown = true
-	attack = 300
+	#drain_health_countdown = 1
+	#drain_health_on_cooldown = true
+	attack = 400
 	
 	# Hide icons
 	sway_beat_icon.update_tooltip()
@@ -133,8 +134,8 @@ func play_turn():
 func decide_action():
 	
 	# Self harm first
-	if drain_health_on_cooldown == false:
-		canary_drain_health()
+	#if drain_health_on_cooldown == false:
+	#	canary_drain_health()
 	
 	# Shoot lux arrow if possble
 	if lux_arrow_on_cooldown == false:
@@ -150,7 +151,7 @@ func decide_action():
 	
 	# Use Bubble bomb if possible
 	else:
-		resolve_drain_health_countdown()
+		#resolve_drain_health_countdown()
 		resolve_sway_beat_countdown()
 		resolve_whirlwind_countdown()
 		if resolve_lux_arrow_countdown():
@@ -204,6 +205,7 @@ func canary_whirlwind():
 	
 	
 # Self harm drain health move
+"""
 func canary_drain_health():
 	if health > max_health * DRAIN_HEALTH_STOP_LIMIT:
 		var damage = max_health * DRAIN_HEALTH_DAMAGE
@@ -219,7 +221,7 @@ func canary_drain_health():
 			drain_health_icon.update_tooltip()
 	else:
 		drain_health_icon.hide()
-	
+"""
 	
 # Resolve lux arrow countdown
 # Return true if still in cooldown
@@ -247,10 +249,12 @@ func resolve_whirlwind_countdown():
 		whirlwind_on_cooldown = false
 		
 # Resolve drain health countdown
+"""
 func resolve_drain_health_countdown():
 	drain_health_countdown -= 1
 	if drain_health_countdown < 1:
 		drain_health_on_cooldown = false
+"""
 
 # List of affected skills
 func got_cat_pounce(attacker: Character, dmg_percentage: float):

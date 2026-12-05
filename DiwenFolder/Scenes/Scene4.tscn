@@ -574,6 +574,7 @@ icon = 6
 target = NodePath("..")
 
 [node name="CanaryDrainHealthIcon" type="TextureRect" parent="Canary" unique_id=563417672 node_paths=PackedStringArray("target")]
+visible = false
 offset_left = 399.0
 offset_top = -95.0
 offset_right = 455.0

@@ -156,7 +156,7 @@ offset_bottom = 149.0
 [node name="Cat" type="Node2D" parent="." unique_id=957222874]
 z_index = 2
 script = ExtResource("2_h12mk")
-debug_attacks = 37
+debug_attacks = 41
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1310511009]
 position = Vector2(-223, 4.7683716e-07)

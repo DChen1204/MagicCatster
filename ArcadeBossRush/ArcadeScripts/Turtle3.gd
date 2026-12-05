@@ -6,27 +6,27 @@ extends Character
 
 """
 Stats of the Turtle3
-Base Attack = 250
-Base Defense = 550
-Base Health = 600
+Base Attack = 300
+Base Defense = 800
+Base Health = 700
 Play Character = false
 SP = 0
 Character Name = Quartz
 """
 
 # Constants 
-const BITE_DUST_DAMAGE: float = 25.0		# Initial damage of Bite Dust
+const BITE_DUST_DAMAGE: float = 20.0		# Initial damage of Bite Dust
 const BITE_DUST_TICK_DAMAGE: float = 20.0 	# Tick damage of Bite Dust per turn
 const BITE_DUST_DURATION: int = 5			# Number of turns Bite Dust ticks
 
 const CRAZY_DIAMOND_SHEILD_REPAIR: float = 0.10		# The percentage of every shield repair
 const CRAZY_DIAMOND_SHIELD_TURN: int = 4			# Number of turns before shield repair
 
-const EMERALD_SPLASH_EMERALD_DAMAGE_LOW: float = 18 	# Lowest damage for one emerald
-const EMERALD_SPLASH_EMERALD_DAMAGE_HIGH: float = 28	# Highest damage for one emerald
+const EMERALD_SPLASH_EMERALD_DAMAGE_LOW: float = 15 	# Lowest damage for one emerald
+const EMERALD_SPLASH_EMERALD_DAMAGE_HIGH: float = 25	# Highest damage for one emerald
 const EMERALD_SPLASH_EMERALD_COUNT: int = 4				# The number of emeralds shot in one emerald splash
 
-const REFLECTION_DAMAGE_PERCENTAGE: float = 0.25
+const REFLECTION_DAMAGE_PERCENTAGE: float = 0.30
 
 const STUN_TURN: int = 3	# The number of turns the turtle is stunt after shield down
 var stun_counter: int = 1
@@ -49,6 +49,7 @@ var tex_shield = preload("res://BrookynArt/Rock_ver.2.png")
 var shield_modulate: Color
 @onready var shield_bar = get_node("TurtleShieldBar")
 @onready var shield_display = get_node("TurtleShieldDisplay")
+@onready var reflect_icon = get_node("TurtleReflect")
 
 # Shield stats 
 var shield: float
@@ -65,7 +66,7 @@ var crazy_diamond_current_turn: int = 0
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(250, 550, 600, false)
+	super.assign_stats(300, 800, 700, false)
 	super.set_character_name("Quartz")
 
 	health_changed.emit()
@@ -93,6 +94,7 @@ func _ready():
 	shield_display.hide()
 	sprite.texture = tex_normal
 	sprite.rotation_degrees = 0
+	reflect_icon.hide()
 	
 	# Register itself with GameManager
 	GameManager.register_enemy(self)
@@ -129,6 +131,7 @@ func reset():
 	#shield_cover.hide()
 	shield_bar.hide()
 	shield_display.hide()
+	reflect_icon.hide()
 	
 
 # Play its turn
@@ -211,6 +214,8 @@ func turtle_crazy_diamond():
 	#shield_cover.show()
 	shield_bar.show()
 	shield_display.show()
+	reflect_icon.update_tooltip()
+	reflect_icon.show()
 	
 	
 # Skill 'Emerald Splash'
@@ -298,13 +303,15 @@ func get_icon_tooltip(skill_name: String) -> String:
 			return "Stun: Cannot take action for another %d turn(s)." % [STUN_TURN - stun_counter + 1]
 		"turtle_dust":
 			return "Dusted: Take %d power damage per turn for another %d turn(s)." % [BITE_DUST_DAMAGE, BITE_DUST_DURATION - player_dusted_duration]
+		"turtle_reflect":
+			return "Shield Reflect: Reflect %d%% damage.\nIgnores Shield.\n Not Deadly." % [REFLECTION_DAMAGE_PERCENTAGE * 100]
 	return "TOOLTIP NOT FOUND"
 
 # List of affected skills		
 func got_cat_pounce(attacker: Character, dmg_percentage: float):
 	# Different damage types to resolve shields
 	var ability_damage = (attacker.attack / self.defense) * dmg_percentage
-	var shield_damage = (attacker.attack / self.defense) * dmg_percentage * 2
+	var shield_damage = (attacker.attack / self.defense) * dmg_percentage * 1
 	var combined_damage = ability_damage + shield_damage
 	var health_damage = ability_damage
 	
@@ -334,6 +341,7 @@ func got_cat_pounce(attacker: Character, dmg_percentage: float):
 			sprite.rotation_degrees = 180
 			sprite.texture = tex_normal
 			#shield_cover.hide()
+			reflect_icon.hide()
 		shield_changed.emit()
 
 	# Calculate health loss
@@ -371,6 +379,7 @@ func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 			sprite.rotation_degrees = 180
 			sprite.texture = tex_normal
 			#shield_cover.hide()
+			reflect_icon.hide()
 		shield_changed.emit()
 
 	# Calculate health loss
@@ -392,6 +401,7 @@ func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
 		if shield >= ability_damage:
 			shield = shield - ability_damage
 			health_damage = 0
+			reflect_damage(ability_damage)
 			#shield_flash()
 		
 		# When the shield is smaller than the ability damage (shield break)
@@ -405,6 +415,7 @@ func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
 			sprite.rotation_degrees = 180
 			sprite.texture = tex_normal
 			#shield_cover.hide()
+			reflect_icon.hide()
 		shield_changed.emit()
 
 	# Calculate health loss
@@ -439,6 +450,7 @@ func got_cat_earth_dust_tick(attacker: Character, dmg_percentage: float):
 			sprite.rotation_degrees = 180
 			sprite.texture = tex_normal
 			#shield_cover.hide()
+			reflect_icon.hide()
 		shield_changed.emit()
 
 	# Calculate health loss
@@ -460,6 +472,7 @@ func got_cat_canary_nova(attacker: Character, dmg_percentage: float):
 		if shield >= ability_damage:
 			shield = shield - ability_damage
 			health_damage = 0
+			reflect_damage(ability_damage)
 			#shield_flash()
 		
 		# When the shield is smaller than the ability damage (shield break)
@@ -473,6 +486,7 @@ func got_cat_canary_nova(attacker: Character, dmg_percentage: float):
 			sprite.rotation_degrees = 180
 			sprite.texture = tex_normal
 			#shield_cover.hide()
+			reflect_icon.hide()
 		shield_changed.emit()
 
 	# Calculate health loss

@@ -623,7 +623,7 @@ icon = 6
 target = NodePath("..")
 metadata/_edit_lock_ = true
 
-[node name="CanaryDrainHealthIcon" type="TextureRect" parent="Canary2" unique_id=563417672 node_paths=PackedStringArray("target")]
+[node name="CanaryLowHealthIcon" type="TextureRect" parent="Canary2" unique_id=563417672 node_paths=PackedStringArray("target")]
 offset_left = 399.0
 offset_top = -95.0
 offset_right = 455.0
@@ -631,7 +631,7 @@ offset_bottom = -40.0
 texture = ExtResource("34_ddknr")
 expand_mode = 1
 script = ExtResource("18_i5b2b")
-icon = 7
+icon = 12
 target = NodePath("..")
 
 [node name="CanaryArrowCover" type="ColorRect" parent="Canary2" unique_id=1193035848]
@@ -642,14 +642,6 @@ offset_right = 307.0
 offset_bottom = 101.0
 color = Color(0.6212375, 0.16343307, 0.09321395, 0.3764706)
 metadata/_edit_lock_ = true
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Canary2" unique_id=100887766]
-offset_left = 69.0
-offset_top = -141.0
-offset_right = 300.0
-offset_bottom = -92.0
-text = "Her damage increases as 
-her health decreases. "
 
 [node name="PartySystem" type="Node" parent="." unique_id=81236794]
 script = ExtResource("35_5m1l0")

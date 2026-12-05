@@ -492,11 +492,11 @@ func cat_canary_nova():
 func get_skill_tooltip(skill_name: String) -> String:
 	match skill_name:
 		"block":
-			return "Cost: %d SP\nHalves the damage you take until your next turn." % BLOCK_COST
+			return "Cost: %d SP\nHalves the damage you take until your next turn.\nEnds Turn" % BLOCK_COST
 		"pounce":
-			return "Cost: %d SP\nPower: %d\nA quick strike that does damage. Do triple damage to shields."% [POUNCE_COST, POUNCE_POWER]
+			return "Cost: %d SP\nPower: %d\nA quick strike that does damage. Do double damage to shields.\nEnds Turn"% [POUNCE_COST, POUNCE_POWER]
 		"ult":
-			return "Cost: %d SP\nPower: %d\nA devastating scratch with big damage.\nCan also cancel multi-turn healing" % [ULT_SCRATCH_COST, ULT_SCRATCH_POWER]
+			return "Cost: %d SP\nPower: %d\nA devastating scratch with big damage.\nCan also cancel multi-turn healing.\nEnds Turn" % [ULT_SCRATCH_COST, ULT_SCRATCH_POWER]
 		"cleanse":
 			return "Cooldown: %d turns.\nCall Poseidon to heal %d HP over %d turns.\n Nonstacking." % [HYDRO_CLEANSE_COOLDOWN, HYDRO_CLEANSE_AMOUNT, HYDRO_CLEANSE_TURN]
 		"purify":
