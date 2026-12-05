@@ -26,26 +26,23 @@ const BLOCK_COST: int = 10
 const BLOCK_DAMAGE_MULT: float = 0.5
 
 const POUNCE_COST: int = 30
-const POUNCE_POWER: float = 300.0
+const POUNCE_POWER: float = 250.0
 
-const ULT_SCRATCH_COST: int = 90
+const ULT_SCRATCH_COST: int = 60
 const ULT_SCRATCH_POWER: float = 600.0
 
-
 const HYDRO_CLEANSE_COOLDOWN: int = 5
-const HYDRO_CLEANSE_AMOUNT: float = 30
+const HYDRO_CLEANSE_AMOUNT: float = 50
 const HYDRO_CLEANSE_TURN: int = 5
 
-
 const HYDRO_PURIFY_COOLDOWN: int = 3
-const HYDRO_PURIFY_AMOUNT: float = 90
-
+const HYDRO_PURIFY_AMOUNT: float = 125
 
 const EARTH_SHIELD_COOLDOWN: int = 5
-const EARTH_SHIELD_PERCENTAGE: float = 0.4
+const EARTH_SHIELD_PERCENTAGE: float = 0.5
 
-const EARTH_DUST_DAMAGE: float = 100.0
-const EARTH_DUST_TICK_DAMAGE: float = 100.0 
+const EARTH_DUST_DAMAGE: float = 80.0
+const EARTH_DUST_TICK_DAMAGE: float = 80.0 
 const EARTH_DUST_DURATION: int = 5
 const EARTH_DUST_COOLDOWN: int = 5
 
@@ -160,7 +157,7 @@ func _ready():
 	health_changed.emit()
 	
 	# Shield
-	max_shield = max_health
+	max_shield = max_health * EARTH_SHIELD_PERCENTAGE
 	shield = 0
 	shield_changed.emit()
 	

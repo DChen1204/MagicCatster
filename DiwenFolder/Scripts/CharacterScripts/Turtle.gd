@@ -5,8 +5,8 @@ extends Character
 
 """
 Stats of the Turtle
-Base Attack = 200
-Base Defense = 500
+Base Attack = 300
+Base Defense = 700
 Base Health = 500
 Play Character = false
 SP = 0
@@ -71,7 +71,7 @@ var crazy_diamond_current_turn: int = 0
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(200, 500, 500, false)
+	super.assign_stats(300, 700, 500, false)
 	super.set_character_name("Basalt")
 
 	health_changed.emit()
@@ -305,7 +305,7 @@ func get_icon_tooltip(skill_name: String) -> String:
 func got_cat_pounce(attacker: Character, dmg_percentage: float):
 	# Different damage types to resolve shields
 	var ability_damage = (attacker.attack / self.defense) * dmg_percentage
-	var shield_damage = (attacker.attack / self.defense) * dmg_percentage * 2
+	var shield_damage = (attacker.attack / self.defense) * dmg_percentage * 1
 	var combined_damage = ability_damage + shield_damage
 	var health_damage = ability_damage
 	

@@ -5,9 +5,9 @@ extends Character
 
 """
 Stats of the Canary
-Base Attack = 250
-Base Defense = 300
-Base Health = 1000
+Base Attack = 400
+Base Defense = 500
+Base Health = 1500
 Play Character = false
 SP = 0
 Character Name = Turbina
@@ -15,10 +15,10 @@ Character Name = Turbina
 
 # Constants
 const BUBBLE_BOMB_DAMAGE_COUNTS: int = 3
-const BUBBLE_BOMB_DAMAGE_LOW: float = 25
-const BUBBLE_BOMB_DAMAGE_HIGH: float = 45
+const BUBBLE_BOMB_DAMAGE_LOW: float = 5
+const BUBBLE_BOMB_DAMAGE_HIGH: float = 10
 
-const LUX_ARROW_DAMAGE: float = 350
+const LUX_ARROW_DAMAGE: float = 375
 const LUX_ARROW_COOLDOWN: int = 4
 var lux_arrow_countdown: int = 3
 var lux_arrow_on_cooldown: bool = true
@@ -64,7 +64,7 @@ func _play_sfx(sfx):
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(250, 300, 1000, false)
+	super.assign_stats(400, 500, 1500, false)
 	super.set_character_name("Turbina")
 	
 	health_changed.emit()
