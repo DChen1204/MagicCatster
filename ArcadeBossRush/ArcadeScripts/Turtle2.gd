@@ -6,24 +6,24 @@ extends Character
 
 """
 Stats of the Turtle 2
-Base Attack = 250
-Base Defense = 550
-Base Health = 600
+Base Attack = 300
+Base Defense = 800
+Base Health = 700
 Play Character = false
 SP = 0
 Character Name = Obsidian
 """
 
 # Constants 
-const BITE_DUST_DAMAGE: float = 25.0		# Initial damage of Bite Dust
+const BITE_DUST_DAMAGE: float = 20.0		# Initial damage of Bite Dust
 const BITE_DUST_TICK_DAMAGE: float = 20.0 	# Tick damage of Bite Dust per turn
 const BITE_DUST_DURATION: int = 5			# Number of turns Bite Dust ticks
 
 const CRAZY_DIAMOND_SHEILD_REPAIR: float = 0.10		# The percentage of every shield repair
 const CRAZY_DIAMOND_SHIELD_TURN: int = 4			# Number of turns before shield repair
 
-const EMERALD_SPLASH_EMERALD_DAMAGE_LOW: float = 18 	# Lowest damage for one emerald
-const EMERALD_SPLASH_EMERALD_DAMAGE_HIGH: float = 28	# Highest damage for one emerald
+const EMERALD_SPLASH_EMERALD_DAMAGE_LOW: float = 15 	# Lowest damage for one emerald
+const EMERALD_SPLASH_EMERALD_DAMAGE_HIGH: float = 25	# Highest damage for one emerald
 const EMERALD_SPLASH_EMERALD_COUNT: int = 4				# The number of emeralds shot in one emerald splash
 
 const SHIELD_MODIFIER: float = 2.0
@@ -65,12 +65,12 @@ var crazy_diamond_current_turn: int = 0
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(250, 550, 600, false)
+	super.assign_stats(300, 800, 700, false)
 	super.set_character_name("Obsidian")
 
 	health_changed.emit()
 	
-	# The shield is based on max health * 3
+	# The shield is based on max health * modifier
 	# No shield at the beginning 
 	max_shield = max_health * SHIELD_MODIFIER
 	shield = 0
@@ -203,7 +203,7 @@ func turtle_bite_dust():
 # And the turtle is stunt (can not take action) for the next z turns.
 func turtle_crazy_diamond():
 	print("Turtle used Crazy Diamond.")
-	GameManager.turn_log.animate("Obsidian used Crazy Diamond! It made its shell extra hard.", 1.5)
+	GameManager.turn_log.animate("Obsidian used Crazy Diamond! It made its shell extra hard with its health.", 1.5)
 	shield = (max_shield / SHIELD_MODIFIER) + health
 	shield_changed.emit()
 	var damage = health - 2
@@ -305,7 +305,7 @@ func get_icon_tooltip(skill_name: String) -> String:
 func got_cat_pounce(attacker: Character, dmg_percentage: float):
 	# Different damage types to resolve shields
 	var ability_damage = (attacker.attack / self.defense) * dmg_percentage
-	var shield_damage = (attacker.attack / self.defense) * dmg_percentage * 2
+	var shield_damage = (attacker.attack / self.defense) * dmg_percentage * 1
 	var combined_damage = ability_damage + shield_damage
 	var health_damage = ability_damage
 	

@@ -6,9 +6,9 @@ extends Character
 
 """
 Stats of the Canary 2
-Base Attack = 300
-Base Defense = 350
-Base Health = 1100
+Base Attack = 400
+Base Defense = 600
+Base Health = 1700
 Play Character = false
 SP = 0
 Character Name = Surbina
@@ -16,10 +16,10 @@ Character Name = Surbina
 
 # Constants
 const BUBBLE_BOMB_DAMAGE_COUNTS: int = 3
-const BUBBLE_BOMB_DAMAGE_LOW: float = 25
-const BUBBLE_BOMB_DAMAGE_HIGH: float = 45
+const BUBBLE_BOMB_DAMAGE_LOW: float = 5
+const BUBBLE_BOMB_DAMAGE_HIGH: float = 10
 
-const LUX_ARROW_DAMAGE: float = 350
+const LUX_ARROW_DAMAGE: float = 375
 const LUX_ARROW_COOLDOWN: int = 4
 var lux_arrow_countdown: int = 3
 var lux_arrow_on_cooldown: bool = true
@@ -34,11 +34,13 @@ const WHIRLWIND_COOLDOWN: int = 4
 var whirlwind_countdown: int = 4
 var whirlwind_on_cooldown: bool = true
 
+"""
 const DRAIN_HEALTH_COOLDOWN: int = 2
 const DRAIN_HEALTH_DAMAGE: float = 0.1
 const DRAIN_HEALTH_STOP_LIMIT: float = 0.1
 var drain_health_countdown: int = 1
 var drain_health_on_cooldown: bool = true
+"""
 
 const LOW_HEALTH_DAMAGE_MODIFIER: float = 0.01
 
@@ -49,12 +51,12 @@ var original_modulate: Color
 # UI elements
 @onready var sway_beat_icon = get_node("CanarySwayBeatIcon")
 @onready var lux_arrow_cover = get_node("CanaryArrowCover")
-@onready var drain_health_icon = get_node("CanaryDrainHealthIcon")
+@onready var low_health_icon = get_node("CanaryLowHealthIcon")
 
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(300, 350, 1100, false)
+	super.assign_stats(400, 600, 1700, false)
 	super.set_character_name("Surbina")
 	
 	health_changed.emit()
@@ -67,8 +69,8 @@ func _ready():
 	sway_beat_icon.update_tooltip()
 	sway_beat_icon.hide()
 	lux_arrow_cover.hide()
-	drain_health_icon.update_tooltip()
-	drain_health_icon.hide()
+	low_health_icon.update_tooltip()
+	low_health_icon.hide()
 	
 	# Register itself with GameManager
 	GameManager.register_enemy(self)
@@ -89,16 +91,16 @@ func reset():
 	sway_beat_total_attack_increased = 0
 	whirlwind_countdown = 4
 	whirlwind_on_cooldown = true
-	drain_health_countdown = 1
-	drain_health_on_cooldown = true
-	attack = 300
+	#drain_health_countdown = 1
+	#drain_health_on_cooldown = true
+	attack = 400
 	
 	# Hide icons
 	sway_beat_icon.update_tooltip()
 	sway_beat_icon.hide()
 	lux_arrow_cover.hide()
-	drain_health_icon.update_tooltip()
-	drain_health_icon.hide()
+	low_health_icon.update_tooltip()
+	low_health_icon.hide()
 	
 # Play its turn
 func play_turn():
@@ -123,8 +125,8 @@ func play_turn():
 func decide_action():
 	
 	# Self harm first
-	if drain_health_on_cooldown == false:
-		canary_drain_health()
+	#if drain_health_on_cooldown == false:
+	#	canary_drain_health()
 	
 	# Shoot lux arrow if possble
 	if lux_arrow_on_cooldown == false:
@@ -140,7 +142,7 @@ func decide_action():
 	
 	# Use Bubble bomb if possible
 	else:
-		resolve_drain_health_countdown()
+		# resolve_drain_health_countdown()
 		resolve_sway_beat_countdown()
 		resolve_whirlwind_countdown()
 		if resolve_lux_arrow_countdown():
@@ -179,6 +181,7 @@ func canary_sway_beat():
 	sway_beat_on_cooldown = true
 	sway_beat_icon.show()
 	sway_beat_icon.update_tooltip()
+	low_health_icon.show()
 	
 # Skip turn move
 func canary_whirlwind():
@@ -190,20 +193,7 @@ func canary_whirlwind():
 	
 	
 # Self harm drain health move
-func canary_drain_health():
-	if health > max_health * DRAIN_HEALTH_STOP_LIMIT:
-		var damage = max_health * DRAIN_HEALTH_DAMAGE
-		if health - damage <= max_health * DRAIN_HEALTH_STOP_LIMIT:
-			drain_health_icon.hide()
-		else:
-			print("Canary used Drain Health.")
-			super.take_damage(damage)
-			drain_health_countdown = DRAIN_HEALTH_COOLDOWN
-			drain_health_on_cooldown = true
-			drain_health_icon.show()
-			drain_health_icon.update_tooltip()
-	else:
-		drain_health_icon.hide()
+
 	
 	
 # Resolve lux arrow countdown
@@ -232,10 +222,7 @@ func resolve_whirlwind_countdown():
 		whirlwind_on_cooldown = false
 		
 # Resolve drain health countdown
-func resolve_drain_health_countdown():
-	drain_health_countdown -= 1
-	if drain_health_countdown < 1:
-		drain_health_on_cooldown = false
+
 
 # List of affected skills
 func got_cat_pounce(attacker: Character, dmg_percentage: float):
@@ -273,4 +260,6 @@ func get_icon_tooltip(icon_name: String) -> String:
 			return "Sway Beat: Attack increased by %d permanently." % [sway_beat_total_attack_increased]
 		"canary_drain_health":
 			return "Draining its own health for damage..."
+		"canary_low_health":
+			return "Damage increases as health decreases."
 	return "ICON TOOLTIP NOT FOUND"

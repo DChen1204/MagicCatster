@@ -373,7 +373,7 @@ func got_cat_pounce(attacker: Character, dmg_percentage: float):
 	if changing_phase: return
 	# Different damage types to resolve shields
 	var ability_damage = (attacker.attack / self.defense) * dmg_percentage
-	var shield_damage = (attacker.attack / self.defense) * dmg_percentage * 2
+	var shield_damage = (attacker.attack / self.defense) * dmg_percentage * 1
 	var combined_damage = ability_damage + shield_damage
 	var health_damage = ability_damage
 	

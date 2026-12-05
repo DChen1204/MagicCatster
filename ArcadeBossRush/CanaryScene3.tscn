@@ -44,6 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://bk8blwefqr11i" path="res://BrookynArt/Posideon_Sprite.png" id="36_1j2v4"]
 [ext_resource type="Texture2D" uid="uid://7vgevvjo4cfx" path="res://BrookynArt/Rock_ver.1.png" id="37_4f1me"]
 [ext_resource type="Texture2D" uid="uid://dq8s38w1ow4ei" path="res://BrookynArt/Canary_Sprite.png" id="40_2f3mg"]
+[ext_resource type="Texture2D" uid="uid://c27lx0ldhs8ki" path="res://TempImages/CanarySurprise.png" id="42_2f3mg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1e6t6"]
 bg_color = Color(0.9647059, 0.07058824, 0.043137256, 1)
@@ -624,6 +625,7 @@ target = NodePath("..")
 metadata/_edit_lock_ = true
 
 [node name="CanaryDrainHealthIcon" type="TextureRect" parent="Canary3" unique_id=563417672 node_paths=PackedStringArray("target")]
+visible = false
 offset_left = 399.0
 offset_top = -95.0
 offset_right = 455.0
@@ -642,12 +644,16 @@ offset_bottom = 101.0
 color = Color(0.6212375, 0.16343307, 0.09321395, 0.3764706)
 metadata/_edit_lock_ = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Canary3" unique_id=100887766]
-offset_left = 33.0
-offset_top = -140.0
-offset_right = 341.0
-offset_bottom = -91.0
-text = "Surpise Bubble: 50% chance dealing damage, 50% chance healing Catster."
+[node name="CanarySurpriseIcon" type="TextureRect" parent="Canary3" unique_id=827290506 node_paths=PackedStringArray("target")]
+offset_left = 398.0
+offset_top = -91.0
+offset_right = 449.0
+offset_bottom = -40.0
+texture = ExtResource("42_2f3mg")
+expand_mode = 1
+script = ExtResource("18_ixcu0")
+icon = 13
+target = NodePath("..")
 
 [node name="PartySystem" type="Node" parent="." unique_id=570607420]
 script = ExtResource("35_3d2m5")

@@ -26,26 +26,23 @@ const BLOCK_COST: int = 10
 const BLOCK_DAMAGE_MULT: float = 0.5
 
 const POUNCE_COST: int = 30
-const POUNCE_POWER: float = 300.0
+const POUNCE_POWER: float = 250.0
 
-const ULT_SCRATCH_COST: int = 90
+const ULT_SCRATCH_COST: int = 60
 const ULT_SCRATCH_POWER: float = 600.0
 
-
 const HYDRO_CLEANSE_COOLDOWN: int = 5
-const HYDRO_CLEANSE_AMOUNT: float = 30
+const HYDRO_CLEANSE_AMOUNT: float = 50
 const HYDRO_CLEANSE_TURN: int = 5
 
-
 const HYDRO_PURIFY_COOLDOWN: int = 3
-const HYDRO_PURIFY_AMOUNT: float = 90
-
+const HYDRO_PURIFY_AMOUNT: float = 125
 
 const EARTH_SHIELD_COOLDOWN: int = 5
-const EARTH_SHIELD_PERCENTAGE: float = 0.4
+const EARTH_SHIELD_PERCENTAGE: float = 0.5
 
-const EARTH_DUST_DAMAGE: float = 100.0
-const EARTH_DUST_TICK_DAMAGE: float = 100.0 
+const EARTH_DUST_DAMAGE: float = 80.0
+const EARTH_DUST_TICK_DAMAGE: float = 80.0 
 const EARTH_DUST_DURATION: int = 5
 const EARTH_DUST_COOLDOWN: int = 5
 
@@ -160,7 +157,7 @@ func _ready():
 	health_changed.emit()
 	
 	# Shield
-	max_shield = max_health
+	max_shield = max_health * EARTH_SHIELD_PERCENTAGE
 	shield = 0
 	shield_changed.emit()
 	
@@ -495,11 +492,11 @@ func cat_canary_nova():
 func get_skill_tooltip(skill_name: String) -> String:
 	match skill_name:
 		"block":
-			return "Cost: %d SP\nHalves the damage you take until your next turn." % BLOCK_COST
+			return "Cost: %d SP\nHalves the damage you take until your next turn.\nEnds Turn" % BLOCK_COST
 		"pounce":
-			return "Cost: %d SP\nPower: %d\nA quick strike that does damage. Do triple damage to shields."% [POUNCE_COST, POUNCE_POWER]
+			return "Cost: %d SP\nPower: %d\nA quick strike that does damage. Do double damage to shields.\nEnds Turn"% [POUNCE_COST, POUNCE_POWER]
 		"ult":
-			return "Cost: %d SP\nPower: %d\nA devastating scratch with big damage.\nCan also cancel multi-turn healing" % [ULT_SCRATCH_COST, ULT_SCRATCH_POWER]
+			return "Cost: %d SP\nPower: %d\nA devastating scratch with big damage.\nCan also cancel multi-turn healing.\nEnds Turn" % [ULT_SCRATCH_COST, ULT_SCRATCH_POWER]
 		"cleanse":
 			return "Cooldown: %d turns.\nCall Poseidon to heal %d HP over %d turns.\n Nonstacking." % [HYDRO_CLEANSE_COOLDOWN, HYDRO_CLEANSE_AMOUNT, HYDRO_CLEANSE_TURN]
 		"purify":
