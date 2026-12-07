@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://banyasb8i2768" path="res://DiwenFolder/Scripts/ManagerScripts/GameManager.gd" id="1_mqtmx"]
 [ext_resource type="PackedScene" uid="uid://b0g65i3s7clm6" path="res://DiwenFolder/Scenes/ExitMenu.tscn" id="2_h1cjd"]
-[ext_resource type="PackedScene" uid="uid://tham7ji8np0c" path="res://attack_choice_popup.tscn" id="3_b1m6b"]
 [ext_resource type="Texture2D" uid="uid://spamqhfd3f5" path="res://TempImages/alchemy_lab_blue_glow.png" id="4_4c1a2"]
 [ext_resource type="Script" uid="uid://dp4dyqlg1bfek" path="res://DiwenFolder/Scripts/CharacterScripts/Cat.gd" id="5_yo2a2"]
 [ext_resource type="Texture2D" uid="uid://bwwsnugw7sv2h" path="res://BrookynArt/Magic_Catster_Sprite.png" id="6_6q5gh"]
@@ -119,10 +118,6 @@ script = ExtResource("1_mqtmx")
 
 [node name="ExitMenu" parent="." unique_id=800030418 instance=ExtResource("2_h1cjd")]
 
-[node name="AttackChoicePopup" parent="." unique_id=5521783 instance=ExtResource("3_b1m6b")]
-visible = false
-next_scene = "uid://c3xcyqqr6cci6"
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1419763036]
 
 [node name="Background" type="Node2D" parent="." unique_id=1780150100]
@@ -177,7 +172,7 @@ turn_manager = NodePath("..")
 [node name="Cat" type="Node2D" parent="." unique_id=1790174602]
 z_index = 2
 script = ExtResource("5_yo2a2")
-debug_attacks = 41
+debug_attacks = 42
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=55207369]
 position = Vector2(-223, 4.7683716e-07)

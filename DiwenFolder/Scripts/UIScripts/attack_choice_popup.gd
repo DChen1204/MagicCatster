@@ -16,8 +16,8 @@ func _ready() -> void:
 		option_b.text = "Hydro Purify"
 		
 		# Hover text describing what each attack does
-		option_a.tooltip_text = "Hydro Cleanse: Heals 50 HP per turn for 5 turns. CD: 5 turns."
-		option_b.tooltip_text = "Hydro Purify: Heals 90 HP. Cost. CD: 3 turns."
+		option_a.tooltip_text = "Hydro Cleanse: Heals 50 HP per turn for 5 turns. Cooldown: 5 turns."
+		option_b.tooltip_text = "Hydro Purify: Heals 125 HP. Cost. Cooldown: 3 turns."
 		
 		option_a.pressed.connect(_choose.bind("hydro_cleanse"))
 		option_b.pressed.connect(_choose.bind("hydro_purify"))
@@ -29,8 +29,8 @@ func _ready() -> void:
 		option_b.text = "Earth Dust"
 		
 		# Hover text describing what each attack does
-		option_a.tooltip_text = "Earth Shield: Gains a 125 HP shield. CD: 5 turns."
-		option_b.tooltip_text = "Earth Dust: Deals 80 power damage per turn for 5 turns. CD: 5 turns."
+		option_a.tooltip_text = "Earth Shield: Gains a 125 HP shield. Cooldown: 5 turns."
+		option_b.tooltip_text = "Earth Dust: Deals 80 power damage per turn for 5 turns. Cooldown: 5 turns."
 		
 		option_a.pressed.connect(_choose.bind("earth_shield"))
 		option_b.pressed.connect(_choose.bind("earth_dust"))
@@ -42,8 +42,8 @@ func _ready() -> void:
 		option_b.text = "Whirlwind Nova"
 		
 		# Hover text describing what each attack does
-		option_a.tooltip_text = "Canary Song: Get an attack boost for 3 turns. Goes on 3 turn cooldown once the turn ends" 
-		option_b.tooltip_text = "Whirlwind Nova: 600 power but goes on cooldown for 5 turns."
+		option_a.tooltip_text = "Canary Song: Get an attack boost for 3 turns. Cooldown: 3 turns after it ends." 
+		option_b.tooltip_text = "Whirlwind Nova: 600 power. Cooldown: 5 turns."
 		
 		option_a.pressed.connect(_choose.bind("canary_song"))
 		option_b.pressed.connect(_choose.bind("canary_nova"))

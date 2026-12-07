@@ -8,19 +8,19 @@ extends Character
 Stats of the Goldfish
 Base Attack = 200
 Base Defense = 300
-Base Health = 900
+Base Health = 2200
 Play Character = false
 SP = 0
 Character Name = Clementine
 """
 
 # Tuning. Heal amounts are a percentage of max health
-const BUBBLE_POWER: float = 100.0
+const BUBBLE_POWER: float = 150.0
 const SURGE_RELEASE_MULT: float = 1.6 # Tidal Surge hits much harder than the power
-var extra_power: float = 130.0
+var extra_power: float = 160.0
 var extra_cooldown: int = 4
 
-const GIFT_HEAL_PERCENT: float = 0.25	# Gift of the Seas: instant heal
+const GIFT_HEAL_PERCENT: float = 0.15	# Gift of the Seas: instant heal
 const GIFT_COOLDOWN: int = 5		# usable once every 5 turns
 const GIFT_THRESHOLD: float = 0.5	# only at or below 50% health
 
@@ -55,7 +55,7 @@ var original_modulate: Color
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(200, 300, 900, false)
+	super.assign_stats(200, 300, 2200, false)
 	super.set_character_name("Clementine")
 	# used_heal = false
 	

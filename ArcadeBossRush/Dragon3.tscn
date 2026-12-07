@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://dcv0slrwy6eff" path="res://TempImages/CatDustedIcon.png" id="25_q8hg1"]
 [ext_resource type="Texture2D" uid="uid://dcmmfoxnk0ic5" path="res://TempImages/CanaryIncreaseAttackIcon.png" id="26_hthho"]
 [ext_resource type="Script" uid="uid://buksoph12sy8f" path="res://DiwenFolder/Scripts/CharacterScripts/BabyDragon.gd" id="27_q0j22"]
+[ext_resource type="Texture2D" uid="uid://behkpd7xux7re" path="res://TempImages/burn.png" id="27_rlpjg"]
 [ext_resource type="Texture2D" uid="uid://1icv1845hs3q" path="res://icon.svg" id="28_a0fii"]
 [ext_resource type="Texture2D" uid="uid://coo1c8owycbbm" path="res://TempImages/CatImage1.jpeg" id="29_d8cga"]
 [ext_resource type="Texture2D" uid="uid://casnyt50lgl1t" path="res://TempImages/TurtleCrazyDiamondIcon.png" id="30_rt6pb"]
@@ -453,25 +454,37 @@ icon = 1
 target = NodePath("..")
 metadata/_edit_use_anchors_ = true
 
-[node name="CatBuffIcon" type="TextureRect" parent="Cat" unique_id=645361780 node_paths=PackedStringArray("target")]
-offset_left = -163.0
-offset_top = -133.0
-offset_right = -107.0
-offset_bottom = -78.0
+[node name="CatBuffIcon" type="TextureRect" parent="Cat" unique_id=852764323 node_paths=PackedStringArray("target")]
+offset_left = -141.0
+offset_top = -124.0
+offset_right = -90.0
+offset_bottom = -74.0
 texture = ExtResource("26_hthho")
 expand_mode = 1
 script = ExtResource("22_7em2b")
 icon = 6
 target = NodePath("..")
 
+[node name="CatBurnIcon" type="TextureRect" parent="Cat" unique_id=1791357546 node_paths=PackedStringArray("target")]
+offset_left = -148.0
+offset_top = -66.0
+offset_right = -95.0
+offset_bottom = -21.0
+texture = ExtResource("27_rlpjg")
+expand_mode = 1
+script = ExtResource("22_7em2b")
+icon = 14
+target = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
 [node name="Dragon" type="Node2D" parent="." unique_id=138299319]
 script = ExtResource("27_q0j22")
 phase_mode = 2
 boss_name = "Young Dragon"
-base_attack = 250.0
-phase_two_health = 1800.0
-fire_breath_power = 280.0
-aerial_hit_power = 55.0
+base_attack = 230.0
+phase_two_health = 2500.0
+fire_breath_power = 260.0
+aerial_hit_power = 60.0
 flying_texture = ExtResource("28_a0fii")
 
 [node name="DragonShieldDisplay" type="RichTextLabel" parent="Dragon" unique_id=1134562490 node_paths=PackedStringArray("target")]
@@ -877,3 +890,5 @@ offset_right = 40.0
 offset_bottom = 50.0
 texture = ExtResource("50_kw7op")
 expand_mode = 1
+
+[node name="WinRestart" type="CanvasLayer" parent="." unique_id=1209252955]

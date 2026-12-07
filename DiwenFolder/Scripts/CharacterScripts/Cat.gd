@@ -41,8 +41,8 @@ const HYDRO_PURIFY_AMOUNT: float = 125
 const EARTH_SHIELD_COOLDOWN: int = 5
 const EARTH_SHIELD_PERCENTAGE: float = 0.5
 
-const EARTH_DUST_DAMAGE: float = 80.0
-const EARTH_DUST_TICK_DAMAGE: float = 80.0 
+const EARTH_DUST_DAMAGE: float = 300.0
+const EARTH_DUST_TICK_DAMAGE: float = 100.0 
 const EARTH_DUST_DURATION: int = 5
 const EARTH_DUST_COOLDOWN: int = 5
 
@@ -50,7 +50,7 @@ const CANARY_SONG_ATTACK_MULT: float = 1.5   # Attack multiplier while the song 
 const CANARY_SONG_DURATION: int = 3          
 const CANARY_SONG_COOLDOWN: int = 3          # Turns after the boost ends before it can be used again
 
-const CANARY_NOVA_POWER: float = 600.0       
+const CANARY_NOVA_POWER: float = 800.0       
 const CANARY_NOVA_COOLDOWN: int = 5
 
 #const SP_RECOVER_RATE: int = 30
@@ -133,6 +133,7 @@ var flashed_once: bool = false
 @onready var shield_cover = get_node_or_null("CatShieldCover")
 @onready var dust_icon = get_node_or_null("CatDustIcon")
 @onready var sway_beat_icon = get_node("CatBuffIcon")
+@onready var burn_icon = get_node("CatBurnIcon")
 
 # Ability buttons
 @onready var block_button = get_node("BlockButton")
@@ -209,6 +210,9 @@ func reset():
 	if sway_beat_icon != null:
 		sway_beat_icon.hide()
 		sway_beat_icon.update_tooltip()
+	if burn_icon != null:
+		burn_icon.hide()
+		burn_icon.update_tooltip()
 	
 	# Reset other stats
 	
@@ -520,6 +524,8 @@ func get_icon_tooltip(skill_name: String) -> String:
 			return "Earth Dust: Take %d power damage per turn for another %d turn(s)." % [EARTH_DUST_DAMAGE, EARTH_DUST_DURATION - earth_dust_current_turn]
 		"canary_sway_beat":
 			return "Canary Song: Attack is boosted by 50%"
+		"cat_burn":
+			return "Take 20 dmg each turn and \ncut attacking power by 25% for 3 turns"
 	return "TOOLTIP NOT FOUND"
 	
 # Starts an action. Allowed once per turn, and only with enough SP.
@@ -735,7 +741,9 @@ func _apply_burn():
 		return
 	burn_turns_left = BURN_DURATION
 	is_burned = true
+	burn_icon.show()
 	_play_sfx(sfx_burn)
+	
 	_refresh_attack()
 	
 # Attack = base, minus burn, plus song boost
@@ -745,10 +753,13 @@ func _refresh_attack():
 		attack *= BURN_ATTACK_MULT
 	if canary_song_on:
 		attack *= CANARY_SONG_ATTACK_MULT
+	if canary_song_on && is_burned:
+		attack *= 1.25
 
 # Returns true if the burn hurt her this turn
 func _resolve_burn() -> bool:
 	if burn_turns_left <= 0:
+		burn_icon.hide()
 		return false
 	burn_turns_left -= 1
 	print("Cat takes %f burn damage." % BURN_TICK_DAMAGE)

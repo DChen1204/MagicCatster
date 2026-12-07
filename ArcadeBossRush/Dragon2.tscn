@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://bvnhvb5r30n2" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/ShieldDisplay.gd" id="24_qdhj7"]
 [ext_resource type="Texture2D" uid="uid://dcv0slrwy6eff" path="res://TempImages/CatDustedIcon.png" id="25_vq48x"]
 [ext_resource type="Texture2D" uid="uid://dcmmfoxnk0ic5" path="res://TempImages/CanaryIncreaseAttackIcon.png" id="26_d1jsh"]
+[ext_resource type="Texture2D" uid="uid://behkpd7xux7re" path="res://TempImages/burn.png" id="27_0rk2a"]
 [ext_resource type="Script" uid="uid://buksoph12sy8f" path="res://DiwenFolder/Scripts/CharacterScripts/BabyDragon.gd" id="27_vd22e"]
 [ext_resource type="Texture2D" uid="uid://1icv1845hs3q" path="res://icon.svg" id="28_8w5ap"]
 [ext_resource type="Texture2D" uid="uid://coo1c8owycbbm" path="res://TempImages/CatImage1.jpeg" id="29_2vhru"]
@@ -453,23 +454,37 @@ icon = 1
 target = NodePath("..")
 metadata/_edit_use_anchors_ = true
 
-[node name="CatBuffIcon" type="TextureRect" parent="Cat" unique_id=645361780 node_paths=PackedStringArray("target")]
-offset_left = -163.0
-offset_top = -133.0
-offset_right = -107.0
-offset_bottom = -78.0
+[node name="CatBuffIcon" type="TextureRect" parent="Cat" unique_id=59739990 node_paths=PackedStringArray("target")]
+offset_left = -141.0
+offset_top = -124.0
+offset_right = -90.0
+offset_bottom = -74.0
 texture = ExtResource("26_d1jsh")
 expand_mode = 1
 script = ExtResource("22_63152")
 icon = 6
 target = NodePath("..")
 
+[node name="CatBurnIcon" type="TextureRect" parent="Cat" unique_id=1394208207 node_paths=PackedStringArray("target")]
+offset_left = -148.0
+offset_top = -66.0
+offset_right = -95.0
+offset_bottom = -21.0
+texture = ExtResource("27_0rk2a")
+expand_mode = 1
+script = ExtResource("22_63152")
+icon = 14
+target = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
 [node name="Dragon" type="Node2D" parent="." unique_id=138299319]
 script = ExtResource("27_vd22e")
 phase_mode = 1
 base_attack = 220.0
-phase_one_health = 1300.0
+phase_one_health = 2000.0
+phase_two_health = 2000.0
 fire_breath_power = 260.0
+aerial_hit_power = 60.0
 flying_texture = ExtResource("28_8w5ap")
 
 [node name="DragonShieldDisplay" type="RichTextLabel" parent="Dragon" unique_id=1134562490 node_paths=PackedStringArray("target")]
