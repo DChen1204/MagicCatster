@@ -31,20 +31,20 @@ const POUNCE_POWER: float = 250.0
 const ULT_SCRATCH_COST: int = 60
 const ULT_SCRATCH_POWER: float = 600.0
 
-const HYDRO_CLEANSE_COOLDOWN: int = 5
-const HYDRO_CLEANSE_AMOUNT: float = 50
-const HYDRO_CLEANSE_TURN: int = 5
+const HYDRO_CLEANSE_COOLDOWN: int = 6
+const HYDRO_CLEANSE_AMOUNT: float = 100
+const HYDRO_CLEANSE_TURN: int = 4
 
 const HYDRO_PURIFY_COOLDOWN: int = 3
 const HYDRO_PURIFY_AMOUNT: float = 125
 
 const EARTH_SHIELD_COOLDOWN: int = 5
-const EARTH_SHIELD_PERCENTAGE: float = 0.5
+const EARTH_SHIELD_PERCENTAGE: float = 0.25
 
-const EARTH_DUST_DAMAGE: float = 80.0
-const EARTH_DUST_TICK_DAMAGE: float = 80.0 
+const EARTH_DUST_DAMAGE: float = 100.0
+const EARTH_DUST_TICK_DAMAGE: float = 100.0
 const EARTH_DUST_DURATION: int = 5
-const EARTH_DUST_COOLDOWN: int = 5
+const EARTH_DUST_COOLDOWN: int = 7
 
 const CANARY_SONG_ATTACK_MULT: float = 1.5   # Attack multiplier while the song lasts
 const CANARY_SONG_DURATION: int = 3          
@@ -157,7 +157,7 @@ func _ready():
 	health_changed.emit()
 	
 	# Shield
-	max_shield = max_health * EARTH_SHIELD_PERCENTAGE
+	max_shield = max_health
 	shield = 0
 	shield_changed.emit()
 	
