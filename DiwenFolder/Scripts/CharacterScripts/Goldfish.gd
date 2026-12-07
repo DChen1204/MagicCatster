@@ -146,7 +146,7 @@ func get_icon_tooltip(skill_name: String) -> String:
 	match skill_name:
 		"goldfish_healing_tide":
 			return "Healing Tide: Heal %d HP per turn for another %d turns. 
-			May cancel by Ultimate Scratch." % [max_health * TIDE_HEAL_PERCENT, tide_turns_left]
+			May cancel by Ultimate Scratch." % [max_health * TIDE_HEAL_PERCENT, tide_turns_left] 
 	return "TOOL TIP NOT FOUND"
 
 # Play a sound if that node exists

@@ -33,6 +33,7 @@
 [ext_resource type="Script" uid="uid://b7f8qlcv787cv" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/TurnNumber.gd" id="24_pdp0f"]
 [ext_resource type="Script" uid="uid://er3o6e5yc87x" path="res://DiwenFolder/Scripts/ObjectScripts/TurnLog.gd" id="25_8ad8k"]
 [ext_resource type="AudioStream" uid="uid://lola6yesy8bi" path="res://BSmallAudio/TestBattleMusic.wav" id="26_bq5xf"]
+[ext_resource type="Texture2D" uid="uid://behkpd7xux7re" path="res://TempImages/burn.png" id="27_gt6wq"]
 [ext_resource type="Script" uid="uid://bb8khp5mjwqbe" path="res://DiwenFolder/Scripts/UIScripts/GameOverDefeat.gd" id="27_jndh3"]
 [ext_resource type="AudioStream" uid="uid://bofmufwx3d1e1" path="res://BSmallAudio/TestVictoryMusic.wav" id="28_8q0h8"]
 [ext_resource type="Texture2D" uid="uid://coo1c8owycbbm" path="res://TempImages/CatImage1.jpeg" id="28_en4e6"]
@@ -49,7 +50,10 @@
 [ext_resource type="Script" uid="uid://ctdp18b1b50qh" path="res://DiwenFolder/Scripts/UIScripts/UIButtonScripts/PotionButton.gd" id="32_ovhl8"]
 [ext_resource type="Texture2D" uid="uid://bk8blwefqr11i" path="res://BrookynArt/Posideon_Sprite.png" id="33_bl1cp"]
 [ext_resource type="Texture2D" uid="uid://7vgevvjo4cfx" path="res://BrookynArt/Rock_ver.1.png" id="34_ufcws"]
+[ext_resource type="Script" uid="uid://wqlo4voljwpi" path="res://DiwenFolder/Scenes/StoryContinuePrompt.gd" id="43_r8wxx"]
+[ext_resource type="PackedScene" uid="uid://ee7oyera4j6f" path="res://DiwenFolder/Scenes/ArcadeMode.tscn" id="44_7lu87"]
 [ext_resource type="Texture2D" uid="uid://dq8s38w1ow4ei" path="res://BrookynArt/Canary_Sprite.png" id="50_obk7t"]
+[ext_resource type="Script" uid="uid://cympws6k7wo2p" path="res://DiwenFolder/Scripts/UIScripts/UIButtonScripts/ExitToStartButton.gd" id="53_7lu87"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qjirr"]
 bg_color = Color(0.9647059, 0.07058824, 0.043137256, 1)
@@ -166,7 +170,7 @@ offset_bottom = 149.0
 [node name="Cat" type="Node2D" parent="." unique_id=1154421596]
 z_index = 2
 script = ExtResource("11_fli6e")
-debug_attacks = 41
+debug_attacks = 22
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1074048238]
 position = Vector2(-223, 4.7683716e-07)
@@ -454,14 +458,25 @@ target = NodePath("..")
 metadata/_edit_use_anchors_ = true
 
 [node name="CatBuffIcon" type="TextureRect" parent="Cat" unique_id=645361780 node_paths=PackedStringArray("target")]
-offset_left = -163.0
-offset_top = -133.0
-offset_right = -107.0
-offset_bottom = -78.0
+offset_left = -146.0
+offset_top = -125.0
+offset_right = -95.0
+offset_bottom = -75.0
 texture = ExtResource("19_ufcws")
 expand_mode = 1
 script = ExtResource("8_y77v2")
 icon = 6
+target = NodePath("..")
+
+[node name="CatBurnIcon" type="TextureRect" parent="Cat" unique_id=828594273 node_paths=PackedStringArray("target")]
+offset_left = -148.0
+offset_top = -66.0
+offset_right = -95.0
+offset_bottom = -21.0
+texture = ExtResource("27_gt6wq")
+expand_mode = 1
+script = ExtResource("8_y77v2")
+icon = 14
 target = NodePath("..")
 
 [node name="Dragon" type="Node2D" parent="." unique_id=138299319]
@@ -597,6 +612,7 @@ stream = ExtResource("19_en4e6")
 
 [node name="sfx_phase" type="AudioStreamPlayer" parent="Dragon" unique_id=1255955597]
 stream = ExtResource("31_ster1")
+volume_db = 3.0
 
 [node name="sfx_tick_damage" type="AudioStreamPlayer" parent="Dragon" unique_id=568769902]
 stream = ExtResource("20_obk7t")
@@ -636,7 +652,7 @@ stream = ExtResource("26_bq5xf")
 volume_db = -6.0
 autoplay = true
 
-[node name="GameOverDefeat" type="Control" parent="." unique_id=30421967 node_paths=PackedStringArray("battle_music")]
+[node name="GameOverDefeat" type="Control" parent="." unique_id=30421967 node_paths=PackedStringArray("battle_music", "story_prompt")]
 visible = false
 z_index = 10
 layout_mode = 3
@@ -647,6 +663,7 @@ offset_right = 224.0
 offset_bottom = 99.0
 script = ExtResource("27_jndh3")
 battle_music = NodePath("../Test_BattleMusic")
+story_prompt = NodePath("../PromptLayer/StoryContinuePrompt")
 
 [node name="VictoryMusic" type="AudioStreamPlayer" parent="GameOverDefeat" unique_id=976767302]
 stream = ExtResource("28_8q0h8")
@@ -871,3 +888,58 @@ offset_right = 40.0
 offset_bottom = 50.0
 texture = ExtResource("50_obk7t")
 expand_mode = 1
+
+[node name="PromptLayer" type="CanvasLayer" parent="." unique_id=503746328]
+layer = 10
+
+[node name="StoryContinuePrompt" type="Control" parent="PromptLayer" unique_id=2001304642]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("43_r8wxx")
+arcade_scene = ExtResource("44_7lu87")
+
+[node name="ColorRect" type="ColorRect" parent="PromptLayer/StoryContinuePrompt" unique_id=1783101916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="PromptLayer/StoryContinuePrompt" unique_id=2143858437]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -169.5
+offset_top = -58.5
+offset_right = 169.5
+offset_bottom = 58.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PromptLayer/StoryContinuePrompt/PanelContainer" unique_id=2139674822]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="PromptLayer/StoryContinuePrompt/PanelContainer/VBoxContainer" unique_id=1930479199]
+layout_mode = 2
+text = "There are still more enemies to encounter..."
+
+[node name="ContinueButton" type="Button" parent="PromptLayer/StoryContinuePrompt/PanelContainer/VBoxContainer" unique_id=340107445]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue?"
+
+[node name="MenuButton" type="Button" parent="PromptLayer/StoryContinuePrompt/PanelContainer/VBoxContainer" unique_id=520880022]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exit"
+script = ExtResource("53_7lu87")

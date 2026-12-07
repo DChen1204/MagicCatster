@@ -50,7 +50,7 @@ horizontal_alignment = 1
 [node name="StartButton" type="Button" parent="Center/VBox" unique_id=1609467824]
 custom_minimum_size = Vector2(220, 60)
 layout_mode = 2
-text = "STORY MODE"
+text = "FULL GAME"
 
 [node name="ArcadeButton" type="Button" parent="Center/VBox" unique_id=1536914764]
 custom_minimum_size = Vector2(220, 60)

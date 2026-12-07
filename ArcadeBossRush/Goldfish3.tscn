@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://banyasb8i2768" path="res://DiwenFolder/Scripts/ManagerScripts/GameManager.gd" id="1_e6cd2"]
 [ext_resource type="PackedScene" uid="uid://b0g65i3s7clm6" path="res://DiwenFolder/Scenes/ExitMenu.tscn" id="2_hy4hu"]
-[ext_resource type="PackedScene" uid="uid://tham7ji8np0c" path="res://attack_choice_popup.tscn" id="3_ixv42"]
 [ext_resource type="Texture2D" uid="uid://spamqhfd3f5" path="res://TempImages/alchemy_lab_blue_glow.png" id="4_kyrhu"]
 [ext_resource type="Script" uid="uid://i8qsk8dfiahs" path="res://DiwenFolder/Scripts/ManagerScripts/TurnManager.gd" id="5_12ohc"]
 [ext_resource type="Script" uid="uid://b7f8qlcv787cv" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/TurnNumber.gd" id="6_aaxi3"]
@@ -118,10 +117,6 @@ bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 script = ExtResource("1_e6cd2")
 
 [node name="ExitMenu" parent="." unique_id=800030418 instance=ExtResource("2_hy4hu")]
-
-[node name="AttackChoicePopup" parent="." unique_id=5521783 instance=ExtResource("3_ixv42")]
-visible = false
-next_scene = "uid://c3xcyqqr6cci6"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1419763036]
 

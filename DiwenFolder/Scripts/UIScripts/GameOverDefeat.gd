@@ -11,6 +11,9 @@ extends Control
 # The battle music to stop when the fight ends (assign in the Inspector)
 @export var battle_music: AudioStreamPlayer
 
+# Only set in the final story fight: the "more enemies" prompt
+@export var story_prompt: Control
+
 func _ready():
 	# Make itself invisible at the start of the game
 	self.hide()
@@ -26,7 +29,7 @@ func _ready():
 	print("Game Over Music Controller registered!")
 
 # How long to let the win sound play before the next arcade fight loads
-const ARCADE_WIN_DELAY: float = 3.0
+const ARCADE_WIN_DELAY: float = 2.0
 
 func _on_game_over(victor: String):
 	# Stop the battle music when the fight ends
@@ -36,10 +39,14 @@ func _on_game_over(victor: String):
 	if victor == "Player":
 		# Story mode: see AttackChoicePopup
 		victory_music.play()
-		# Arcade mode: no popup, go straight to the next fight
 		if GameManager.arcade_mode:
+			# Arcade mode: no popup, go straight to the next fight
 			await get_tree().create_timer(ARCADE_WIN_DELAY).timeout
 			GameManager.arcade_fight_won()
+		elif story_prompt != null:
+			# Final story fight: offer to continue into arcade
+			await get_tree().create_timer(ARCADE_WIN_DELAY).timeout
+			story_prompt.show_prompt()
 	else:
 		defeat_music.play()
 		self.show()

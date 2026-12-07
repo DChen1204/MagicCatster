@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ccnmydbcikim1" path="res://ArcadeBossRush/TurtleScene3.tscn" id="6_0opwp"]
 [ext_resource type="PackedScene" uid="uid://dnqd3gh3v8qte" path="res://ArcadeBossRush/CanaryScene3.tscn" id="7_r70b3"]
 [ext_resource type="PackedScene" uid="uid://dmki2506oxdaa" path="res://ArcadeBossRush/Dragon3.tscn" id="9_hlpx3"]
+[ext_resource type="PackedScene" uid="uid://dxv2ubanbhdc" path="res://ArcadeBossRush/ArcadeComplete.tscn" id="10_hlpx3"]
 
 [node name="ArcadeMode" type="Control" unique_id=1007378721]
 layout_mode = 3
@@ -18,7 +19,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7jnho")
-fights = Array[PackedScene]([ExtResource("2_6taow"), ExtResource("2_fb6lx"), ExtResource("3_mnmpg"), ExtResource("5_amnnh"), ExtResource("5_pwhen"), ExtResource("6_0opwp"), ExtResource("7_r70b3"), ExtResource("9_hlpx3")])
+fights = Array[PackedScene]([ExtResource("2_6taow"), ExtResource("2_fb6lx"), ExtResource("3_mnmpg"), ExtResource("5_amnnh"), ExtResource("5_pwhen"), ExtResource("6_0opwp"), ExtResource("7_r70b3"), ExtResource("9_hlpx3"), ExtResource("10_hlpx3")])
+debug_start_index = null
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=145477989]
 layout_mode = 0
@@ -94,6 +96,6 @@ offset_left = 363.0
 offset_top = 38.0
 offset_right = 811.0
 offset_bottom = 138.0
-text = "Fight 10 bosses in a row and you win!
+text = "Fight 8 bosses in a row and you win!
 You also have an 20 SP potions to work with for all of the fights. Use them wisely!"
 autowrap_mode = 1

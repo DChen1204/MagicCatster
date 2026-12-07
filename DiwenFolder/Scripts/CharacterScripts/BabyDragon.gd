@@ -30,8 +30,8 @@ const ARMOR_COOLDOWN: int = 3 # Usable once every 3 turns
 const ARMOR_CHANCE: float = 0.5 # Chance to use it when off cooldown
 
 const MEND_THRESHOLD: float = 0.5 # Only at or below 50% health
-const MEND_HEAL_PERCENT: float = 0.10 # Healed per tick (share of max HP)
-const MEND_TICKS: int = 2 # Number of heals
+const MEND_HEAL_PERCENT: float = 0.15 # Healed per tick (share of max HP)
+const MEND_TICKS: int = 3 # Number of heals
 
 const AERIAL_MIN_HITS: int = 2
 const AERIAL_MAX_HITS: int = 4
@@ -76,7 +76,7 @@ func _set_ui(node, on: bool):
 @onready var sfx_air_strike = get_node_or_null("sfx_air_strike")
 @onready var sfx_shield = get_node_or_null("sfx_shield")
 @onready var sfx_heal1 = get_node_or_null("sfx_heal1")
-@onready var sfx_phase = get_node_or_null("sfx_air_strike")
+@onready var sfx_phase = get_node_or_null("sfx_phase")
 @onready var sfx_tick_damage = get_node_or_null("sfx_tick_damage")
 
 # Shield stats
@@ -294,7 +294,7 @@ func aerial_strike():
 		if GameManager.player.is_dead:
 			break
 	GameManager.player.flashed_once = false
-	GameManager.turn_log.animate("%s struck Catster %d times!" % boss_name % hits, 1.5)
+	GameManager.turn_log.animate("%s struck Catster %d times!" % [boss_name, hits], 1.5)
 	
 # Phase change: the first time it "dies", it refills its HP bar and takes flight
 func on_dead():
@@ -408,6 +408,12 @@ func got_cat_pounce(attacker: Character, dmg_percentage: float):
 		
 func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
+	if mend_ticks_left > 0:
+		mend_ticks_left = 0
+		dragon_heal.hide()
+		print("Dragon Spirit cancelled.")
+		GameManager.turn_log.animate("Catster's Ultimate Scratch tore through the Dragon's healing!", 1.5)
+
 func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
 	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
 func got_cat_earth_dust_tick(attacker: Character, dmg_percentage: float):
