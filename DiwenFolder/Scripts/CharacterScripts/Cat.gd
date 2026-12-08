@@ -30,7 +30,7 @@ const POUNCE_POWER: float = 250.0
 
 const ULT_SCRATCH_COST: int = 60
 const ULT_SCRATCH_POWER: float = 600.0
-
+#600
 const HYDRO_CLEANSE_COOLDOWN: int = 6
 const HYDRO_CLEANSE_AMOUNT: float = 100
 const HYDRO_CLEANSE_TURN: int = 4
@@ -132,8 +132,8 @@ var flashed_once: bool = false
 @onready var shield_display = get_node_or_null("CatShieldDisplay")
 @onready var shield_cover = get_node_or_null("CatShieldCover")
 @onready var dust_icon = get_node_or_null("CatDustIcon")
-@onready var sway_beat_icon = get_node("CatBuffIcon")
-@onready var burn_icon = get_node("CatBurnIcon")
+@onready var sway_beat_icon = get_node_or_null("CatBuffIcon")
+@onready var burn_icon = get_node_or_null("CatBurnIcon")
 
 # Ability buttons
 @onready var block_button = get_node("BlockButton")
@@ -508,7 +508,7 @@ func get_skill_tooltip(skill_name: String) -> String:
 		"shield":
 			return "Cooldown: %d turns.\nCall Basalt to create a %d HP Shield." % [EARTH_SHIELD_COOLDOWN, EARTH_SHIELD_PERCENTAGE * max_shield]
 		"dust":
-			return "Cooldown: %d turns.\nCall Basalt to deal %d power damage per turn for %d turns." % [EARTH_DUST_COOLDOWN, EARTH_DUST_DAMAGE, EARTH_DUST_DURATION]
+			return "Cooldown: %d turns.\nCall Basalt to deal %d power damage per turn for %d turns." % [EARTH_DUST_COOLDOWN, EARTH_DUST_TICK_DAMAGE, EARTH_DUST_DURATION]
 		"song":
 			return "Cooldown: %d turns after it ends.\nCall Turbina to sing: +%d%% attack for %d turns." % [CANARY_SONG_COOLDOWN, (CANARY_SONG_ATTACK_MULT - 1.0) * 100, CANARY_SONG_DURATION]
 		"nova":
@@ -521,7 +521,7 @@ func get_icon_tooltip(skill_name: String) -> String:
 		"cat_cleanse":
 			return "Hydro Cleanse: Heal %d per turn for another %d turn(s)." % [HYDRO_CLEANSE_AMOUNT, hydro_cleanse_countdown]
 		"cat_dust":
-			return "Earth Dust: Take %d power damage per turn for another %d turn(s)." % [EARTH_DUST_DAMAGE, EARTH_DUST_DURATION - earth_dust_current_turn]
+			return "Earth Dust: Take %d power damage per turn for another %d turn(s)." % [EARTH_DUST_TICK_DAMAGE, EARTH_DUST_DURATION - earth_dust_current_turn]
 		"canary_sway_beat":
 			return "Canary Song: Attack is boosted by 50%"
 		"cat_burn":
@@ -758,6 +758,8 @@ func _refresh_attack():
 
 # Returns true if the burn hurt her this turn
 func _resolve_burn() -> bool:
+	if burn_icon == null:
+		return false
 	if burn_turns_left <= 0:
 		burn_icon.hide()
 		return false
