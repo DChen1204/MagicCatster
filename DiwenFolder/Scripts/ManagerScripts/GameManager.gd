@@ -166,6 +166,9 @@ func start_arcade(fight_scenes: Array[String], loadout: Array[String] = []):
 
 # Called when a fight is won in arcade mode
 func arcade_fight_won():
+	# Wait for 3 seconds 
+	await get_tree().create_timer(3).timeout
+	
 	# Remember the potions left for the next fight
 	if inventory_manager != null:
 		sp_potion_on_record = inventory_manager.inventory["SP_potion"]
