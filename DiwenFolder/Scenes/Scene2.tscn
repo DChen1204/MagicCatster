@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://tham7ji8np0c" path="res://attack_choice_popup.tscn" id="2_2ushx"]
 [ext_resource type="PackedScene" uid="uid://b0g65i3s7clm6" path="res://DiwenFolder/Scenes/ExitMenu.tscn" id="2_g03e7"]
 [ext_resource type="Script" uid="uid://dp4dyqlg1bfek" path="res://DiwenFolder/Scripts/CharacterScripts/Cat.gd" id="3_rcx44"]
+[ext_resource type="Texture2D" uid="uid://csundlpcykh0w" path="res://BrookynArt/Background.png" id="4_5k067"]
 [ext_resource type="Script" uid="uid://cfrnv2u688ioq" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/HealthBar.gd" id="5_g03e7"]
 [ext_resource type="Texture2D" uid="uid://bwwsnugw7sv2h" path="res://BrookynArt/Magic_Catster_Sprite.png" id="5_urdjd"]
 [ext_resource type="Script" uid="uid://cqw0gi1hv8xd" path="res://DiwenFolder/Scripts/UIScripts/UIButtonScripts/CatSkillsButton.gd" id="6_pxbdf"]
@@ -11,7 +12,6 @@
 [ext_resource type="Script" uid="uid://c5qyujajafno8" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/SPBar.gd" id="8_mvohu"]
 [ext_resource type="Script" uid="uid://cedxbpqw165nr" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/HealthDisplay.gd" id="9_vewk3"]
 [ext_resource type="AudioStream" uid="uid://dv2a1tefu34d6" path="res://BSmallAudio/lightAttack1.wav" id="10_urdjd"]
-[ext_resource type="Texture2D" uid="uid://spamqhfd3f5" path="res://TempImages/alchemy_lab_blue_glow.png" id="11_8lyrt"]
 [ext_resource type="AudioStream" uid="uid://dtbrxoxvox4p1" path="res://BSmallAudio/heavyAttack1.mp3" id="11_sgdef"]
 [ext_resource type="AudioStream" uid="uid://dviiit2vrnk0p" path="res://BSmallAudio/sfx_block.wav" id="12_2ushx"]
 [ext_resource type="Script" uid="uid://i8qsk8dfiahs" path="res://DiwenFolder/Scripts/ManagerScripts/TurnManager.gd" id="12_q3cm8"]
@@ -91,22 +91,19 @@ next_scene = "uid://c3xcyqqr6cci6"
 
 [node name="Background" type="Node2D" parent="." unique_id=1780150100]
 z_index = -2
-metadata/_edit_lock_ = true
 
 [node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=1605119711]
-position = Vector2(-2, -2)
-scale = Vector2(0.89453125, 1)
-texture = ExtResource("11_8lyrt")
-metadata/_edit_lock_ = true
+position = Vector2(4.4316053e-05, 1.66893e-06)
+scale = Vector2(0.19199999, 0.17999999)
+texture = ExtResource("4_5k067")
 
 [node name="BottomPanel" type="ColorRect" parent="." unique_id=1513686364]
 z_index = -1
-offset_left = -575.0
+offset_left = -577.0
 offset_top = 176.0
-offset_right = 571.0
-offset_bottom = 323.0
+offset_right = 601.0
+offset_bottom = 332.0
 color = Color(0.43137255, 0.22352941, 0.43529412, 1)
-metadata/_edit_lock_ = true
 
 [node name="SkillLabel" type="RichTextLabel" parent="BottomPanel" unique_id=1112690597]
 layout_mode = 0

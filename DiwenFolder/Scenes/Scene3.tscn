@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://c5qyujajafno8" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/SPBar.gd" id="6_fcldl"]
 [ext_resource type="Script" uid="uid://cedxbpqw165nr" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/HealthDisplay.gd" id="7_wfap5"]
 [ext_resource type="AudioStream" uid="uid://dv2a1tefu34d6" path="res://BSmallAudio/lightAttack1.wav" id="9_m6a0m"]
-[ext_resource type="Texture2D" uid="uid://spamqhfd3f5" path="res://TempImages/alchemy_lab_blue_glow.png" id="10_p5epa"]
 [ext_resource type="AudioStream" uid="uid://dna2fher5k6x" path="res://BSmallAudio/sfx_heal1.wav" id="10_wdwy1"]
 [ext_resource type="AudioStream" uid="uid://dtbrxoxvox4p1" path="res://BSmallAudio/heavyAttack1.mp3" id="10_y1nwd"]
 [ext_resource type="Script" uid="uid://i8qsk8dfiahs" path="res://DiwenFolder/Scripts/ManagerScripts/TurnManager.gd" id="11_80x7d"]
@@ -21,6 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://byqwc6df2j51n" path="res://BSmallAudio/TestDefeatMusic.wav" id="16_7dxga"]
 [ext_resource type="Texture2D" uid="uid://dcv0slrwy6eff" path="res://TempImages/CatDustedIcon.png" id="16_m6a0m"]
 [ext_resource type="Script" uid="uid://er3o6e5yc87x" path="res://DiwenFolder/Scripts/ObjectScripts/TurnLog.gd" id="17_3nbg1"]
+[ext_resource type="Texture2D" uid="uid://csundlpcykh0w" path="res://BrookynArt/Background.png" id="17_xqvke"]
 [ext_resource type="Script" uid="uid://de74y6l47bs3l" path="res://DiwenFolder/Scripts/CharacterScripts/Turtle.gd" id="18_pph7p"]
 [ext_resource type="Script" uid="uid://bvnhvb5r30n2" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/ShieldDisplay.gd" id="19_437qj"]
 [ext_resource type="Script" uid="uid://bb8khp5mjwqbe" path="res://DiwenFolder/Scripts/UIScripts/GameOverDefeat.gd" id="20_y1nwd"]
@@ -116,12 +116,11 @@ next_scene = "uid://d21j0cfw1qel7"
 
 [node name="BottomPanel" type="ColorRect" parent="." unique_id=1346790836]
 z_index = -1
-offset_left = -575.0
+offset_left = -576.0
 offset_top = 176.0
-offset_right = 571.0
-offset_bottom = 323.0
+offset_right = 578.0
+offset_bottom = 325.0
 color = Color(0.43137255, 0.22352941, 0.43529412, 1)
-metadata/_edit_lock_ = true
 
 [node name="SkillLabel" type="RichTextLabel" parent="BottomPanel" unique_id=1998527528]
 layout_mode = 0
@@ -336,12 +335,10 @@ text = "20 SP per turn"
 z_index = -2
 metadata/_edit_lock_ = true
 
-[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=497961169]
-z_index = -2
-position = Vector2(-2, -2)
-scale = Vector2(0.89453125, 1)
-texture = ExtResource("10_p5epa")
-metadata/_edit_lock_ = true
+[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=353914533]
+position = Vector2(1.347065e-05, 1.66893e-06)
+scale = Vector2(0.192, 0.17999999)
+texture = ExtResource("17_xqvke")
 
 [node name="TurnManager" type="Node" parent="." unique_id=1220535795]
 script = ExtResource("11_80x7d")
@@ -481,7 +478,7 @@ color = Color(1, 0.79607844, 0.16078432, 0.3764706)
 
 [node name="TurnLog" type="RichTextLabel" parent="." unique_id=1420293552]
 offset_left = -414.0
-offset_top = -322.0
+offset_top = -324.0
 offset_right = 316.0
 offset_bottom = -142.0
 theme_override_font_sizes/normal_font_size = 20
