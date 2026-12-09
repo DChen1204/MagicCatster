@@ -170,7 +170,7 @@ offset_bottom = 149.0
 [node name="Cat" type="Node2D" parent="." unique_id=1154421596]
 z_index = 2
 script = ExtResource("11_fli6e")
-debug_attacks = 22
+debug_attacks = 26
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1074048238]
 position = Vector2(-223, 4.7683716e-07)
@@ -241,6 +241,14 @@ skill = 3
 attacker = NodePath("..")
 target = NodePath("..")
 
+[node name="ProgressBar" type="ProgressBar" parent="Cat/CleanseButton" unique_id=1219517218]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
+
 [node name="PurifyButton" type="Button" parent="Cat" unique_id=2087100941 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 20.0
 offset_top = 272.0
@@ -253,6 +261,14 @@ script = ExtResource("13_ychh6")
 skill = 4
 attacker = NodePath("..")
 target = NodePath("..")
+
+[node name="ProgressBar" type="ProgressBar" parent="Cat/PurifyButton" unique_id=316092573]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
 
 [node name="CatNameLabel" type="RichTextLabel" parent="Cat" unique_id=1577300523]
 offset_left = -315.0
@@ -372,7 +388,15 @@ text = "EARTH SHIELD"
 script = ExtResource("13_ychh6")
 skill = 5
 attacker = NodePath("..")
-target = NodePath("../../Dragon")
+target = NodePath("..")
+
+[node name="ProgressBar" type="ProgressBar" parent="Cat/ShieldButton" unique_id=102265964]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 125.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
 
 [node name="DustButton" type="Button" parent="Cat" unique_id=1737597778 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 221.0
@@ -387,6 +411,14 @@ skill = 6
 attacker = NodePath("..")
 target = NodePath("../../Dragon")
 
+[node name="ProgressBar" type="ProgressBar" parent="Cat/DustButton" unique_id=756204413]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 125.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
+
 [node name="SongButton" type="Button" parent="Cat" unique_id=402830827 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 386.0
 offset_top = 272.0
@@ -400,6 +432,14 @@ skill = 7
 attacker = NodePath("..")
 target = NodePath("..")
 
+[node name="ProgressBar" type="ProgressBar" parent="Cat/SongButton" unique_id=269027522]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
+
 [node name="NovaButton" type="Button" parent="Cat" unique_id=1220565054 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 386.0
 offset_top = 272.0
@@ -412,6 +452,14 @@ script = ExtResource("13_ychh6")
 skill = 8
 attacker = NodePath("..")
 target = NodePath("../../Dragon")
+
+[node name="ProgressBar" type="ProgressBar" parent="Cat/NovaButton" unique_id=1010724360]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
 
 [node name="CatShieldBar" type="ProgressBar" parent="Cat" unique_id=2055704434 node_paths=PackedStringArray("character")]
 z_index = 1
@@ -891,6 +939,7 @@ expand_mode = 1
 
 [node name="PromptLayer" type="CanvasLayer" parent="." unique_id=503746328]
 layer = 10
+visible = false
 
 [node name="StoryContinuePrompt" type="Control" parent="PromptLayer" unique_id=2001304642]
 layout_mode = 3

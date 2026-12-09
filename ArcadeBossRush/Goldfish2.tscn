@@ -243,6 +243,14 @@ skill = 3
 attacker = NodePath("..")
 target = NodePath("..")
 
+[node name="ProgressBar" type="ProgressBar" parent="Cat/CleanseButton" unique_id=891433697]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
+
 [node name="PurifyButton" type="Button" parent="Cat" unique_id=169872910 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 20.0
 offset_top = 272.0
@@ -255,6 +263,14 @@ script = ExtResource("8_i0fpm")
 skill = 4
 attacker = NodePath("..")
 target = NodePath("..")
+
+[node name="ProgressBar" type="ProgressBar" parent="Cat/PurifyButton" unique_id=1676000839]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
 
 [node name="CatNameLabel" type="RichTextLabel" parent="Cat" unique_id=1151327354]
 offset_left = -315.0
@@ -376,6 +392,14 @@ skill = 5
 attacker = NodePath("..")
 target = NodePath("..")
 
+[node name="ProgressBar" type="ProgressBar" parent="Cat/ShieldButton" unique_id=604637751]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 125.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
+
 [node name="DustButton" type="Button" parent="Cat" unique_id=1510789294 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 221.0
 offset_top = 272.0
@@ -388,6 +412,14 @@ script = ExtResource("8_i0fpm")
 skill = 6
 attacker = NodePath("..")
 target = NodePath("../../Goldfish")
+
+[node name="ProgressBar" type="ProgressBar" parent="Cat/DustButton" unique_id=1289032465]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 125.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
 
 [node name="SongButton" type="Button" parent="Cat" unique_id=336453864 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 386.0
@@ -402,6 +434,14 @@ skill = 7
 attacker = NodePath("..")
 target = NodePath("..")
 
+[node name="ProgressBar" type="ProgressBar" parent="Cat/SongButton" unique_id=1265123431]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
+
 [node name="NovaButton" type="Button" parent="Cat" unique_id=2080503836 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 386.0
 offset_top = 272.0
@@ -414,6 +454,14 @@ script = ExtResource("8_i0fpm")
 skill = 8
 attacker = NodePath("..")
 target = NodePath("../../Goldfish")
+
+[node name="ProgressBar" type="ProgressBar" parent="Cat/NovaButton" unique_id=1859247782]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
 
 [node name="CatShieldBar" type="ProgressBar" parent="Cat" unique_id=1403117010 node_paths=PackedStringArray("character")]
 z_index = 1

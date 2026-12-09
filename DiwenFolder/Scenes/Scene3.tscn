@@ -143,7 +143,7 @@ offset_bottom = 149.0
 [node name="Cat" type="Node2D" parent="." unique_id=2021096576]
 z_index = 2
 script = ExtResource("1_y1nwd")
-debug_attacks = 1
+debug_attacks = 2
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1528609748]
 position = Vector2(-218.00002, 1)
@@ -214,6 +214,14 @@ skill = 3
 attacker = NodePath("..")
 target = NodePath("../../Turtle")
 
+[node name="ProgressBar" type="ProgressBar" parent="Cat/CleanseButton" unique_id=792578134]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
+
 [node name="PurifyButton" type="Button" parent="Cat" unique_id=1522261311 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 20.0
 offset_top = 272.0
@@ -226,6 +234,14 @@ script = ExtResource("4_k1lyr")
 skill = 4
 attacker = NodePath("..")
 target = NodePath("../../Turtle")
+
+[node name="ProgressBar" type="ProgressBar" parent="Cat/PurifyButton" unique_id=475425441]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
 
 [node name="CatNameLabel" type="RichTextLabel" parent="Cat" unique_id=1330986116]
 offset_left = -315.0
