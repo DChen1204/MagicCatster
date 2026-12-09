@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b0g65i3s7clm6" path="res://DiwenFolder/Scenes/ExitMenu.tscn" id="1_y6yul"]
 [ext_resource type="Script" uid="uid://dp4dyqlg1bfek" path="res://DiwenFolder/Scripts/CharacterScripts/Cat.gd" id="2_bdwgn"]
+[ext_resource type="Texture2D" uid="uid://csundlpcykh0w" path="res://BrookynArt/Background.png" id="2_ogg3y"]
 [ext_resource type="Texture2D" uid="uid://bwwsnugw7sv2h" path="res://BrookynArt/Magic_Catster_Sprite.png" id="3_7vfpn"]
 [ext_resource type="Script" uid="uid://cfrnv2u688ioq" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/HealthBar.gd" id="4_n03ye"]
 [ext_resource type="Script" uid="uid://cqw0gi1hv8xd" path="res://DiwenFolder/Scripts/UIScripts/UIButtonScripts/CatSkillsButton.gd" id="5_1hs2h"]
@@ -16,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://c5itn0fbc7hf1" path="res://TempImages/GoldfishHealingTideIcon.jpg" id="14_k8uxs"]
 [ext_resource type="Script" uid="uid://cs5h6pu4tq0ti" path="res://DiwenFolder/Scripts/UIScripts/UITextScripts/Icons.gd" id="15_dnko4"]
 [ext_resource type="AudioStream" uid="uid://sdkm82n2ibhr" path="res://BSmallAudio/sfx_burn.wav" id="15_ogg3y"]
-[ext_resource type="Texture2D" uid="uid://spamqhfd3f5" path="res://TempImages/alchemy_lab_blue_glow.png" id="16_m8j6h"]
 [ext_resource type="AudioStream" uid="uid://ckhernniqpwbi" path="res://BSmallAudio/sfx_canary_song.wav" id="16_v5owy"]
 [ext_resource type="AudioStream" uid="uid://c2k8mvsjuhtyt" path="res://BSmallAudio/sfx_nova1.wav" id="17_8da18"]
 [ext_resource type="Script" uid="uid://i8qsk8dfiahs" path="res://DiwenFolder/Scripts/ManagerScripts/TurnManager.gd" id="17_8xqid"]
@@ -129,12 +129,11 @@ bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 
 [node name="BottomPanel" type="ColorRect" parent="." unique_id=1346790836]
 z_index = -1
-offset_left = -575.0
+offset_left = -578.0
 offset_top = 176.0
-offset_right = 571.0
-offset_bottom = 323.0
+offset_right = 579.0
+offset_bottom = 326.0
 color = Color(0.43137255, 0.22352941, 0.43529412, 1)
-metadata/_edit_lock_ = true
 
 [node name="SkillLabel" type="RichTextLabel" parent="BottomPanel" unique_id=1998527528]
 layout_mode = 0
@@ -157,12 +156,10 @@ offset_bottom = 149.0
 z_index = -2
 metadata/_edit_lock_ = true
 
-[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=497961169]
-z_index = -2
-position = Vector2(-2, -2)
-scale = Vector2(0.89453125, 1)
-texture = ExtResource("16_m8j6h")
-metadata/_edit_lock_ = true
+[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=1023455454]
+position = Vector2(1.347065e-05, 1.66893e-06)
+scale = Vector2(0.192, 0.17999999)
+texture = ExtResource("2_ogg3y")
 
 [node name="Cat" type="Node2D" parent="." unique_id=2119528556]
 z_index = 2
@@ -652,7 +649,7 @@ target = NodePath("..")
 
 [node name="TurnLog" type="RichTextLabel" parent="." unique_id=1420293552]
 offset_left = -414.0
-offset_top = -322.0
+offset_top = -326.0
 offset_right = 316.0
 offset_bottom = -142.0
 theme_override_font_sizes/normal_font_size = 20

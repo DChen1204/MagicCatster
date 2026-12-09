@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dmki2506oxdaa"]
 
-[ext_resource type="Texture2D" uid="uid://spamqhfd3f5" path="res://TempImages/alchemy_lab_blue_glow.png" id="1_kw7op"]
+[ext_resource type="Texture2D" uid="uid://csundlpcykh0w" path="res://BrookynArt/Background.png" id="1_rlpjg"]
 [ext_resource type="Script" uid="uid://dp4dyqlg1bfek" path="res://DiwenFolder/Scripts/CharacterScripts/Cat.gd" id="2_rlpjg"]
 [ext_resource type="Texture2D" uid="uid://bwwsnugw7sv2h" path="res://BrookynArt/Magic_Catster_Sprite.png" id="3_or8jx"]
 [ext_resource type="Script" uid="uid://cfrnv2u688ioq" path="res://DiwenFolder/Scripts/UIScripts/UIBarScripts/HealthBar.gd" id="4_qohf0"]
@@ -132,20 +132,18 @@ bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 z_index = -2
 metadata/_edit_lock_ = true
 
-[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=964021149]
-position = Vector2(-2, -2)
-scale = Vector2(0.89453125, 1)
-texture = ExtResource("1_kw7op")
-metadata/_edit_lock_ = true
+[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=771249039]
+position = Vector2(1.347065e-05, 1.66893e-06)
+scale = Vector2(0.192, 0.17999999)
+texture = ExtResource("1_rlpjg")
 
 [node name="BottomPanel" type="ColorRect" parent="." unique_id=1167321972]
 z_index = -1
-offset_left = -575.0
+offset_left = -578.0
 offset_top = 176.0
-offset_right = 571.0
-offset_bottom = 323.0
+offset_right = 578.0
+offset_bottom = 325.0
 color = Color(0.43137255, 0.22352941, 0.43529412, 1)
-metadata/_edit_lock_ = true
 
 [node name="SkillLabel" type="RichTextLabel" parent="BottomPanel" unique_id=1974636739]
 layout_mode = 0
@@ -688,7 +686,7 @@ turn_manager = NodePath("..")
 
 [node name="TurnLog" type="RichTextLabel" parent="." unique_id=1531256195]
 offset_left = -414.0
-offset_top = -322.0
+offset_top = -328.0
 offset_right = 312.0
 offset_bottom = -143.0
 theme_override_font_sizes/normal_font_size = 20
