@@ -22,7 +22,7 @@ const BUBBLE_BOMB_DAMAGE_COUNTS: int = 3
 const BUBBLE_BOMB_DAMAGE_LOW: float = 1
 const BUBBLE_BOMB_DAMAGE_HIGH: float = 2
 
-const LUX_ARROW_DAMAGE: float = 400
+const LUX_ARROW_DAMAGE: float = 300
 const LUX_ARROW_COOLDOWN: int = 3
 var lux_arrow_countdown: int = 2
 var lux_arrow_on_cooldown: bool = true
@@ -33,9 +33,6 @@ var sway_beat_countdown: int = 0
 var sway_beat_on_cooldown: bool = false
 var sway_beat_total_attack_increased: float = 0
 
-const WHIRLWIND_COOLDOWN: int = 4
-var whirlwind_countdown: int = 4
-var whirlwind_on_cooldown: bool = true
 
 """
 const DRAIN_HEALTH_COOLDOWN: int = 2
@@ -102,8 +99,6 @@ func reset():
 	sway_beat_countdown = 0
 	sway_beat_on_cooldown = false
 	sway_beat_total_attack_increased = 0
-	whirlwind_countdown = 4
-	whirlwind_on_cooldown = true
 	#drain_health_countdown = 1
 	#drain_health_on_cooldown = true
 	attack = 400
@@ -145,9 +140,6 @@ func decide_action():
 	if lux_arrow_on_cooldown == false:
 		canary_lux_arrow()
 		
-	# use whirlwin if possible (not the turn before lux arrow)
-	elif whirlwind_on_cooldown == false:
-		canary_whirlwind()
 	
 	# Sway beat if possible
 	elif sway_beat_on_cooldown == false:
@@ -157,7 +149,6 @@ func decide_action():
 	else:
 		#resolve_drain_health_countdown()
 		resolve_sway_beat_countdown()
-		resolve_whirlwind_countdown()
 		if resolve_lux_arrow_countdown():
 			canary_bubble_bomb()
 	
@@ -198,14 +189,6 @@ func canary_sway_beat():
 	sway_beat_icon.show()
 	sway_beat_icon.update_tooltip()
 	
-# Skip turn move
-func canary_whirlwind():
-	print("Canary used Whirl Wind.")
-	_play_sfx(sfx_nova2)
-	GameManager.turn_log.animate("Furbina flapped some whirlwind! Catster lost her balance.", 1.5)
-	GameManager.player.got_canary_whirlwind(self)
-	whirlwind_countdown = WHIRLWIND_COOLDOWN
-	whirlwind_on_cooldown = true
 	
 	
 # Self harm drain health move
@@ -246,11 +229,6 @@ func resolve_sway_beat_countdown():
 	if sway_beat_countdown < 1:
 		sway_beat_on_cooldown = false
 	
-# Resolve whirlwind countdown
-func resolve_whirlwind_countdown():
-	whirlwind_countdown -= 1
-	if whirlwind_countdown < 1:
-		whirlwind_on_cooldown = false
 		
 # Resolve drain health countdown
 """

@@ -230,11 +230,19 @@ skill = 3
 attacker = NodePath("..")
 target = NodePath("..")
 
+[node name="ProgressBar" type="ProgressBar" parent="Cat/CleanseButton" unique_id=1365708190]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 137.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
+
 [node name="PurifyButton" type="Button" parent="Cat" unique_id=683265834 node_paths=PackedStringArray("attacker", "target")]
-offset_left = 29.0
-offset_top = 272.0
-offset_right = 166.0
-offset_bottom = 312.0
+offset_left = 30.0
+offset_top = 271.0
+offset_right = 167.0
+offset_bottom = 311.0
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_gghpj")
 text = "HYDRO PURIFY"
@@ -242,6 +250,14 @@ script = ExtResource("8_mytke")
 skill = 4
 attacker = NodePath("..")
 target = NodePath("..")
+
+[node name="ProgressBar" type="ProgressBar" parent="Cat/PurifyButton" unique_id=1597285440]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 137.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
 
 [node name="CatNameLabel" type="RichTextLabel" parent="Cat" unique_id=2028728718]
 offset_left = -315.0
@@ -363,6 +379,14 @@ skill = 5
 attacker = NodePath("..")
 target = NodePath("..")
 
+[node name="ProgressBar" type="ProgressBar" parent="Cat/ShieldButton" unique_id=1718452371]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 124.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
+
 [node name="DustButton" type="Button" parent="Cat" unique_id=946851411 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 220.0
 offset_top = 272.0
@@ -375,6 +399,14 @@ script = ExtResource("8_mytke")
 skill = 6
 attacker = NodePath("..")
 target = NodePath("../../Canary2")
+
+[node name="ProgressBar" type="ProgressBar" parent="Cat/DustButton" unique_id=1720569023]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 125.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
 
 [node name="SongButton" type="Button" parent="Cat" unique_id=1501727688 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 375.0
@@ -389,6 +421,14 @@ skill = 7
 attacker = NodePath("..")
 target = NodePath("..")
 
+[node name="ProgressBar" type="ProgressBar" parent="Cat/SongButton" unique_id=2108035647]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 181.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
+
 [node name="NovaButton" type="Button" parent="Cat" unique_id=798602917 node_paths=PackedStringArray("attacker", "target")]
 offset_left = 375.0
 offset_top = 271.0
@@ -401,6 +441,14 @@ script = ExtResource("8_mytke")
 skill = 8
 attacker = NodePath("..")
 target = NodePath("../../Canary2")
+
+[node name="ProgressBar" type="ProgressBar" parent="Cat/NovaButton" unique_id=2078034750]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 181.0
+offset_bottom = 40.0
+mouse_filter = 2
+show_percentage = false
 
 [node name="CatShieldBar" type="ProgressBar" parent="Cat" unique_id=985835444 node_paths=PackedStringArray("character")]
 z_index = 1

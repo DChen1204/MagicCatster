@@ -29,7 +29,7 @@ const POUNCE_COST: int = 30
 const POUNCE_POWER: float = 250.0
 
 const ULT_SCRATCH_COST: int = 60
-const ULT_SCRATCH_POWER: float = 600.0
+const ULT_SCRATCH_POWER: float = 600
 #600
 const HYDRO_CLEANSE_COOLDOWN: int = 6
 const HYDRO_CLEANSE_AMOUNT: float = 100
@@ -48,9 +48,11 @@ const EARTH_DUST_COOLDOWN: int = 7
 
 const CANARY_SONG_ATTACK_MULT: float = 1.5   # Attack multiplier while the song lasts
 const CANARY_SONG_DURATION: int = 3          
-const CANARY_SONG_COOLDOWN: int = 3          # Turns after the boost ends before it can be used again
+# Changed it to be the total cooldown
+const CANARY_SONG_COOLDOWN: int = 6          # Turns after the boost ends before it can be used again
 
-const CANARY_NOVA_POWER: float = 800.0       
+const CANARY_NOVA_POWER: float = 800     
+#800  
 const CANARY_NOVA_COOLDOWN: int = 5
 
 #const SP_RECOVER_RATE: int = 30
@@ -321,6 +323,9 @@ func play_turn():
 			cleanse_icon.update_tooltip()
 		if dust_icon != null:
 			dust_icon.update_tooltip()
+			
+		# Update ability tooltips
+		update_ability_tooltip()
 				
 		await action_finished
 		is_my_turn = false
@@ -480,7 +485,7 @@ func cat_canary_nova():
 		return
 	canary_nova_on_cooldown = true
 	canary_nova_button.disabled = true
-	GameManager.turn_log.animate("Catster called Turbina for Canary Nova!", 1.0)
+	GameManager.turn_log.animate("Catster called Turbina for Whirlwind Nova!", 1.0)
 	_play_sfx(sfx_nova1)
 	_play_sfx(sfx_nova2)
 	GameManager.party_manager.shake_canary()
@@ -502,24 +507,38 @@ func get_skill_tooltip(skill_name: String) -> String:
 		"ult":
 			return "Cost: %d SP\nPower: %d\nA devastating scratch with big damage.\nCan also cancel multi-turn healing.\nEnds Turn" % [ULT_SCRATCH_COST, ULT_SCRATCH_POWER]
 		"cleanse":
-			return "Cooldown: %d turns.\nCall Poseidon to heal %d HP over %d turns.\n Nonstacking." % [HYDRO_CLEANSE_COOLDOWN, HYDRO_CLEANSE_AMOUNT, HYDRO_CLEANSE_TURN]
+			return "Cooldown: %d turns.\nRemaining Cooldown: %d turns.\nCall Poseidon to heal %d HP over %d turns." % [HYDRO_CLEANSE_COOLDOWN, hydro_cleanse_countdown, HYDRO_CLEANSE_AMOUNT, HYDRO_CLEANSE_TURN]
 		"purify":
-			return "Cooldown: %d turns.\nCall Poseidon to heal %d HP." % [HYDRO_PURIFY_COOLDOWN, HYDRO_PURIFY_AMOUNT]
+			return "Cooldown: %d turns.\nRemaining Cooldown: %d turns.\nCall Poseidon to heal %d HP." % [HYDRO_PURIFY_COOLDOWN, hydro_purify_countdown, HYDRO_PURIFY_AMOUNT]
 		"shield":
-			return "Cooldown: %d turns.\nCall Basalt to create a %d HP Shield." % [EARTH_SHIELD_COOLDOWN, EARTH_SHIELD_PERCENTAGE * max_shield]
+			return "Cooldown: %d turns.\nRemaining Cooldown: %d turns.\nCall Basalt to create a %d HP Shield." % [EARTH_SHIELD_COOLDOWN, earth_shield_countdown, EARTH_SHIELD_PERCENTAGE * max_shield]
 		"dust":
-			return "Cooldown: %d turns.\nCall Basalt to deal %d power damage per turn for %d turns." % [EARTH_DUST_COOLDOWN, EARTH_DUST_TICK_DAMAGE, EARTH_DUST_DURATION]
+			return "Cooldown: %d turns.\nRemaining Cooldown: %d turns.\nCall Basalt to deal %d power damage per turn for %d turns." % [EARTH_DUST_COOLDOWN, earth_dust_countdown, EARTH_DUST_TICK_DAMAGE, EARTH_DUST_DURATION]
 		"song":
-			return "Cooldown: %d turns after it ends.\nCall Turbina to sing: +%d%% attack for %d turns." % [CANARY_SONG_COOLDOWN, (CANARY_SONG_ATTACK_MULT - 1.0) * 100, CANARY_SONG_DURATION]
+			return "Cooldown: %d turns.\nRemaining Cooldown: %d turns.\nCall Turbina to sing: +%d%% attack for %d turns." % [CANARY_SONG_COOLDOWN, canary_song_countdown, (CANARY_SONG_ATTACK_MULT - 1.0) * 100, CANARY_SONG_DURATION]
 		"nova":
-			return "Cooldown: %d turns.\nPower: %d\nCall Turbina for a huge strike." % [CANARY_NOVA_COOLDOWN, CANARY_NOVA_POWER]
+			return "Cooldown: %d turns.\nRemaining Cooldown: %d turns.\nPower: %d\nCall Turbina for a huge strike." % [CANARY_NOVA_COOLDOWN, canary_nova_countdown, CANARY_NOVA_POWER]
 	return ""
+	
+func update_ability_tooltip():
+	if hydro_cleanse:
+		hydro_cleanse_button.update_tooltip()
+	if hydro_purify:
+		hydro_purify_button.update_tooltip()
+	if earth_shield_unlocked:
+		earth_shield_button.update_tooltip()
+	if earth_dust_unlocked:
+		earth_dust_button.update_tooltip()
+	if canary_song_unlocked:
+		canary_song_button.update_tooltip()
+	if canary_nova_unlocked:
+		canary_nova_button.update_tooltip()
 	
 # Tooltips for icons
 func get_icon_tooltip(skill_name: String) -> String:
 	match skill_name:
 		"cat_cleanse":
-			return "Hydro Cleanse: Heal %d per turn for another %d turn(s)." % [HYDRO_CLEANSE_AMOUNT, hydro_cleanse_countdown]
+			return "Hydro Cleanse: Heal %d per turn for another %d turn(s)." % [HYDRO_CLEANSE_AMOUNT, HYDRO_CLEANSE_TURN - hydro_cleanse_current_turn]
 		"cat_dust":
 			return "Earth Dust: Take %d power damage per turn for another %d turn(s)." % [EARTH_DUST_TICK_DAMAGE, EARTH_DUST_DURATION - earth_dust_current_turn]
 		"canary_sway_beat":
@@ -556,6 +575,7 @@ func cat_resolve_hydro_cleanse():
 	hydro_cleanse_current_turn += 1
 	if hydro_cleanse_current_turn >= HYDRO_CLEANSE_TURN:
 		hydro_cleanse_on = false
+		cleanse_icon.hide()
 	print("Cat continue cleanse.")
 	super.heal(HYDRO_CLEANSE_AMOUNT)
 	
@@ -601,7 +621,8 @@ func cat_resolve_countdowns():
 			canary_song_on = false
 			sway_beat_icon.hide()
 			_refresh_attack()
-	elif canary_song_unlocked and canary_song_on_cooldown:
+	
+	if canary_song_unlocked and canary_song_on_cooldown:
 		canary_song_countdown -= 1
 		if canary_song_countdown < 1:
 			canary_song_on_cooldown = false
@@ -890,7 +911,7 @@ func detect_attack_buttons():
 		shield_bar.hide()
 		shield_display.hide()
 		shield_cover.hide()
-		earth_shield_button.update_tooltip()
+		#earth_shield_button.update_tooltip()
 		
 	earth_dust_button = get_node_or_null("DustButton")
 	if earth_dust_button != null:
@@ -898,7 +919,7 @@ func detect_attack_buttons():
 			earth_dust_button.show()
 		else:
 			earth_dust_button.hide()		
-		earth_dust_button.update_tooltip()
+		#earth_dust_button.update_tooltip()
 	
 	canary_song_button = get_node_or_null("SongButton")
 	if canary_song_button != null:
@@ -934,11 +955,11 @@ func disable_buttons(disable_button: bool):
 	
 	if earth_shield_button != null:
 		if earth_shield_on_cooldown == false:
-			earth_shield_button.disabled == disable_button
+			earth_shield_button.disabled = disable_button
 			
 	if earth_dust_button != null:
 		if earth_dust_on_cooldown == false:
-			earth_dust_button.disabled == disable_button
+			earth_dust_button.disabled = disable_button
 	
 	if canary_song_button != null:
 		if not canary_song_on and not canary_song_on_cooldown:
