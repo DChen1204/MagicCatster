@@ -173,7 +173,7 @@ script = ExtResource("11_fli6e")
 debug_attacks = 26
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1074048238]
-position = Vector2(-223, 4.7683716e-07)
+position = Vector2(-223.00002, 8)
 scale = Vector2(0.17448555, 0.18338948)
 texture = ExtResource("2_c43kr")
 
@@ -271,10 +271,10 @@ mouse_filter = 2
 show_percentage = false
 
 [node name="CatNameLabel" type="RichTextLabel" parent="Cat" unique_id=1577300523]
-offset_left = -315.0
-offset_top = 116.0
-offset_right = -153.0
-offset_bottom = 163.0
+offset_left = -314.0
+offset_top = 108.0
+offset_right = -152.0
+offset_bottom = 155.0
 theme_override_font_sizes/normal_font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_3klid")
 text = "Catster"
@@ -985,7 +985,8 @@ theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="PromptLayer/StoryContinuePrompt/PanelContainer/VBoxContainer" unique_id=1930479199]
 layout_mode = 2
-text = "There are still more enemies to encounter..."
+text = "Catster's HP Upgraded!
+There are still more enemies to encounter..."
 
 [node name="ContinueButton" type="Button" parent="PromptLayer/StoryContinuePrompt/PanelContainer/VBoxContainer" unique_id=340107445]
 unique_name_in_owner = true

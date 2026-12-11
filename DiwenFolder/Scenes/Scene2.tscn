@@ -93,7 +93,7 @@ next_scene = "uid://c3xcyqqr6cci6"
 z_index = -2
 
 [node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=1605119711]
-position = Vector2(4.4316053e-05, 1.66893e-06)
+position = Vector2(1, -51.000008)
 scale = Vector2(0.19199999, 0.17999999)
 texture = ExtResource("4_5k067")
 
@@ -127,7 +127,7 @@ z_index = 2
 script = ExtResource("3_rcx44")
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1428940964]
-position = Vector2(-204.00002, 1)
+position = Vector2(-203, 18)
 scale = Vector2(0.17448555, 0.18338948)
 texture = ExtResource("5_urdjd")
 

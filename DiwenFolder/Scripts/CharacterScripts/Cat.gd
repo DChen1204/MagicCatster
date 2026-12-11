@@ -6,7 +6,7 @@ extends Character
 Initial stats of the Cat
 Base Attack = 200
 Base Defense = 200
-Max Health = 500
+Max Health = 500 (600 Upgraded)
 Play Character = true
 Max SP = 100
 Character Name = Catster
@@ -150,7 +150,7 @@ var max_shield: float
 # Set up
 func _ready():
 	# Assign stats and name to itself
-	super.assign_stats(200, 200, 500, true, 100)
+	super.assign_stats(200, 200, GameManager.cat_max_hp, true, 100)
 	base_attack = attack
 	super.set_character_name("Catster") 
 	

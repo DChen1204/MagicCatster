@@ -124,7 +124,7 @@ z_index = -2
 metadata/_edit_lock_ = true
 
 [node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=850665236]
-position = Vector2(1.347065e-05, 1.66893e-06)
+position = Vector2(7, -79)
 scale = Vector2(0.192, 0.17999999)
 texture = ExtResource("2_v7ooc")
 
@@ -159,7 +159,7 @@ script = ExtResource("5_ai52w")
 debug_attacks = 37
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=418255492]
-position = Vector2(-223, 4.7683716e-07)
+position = Vector2(-220.00002, 15)
 scale = Vector2(0.17448555, 0.18338948)
 texture = ExtResource("6_o2sug")
 
