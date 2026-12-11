@@ -122,6 +122,7 @@ func start_new_game(first_scene: String):
 	chosen_attack = ""
 	chosen_attack2 = ""
 	chosen_attack3 = ""
+	reset_run_state()
 	go_to_scene(first_scene)
 
 # Leave the current fight and return to the start screen (restarts the game)
@@ -130,6 +131,7 @@ func go_to_start_screen():
 	chosen_attack = ""
 	chosen_attack2 = ""
 	chosen_attack3 = ""
+	reset_run_state()
 	go_to_scene(ProjectSettings.get_setting("application/run/main_scene"))
 	
 func get_turn_number() -> int:
@@ -189,6 +191,14 @@ func end_arcade():
 	arcade_fights = []
 	arcade_index = 0
 	arcade_from_story = false
+	
+# Wipes everything tied to the current run
+func reset_run_state():
+	end_arcade()
+	chosen_attack = ""
+	chosen_attack2 = ""
+	chosen_attack3 = ""
+	sp_potion_on_record = STARTING_SP_POTION_AMOUNT
 
 func get_arcade_progress_text() -> String:
 	return "Arcade: Fight %d / %d" % [arcade_index + 1, arcade_fights.size()]

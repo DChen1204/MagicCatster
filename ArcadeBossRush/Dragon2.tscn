@@ -29,7 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://behkpd7xux7re" path="res://TempImages/burn.png" id="27_0rk2a"]
 [ext_resource type="Script" uid="uid://buksoph12sy8f" path="res://DiwenFolder/Scripts/CharacterScripts/BabyDragon.gd" id="27_vd22e"]
 [ext_resource type="Texture2D" uid="uid://1icv1845hs3q" path="res://icon.svg" id="28_8w5ap"]
-[ext_resource type="Texture2D" uid="uid://coo1c8owycbbm" path="res://TempImages/CatImage1.jpeg" id="29_2vhru"]
+[ext_resource type="Texture2D" uid="uid://6qo1ktn8kqnt" path="res://BrookynArt/DragonSprite_phase1.png" id="30_0rk2a"]
 [ext_resource type="Texture2D" uid="uid://casnyt50lgl1t" path="res://TempImages/TurtleCrazyDiamondIcon.png" id="30_krn71"]
 [ext_resource type="Texture2D" uid="uid://g2gjb4d53vgp" path="res://TempImages/CanaryDrainHealthIcon.png" id="31_d5h10"]
 [ext_resource type="AudioStream" uid="uid://cvsun128m6kbf" path="res://BSmallAudio/sfx_fire_attack.wav" id="32_t1aa8"]
@@ -103,7 +103,7 @@ bg_color = Color(0.49411765, 0.5176471, 0.59607846, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tv826"]
 bg_color = Color(0.98039216, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhsjm"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tc11e"]
 bg_color = Color(0.10829217, 0.059270762, 0.08788093, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a6w55"]
@@ -533,6 +533,12 @@ fire_breath_power = 260.0
 aerial_hit_power = 60.0
 flying_texture = ExtResource("28_8w5ap")
 
+[node name="DragonSprite" type="Sprite2D" parent="Dragon" unique_id=2122992775]
+top_level = true
+position = Vector2(180, 8)
+scale = Vector2(0.34407055, 0.2993452)
+texture = ExtResource("30_0rk2a")
+
 [node name="DragonShieldDisplay" type="RichTextLabel" parent="Dragon" unique_id=1134562490 node_paths=PackedStringArray("target")]
 z_index = 2
 offset_left = 300.0
@@ -544,12 +550,6 @@ text = "Shield: 100/100"
 script = ExtResource("24_qdhj7")
 target = NodePath("..")
 metadata/_edit_use_anchors_ = true
-
-[node name="DragonSprite" type="Sprite2D" parent="Dragon" unique_id=1219204587]
-top_level = true
-position = Vector2(169, -13)
-scale = Vector2(0.7692308, 0.7714286)
-texture = ExtResource("29_2vhru")
 
 [node name="DragonShieldBar" type="ProgressBar" parent="Dragon" unique_id=1714542815 node_paths=PackedStringArray("character")]
 z_index = 1
@@ -578,17 +578,6 @@ show_percentage = false
 script = ExtResource("4_n30ip")
 character = NodePath("..")
 
-[node name="DragonNameLable" type="RichTextLabel" parent="Dragon" unique_id=1613100090]
-offset_left = 85.0
-offset_top = 116.0
-offset_right = 247.0
-offset_bottom = 163.0
-theme_override_font_sizes/normal_font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_hhsjm")
-text = "???"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
-
 [node name="DragonHealthDisplay" type="RichTextLabel" parent="Dragon" unique_id=167151586 node_paths=PackedStringArray("target")]
 top_level = true
 offset_left = 301.0
@@ -599,6 +588,21 @@ theme_override_font_sizes/normal_font_size = 20
 text = "Health: 100/100"
 script = ExtResource("8_lupsu")
 target = NodePath("..")
+
+[node name="DragonNameLabel" type="RichTextLabel" parent="Dragon" unique_id=559838619]
+top_level = true
+anchors_preset = -1
+anchor_left = -0.03125
+anchor_right = 0.0234375
+offset_left = 94.0
+offset_top = 111.0
+offset_right = 256.0
+offset_bottom = 158.0
+theme_override_font_sizes/normal_font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_tc11e")
+text = "Baby Dragon"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="DragonScaleArmor" type="TextureRect" parent="Dragon" unique_id=1590753847 node_paths=PackedStringArray("target")]
 offset_left = 447.0

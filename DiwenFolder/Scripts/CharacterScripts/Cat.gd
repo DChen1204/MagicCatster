@@ -55,7 +55,7 @@ const CANARY_NOVA_POWER: float = 800
 #800  
 const CANARY_NOVA_COOLDOWN: int = 5
 
-#const SP_RECOVER_RATE: int = 30
+const ARCADE_CAT_HP: int = 600
 
 # True while Block is active (until the start of the Cat's next turn)
 var is_blocking: bool = false
@@ -66,7 +66,7 @@ signal action_finished
 # True once the Cat has committed to an action this turn
 var has_acted: bool = false
 
-# The buttles for goldfish abilities
+# The buttons for goldfish abilities
 var hydro_cleanse_button: Button
 var hydro_purify_button: Button
 # Whether we have the following abilities unlocked
@@ -75,6 +75,7 @@ var hydro_purify: bool = false
 # Cooldown timers
 var hydro_cleanse_on: bool = false
 var hydro_cleanse_current_turn: int = 1
+var hydro_cleanse_ticks_left: int = 0
 var hydro_purify_countdown: int = HYDRO_PURIFY_COOLDOWN
 var hydro_cleanse_countdown: int = HYDRO_CLEANSE_COOLDOWN
 var hydro_purify_on_cooldown: bool = false
@@ -221,6 +222,7 @@ func reset():
 	# hydro cleanse reset 
 	hydro_cleanse_on = false
 	hydro_cleanse_current_turn = 1
+	hydro_cleanse_ticks_left = 0
 	hydro_cleanse_countdown = HYDRO_CLEANSE_COOLDOWN
 	hydro_cleanse_on_cooldown = false
 	if hydro_cleanse_button:
@@ -236,7 +238,7 @@ func reset():
 	earth_shield_countdown = EARTH_SHIELD_COOLDOWN
 	earth_shield_on_cooldown = false
 	if earth_shield_button:
-		earth_dust_button.disabled = false
+		earth_shield_button.disabled = false
 	
 	# earth dust reset
 	earth_dust_on = false
@@ -390,7 +392,7 @@ func cat_hydro_cleanse():
 	super.heal(HYDRO_CLEANSE_AMOUNT)
 	GameManager.party_manager.shake_goldfish()
 	hydro_cleanse_button.disabled = true
-	hydro_cleanse_current_turn = 1
+	hydro_cleanse_ticks_left = HYDRO_CLEANSE_TURN
 	hydro_cleanse_on_cooldown = true
 	print("Cat used hydro cleanse.")
 	GameManager.turn_log.animate("Catster called Poseidon for Hydro Cleanse.", 1.0)
@@ -538,7 +540,7 @@ func update_ability_tooltip():
 func get_icon_tooltip(skill_name: String) -> String:
 	match skill_name:
 		"cat_cleanse":
-			return "Hydro Cleanse: Heal %d per turn for another %d turn(s)." % [HYDRO_CLEANSE_AMOUNT, HYDRO_CLEANSE_TURN - hydro_cleanse_current_turn]
+			return "Hydro Cleanse: Heal %d per turn for another %d turn(s)." % [HYDRO_CLEANSE_AMOUNT, hydro_cleanse_ticks_left]
 		"cat_dust":
 			return "Earth Dust: Take %d power damage per turn for another %d turn(s)." % [EARTH_DUST_TICK_DAMAGE, EARTH_DUST_DURATION - earth_dust_current_turn]
 		"canary_sway_beat":
@@ -552,8 +554,6 @@ func get_icon_tooltip(skill_name: String) -> String:
 # click doesn't use up the turn
 func _begin_action(cost: int) -> bool:
 	if input_locked or has_acted or sp < cost:
-		return false
-	if has_acted or sp < cost:
 		return false
 	has_acted = true
 	sp -= cost
@@ -572,12 +572,14 @@ func got_goldfish_bubble_attack(attacker: Character, dmg_percentage: float):
 	got_hit_effect()
 	
 func cat_resolve_hydro_cleanse():
-	hydro_cleanse_current_turn += 1
-	if hydro_cleanse_current_turn >= HYDRO_CLEANSE_TURN:
-		hydro_cleanse_on = false
-		cleanse_icon.hide()
+	if hydro_cleanse_ticks_left <= 0:
+			hydro_cleanse_on = false
+			return
+	hydro_cleanse_ticks_left -= 1
 	print("Cat continue cleanse.")
 	super.heal(HYDRO_CLEANSE_AMOUNT)
+	if hydro_cleanse_ticks_left <= 0:
+		hydro_cleanse_on = false
 	
 # resolve the companion skill cooldowns 
 func cat_resolve_countdowns():
@@ -871,20 +873,7 @@ func _unlock_attack(attack_name: String):
 		"canary_nova":
 			canary_nova_unlocked = true
 		
-	var attack_to_add_1 = GameManager.chosen_attack
-	var attack_to_add_2 = GameManager.chosen_attack2
-	if !attack_to_add_1.is_empty():
-		print("Adding attack %s." % attack_to_add_1)
-		if attack_to_add_1 == "hydro_cleanse":
-			hydro_cleanse = true
-		elif attack_to_add_1 == "hydro_purify":
-			hydro_purify = true
-	if !attack_to_add_2.is_empty():
-		print("Adding attack %s." % attack_to_add_2)
-		if attack_to_add_2 == "earth_shield":
-			earth_shield_unlocked = true
-		elif attack_to_add_2 == "earth_dust":
-			earth_dust_unlocked = true
+
 
 # Display ability texts
 func detect_attack_buttons():

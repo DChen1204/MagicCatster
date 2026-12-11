@@ -29,7 +29,7 @@ func _ready():
 	print("Game Over Music Controller registered!")
 
 # How long to let the win sound play before the next arcade fight loads
-const ARCADE_WIN_DELAY: float = 2.0
+const ARCADE_WIN_DELAY: float = 0.5
 
 func _on_game_over(victor: String):
 	# Stop the battle music when the fight ends
