@@ -36,10 +36,9 @@
 [ext_resource type="Texture2D" uid="uid://behkpd7xux7re" path="res://TempImages/burn.png" id="27_gt6wq"]
 [ext_resource type="Script" uid="uid://bb8khp5mjwqbe" path="res://DiwenFolder/Scripts/UIScripts/GameOverDefeat.gd" id="27_jndh3"]
 [ext_resource type="AudioStream" uid="uid://bofmufwx3d1e1" path="res://BSmallAudio/TestVictoryMusic.wav" id="28_8q0h8"]
-[ext_resource type="Texture2D" uid="uid://coo1c8owycbbm" path="res://TempImages/CatImage1.jpeg" id="28_en4e6"]
-[ext_resource type="Texture2D" uid="uid://1icv1845hs3q" path="res://icon.svg" id="28_obk7t"]
 [ext_resource type="AudioStream" uid="uid://byqwc6df2j51n" path="res://BSmallAudio/TestDefeatMusic.wav" id="29_drtol"]
 [ext_resource type="AudioStream" uid="uid://cvsun128m6kbf" path="res://BSmallAudio/sfx_fire_attack.wav" id="29_pmdw7"]
+[ext_resource type="Texture2D" uid="uid://6qo1ktn8kqnt" path="res://BrookynArt/DragonSprite_phase1.png" id="30_gt6wq"]
 [ext_resource type="Texture2D" uid="uid://g2gjb4d53vgp" path="res://TempImages/CanaryDrainHealthIcon.png" id="30_obk7t"]
 [ext_resource type="Script" uid="uid://cnee6sgsvxtd1" path="res://DiwenFolder/Scripts/ManagerScripts/InventoryManager.gd" id="30_sckf5"]
 [ext_resource type="AudioStream" uid="uid://d1dq3ww4s7gy7" path="res://BSmallAudio/sfx_charge.mp3" id="30_ster1"]
@@ -93,6 +92,9 @@ bg_color = Color(0.86159027, 0.20457613, 0.24049276, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joie7"]
 bg_color = Color(0.97, 0.72265005, 0.097000025, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7lu87"]
+load_path = "res://.godot/imported/DragonSprite_phase2.png-3060a50f8c814f6ba39a7c265fdfdbb8.ctex"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s252l"]
 bg_color = Color(0.86159027, 0.20457613, 0.24049276, 1)
@@ -527,7 +529,8 @@ target = NodePath("..")
 
 [node name="Dragon" type="Node2D" parent="." unique_id=138299319]
 script = ExtResource("1_lclkl")
-flying_texture = ExtResource("28_obk7t")
+phase_two_health = 2000.0
+flying_texture = SubResource("CompressedTexture2D_7lu87")
 
 [node name="DragonShieldDisplay" type="RichTextLabel" parent="Dragon" unique_id=1134562490 node_paths=PackedStringArray("target")]
 z_index = 2
@@ -543,9 +546,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="DragonSprite" type="Sprite2D" parent="Dragon" unique_id=1219204587]
 top_level = true
-position = Vector2(169, -13)
-scale = Vector2(0.7692308, 0.7714286)
-texture = ExtResource("28_en4e6")
+position = Vector2(180, 8)
+scale = Vector2(0.34407055, 0.2993452)
+texture = ExtResource("30_gt6wq")
 
 [node name="DragonShieldBar" type="ProgressBar" parent="Dragon" unique_id=1714542815 node_paths=PackedStringArray("character")]
 z_index = 1
@@ -574,14 +577,18 @@ show_percentage = false
 script = ExtResource("4_fnxmr")
 character = NodePath("..")
 
-[node name="DragonNameLable" type="RichTextLabel" parent="Dragon" unique_id=1613100090]
-offset_left = 85.0
-offset_top = 116.0
-offset_right = 247.0
-offset_bottom = 163.0
+[node name="DragonNameLabel" type="RichTextLabel" parent="Dragon" unique_id=1613100090]
+top_level = true
+anchors_preset = -1
+anchor_left = -0.03125
+anchor_right = 0.0234375
+offset_left = 94.0
+offset_top = 111.0
+offset_right = 256.0
+offset_bottom = 158.0
 theme_override_font_sizes/normal_font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_hhsjm")
-text = "???"
+text = "Baby Dragon"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 

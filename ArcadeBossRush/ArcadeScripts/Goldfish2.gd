@@ -1,7 +1,7 @@
 extends Character
 
 # This is the script for a variation of the Goldfish Enemy of the game (2nd).
-# This fight gives the boss 1100 hp with increased damage but less healing and
+# This fight gives the boss 2200 hp with increased damage but less healing and
 # It also has a new attack called Tidal Surge
 
 """
@@ -222,8 +222,14 @@ func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 
 func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
 	_receive_hit(attacker, dmg_percentage)
-func got_cat_earth_dust_tick(attacker: Character, dmg_percentage: float):
-	_receive_hit(attacker, dmg_percentage)
+func got_cat_earth_dust_tick(_attacker: Character, flat_damage: float):
+	_take_flat_damage(flat_damage)
+
+func _take_flat_damage(amount: float):
+	if amount > 0:
+		print("Goldfish takes %f damage." % amount)
+		super.take_damage(amount)
+		got_hit_effect()
 func got_cat_canary_nova(attacker: Character, dmg_percentage: float):
 	_receive_hit(attacker, dmg_percentage)
 	

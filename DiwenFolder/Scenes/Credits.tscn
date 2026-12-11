@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c8frjw1k4j4y0"]
+
+[ext_resource type="Script" uid="uid://brs6sid5dq6g4" path="res://DiwenFolder/Scripts/ManagerScripts/Credits.gd" id="1_kppen"]
+
+[node name="Credits" type="Control" unique_id=769657788]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kppen")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1929871350]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0045364476, 0.004536448, 0.0045364476, 1)
+
+[node name="Content" type="Label" parent="ColorRect" unique_id=472320730]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 204.0
+offset_top = -4.0
+offset_right = 968.0
+offset_bottom = 643.0
+text = "CREDITS
+Main Programmers - Diwen Chen and Brandon Small
+Audio Mixing - Brandon Small
+Art/Sprites - Brooklyn Amerman
+
+Sound Credits
+Battle Music, Victory, and Defeat - Brandon Small
+
+SOUNDS DOWNLOADED FROM FREESOUND.ORG
+1. Slash - [Rpg] 1, Heal [Rpg]- colorsCrimsonTears
+2. Attack01.mp3 - Taira Komori
+3. UI_Click.wav - finix473
+4. Bubbles.wav - Glaneur de sons
+5. Magic Healing Spell SFX -Fantasy RPG Restore Effect - TommasoMotteran
+6. Deflector Shield - Metzik
+7. magicShield_block.wav - rafaelzimrp
+8. Damage sound effect - Raclure
+9. CanaryArtie-4.wav - ReadeOnly
+10. Mechanic Bird - SergeQuadrado
+11. Whoosh.wav - ztrees1
+12. status_burn - ZeltBolt
+13. Shield Breaking With Bludgeon.wav - SoundFlakes
+14. Explosion - Samaury20
+15. Heavy Charging Effect - Milky0519
+16. NOISE SWEEP HIGH - sound.variant"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="ColorRect" unique_id=960796400]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 139.0
+offset_bottom = 60.0
+text = "Back"

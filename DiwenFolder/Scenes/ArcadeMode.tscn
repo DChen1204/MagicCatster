@@ -20,7 +20,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7jnho")
 fights = Array[PackedScene]([ExtResource("2_6taow"), ExtResource("2_fb6lx"), ExtResource("3_mnmpg"), ExtResource("5_amnnh"), ExtResource("5_pwhen"), ExtResource("6_0opwp"), ExtResource("7_r70b3"), ExtResource("9_hlpx3"), ExtResource("10_hlpx3")])
-debug_start_index = null
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=145477989]
 layout_mode = 0

@@ -25,6 +25,13 @@ Character Name = Baby Dragon
 @export var fire_breath_power: float = 250.0
 @export var aerial_hit_power: float = 50.0
 
+# Flying form: adjust in the Inspector (relative to the grounded sprite)
+@export var flying_offset: Vector2 = Vector2.ZERO
+@export var flying_scale: Vector2 = Vector2.ONE   # multiplier on the grounded scale
+
+var grounded_position: Vector2
+var grounded_scale: Vector2
+
 const ARMOR_SHIELD_PERCENT: float = 0.12 # Shield gained per use (share of max HP)
 const ARMOR_COOLDOWN: int = 3 # Usable once every 3 turns
 const ARMOR_CHANCE: float = 0.5 # Chance to use it when off cooldown
@@ -104,10 +111,11 @@ func _ready():
 	shield_changed.emit()
 	
 	grounded_texture = sprite.texture
+	grounded_position = sprite.position
+	grounded_scale = sprite.scale
 	phase = _start_phase()
-	if phase_mode == 2 and flying_texture != null:
-		sprite.texture = flying_texture
-	
+	if phase_mode == 2:
+		_use_flying_look()
 	if shield_cover != null:
 		shield_cover_modulate = shield_cover.modulate
 	_show_shield_ui(false)
@@ -122,6 +130,16 @@ func _ready():
 	GameManager.register_enemy(self)
 	print("%s registered!" % boss_name)
 	
+func _use_flying_look():
+	if flying_texture != null:
+		sprite.texture = flying_texture
+	sprite.position = grounded_position + flying_offset
+	sprite.scale = grounded_scale * flying_scale
+
+func _use_grounded_look():
+	sprite.texture = grounded_texture
+	sprite.position = grounded_position
+	sprite.scale = grounded_scale
 
 # Reset itself when called
 func reset():
@@ -130,10 +148,10 @@ func reset():
 	_reset_skill_state()
 	phase = _start_phase()
 	announce_phase_two = false
-	if phase_mode == 2 and flying_texture != null:
-		sprite.texture = flying_texture
+	if phase_mode == 2:
+		_use_flying_look()
 	else:
-		sprite.texture = grounded_texture
+		_use_grounded_look()
 	health_changed.emit()
 	shield_changed.emit()
 	GameManager.turn_log.text = ""
@@ -322,7 +340,7 @@ func _enter_flying_phase():
 	# 2. It changes form and the bar starts empty
 	_play_sfx(sfx_phase)
 	got_hit_effect()   # white flash
-	sprite.texture = flying_texture
+	_use_flying_look()
 	GameManager.turn_log.animate("%s takes to the air" % boss_name, 1.5)
 	max_health = phase_two_health
 	max_shield = max_health
@@ -416,8 +434,14 @@ func got_cat_ult_scratch(attacker: Character, dmg_percentage: float):
 
 func got_cat_earth_dust(attacker: Character, dmg_percentage: float):
 	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
-func got_cat_earth_dust_tick(attacker: Character, dmg_percentage: float):
-	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
+func got_cat_earth_dust_tick(_attacker: Character, flat_damage: float):
+	_take_flat_damage(flat_damage)
+
+func _take_flat_damage(amount: float):
+	if amount > 0:
+		print("Dragon takes %f damage." % amount)
+		super.take_damage(amount)
+		got_hit_effect()
 func got_cat_canary_nova(attacker: Character, dmg_percentage: float):
 	_receive_hit((attacker.attack / self.defense) * dmg_percentage)
 	
@@ -463,3 +487,5 @@ func _start_health() -> float:
 # Phase the fight starts in
 func _start_phase() -> int:
 	return 2 if phase_mode == 2 else 1
+	
+	
