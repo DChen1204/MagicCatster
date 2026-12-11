@@ -100,6 +100,8 @@ func play_turn():
 		tide_turns_left -= 1
 		super.heal(max_health * TIDE_HEAL_PERCENT)
 		GameManager.turn_log.animate("The Healing Tide mends Poseidon's wounds...", 1.0)
+		if tide_turns_left == 0:
+			healing_tide_icon.hide()
 	else:
 		GameManager.turn_log.animate("Clementine is summoning water...", 1.0)
 		healing_tide_icon.hide()
@@ -148,6 +150,7 @@ func goldfish_water_heal():
 # Healing Tide: a little healing every turn for a few turns
 func goldfish_healing_tide():
 	print("Goldfish used Healing Tide.(HEALS)")
+	super.heal(max_health * TIDE_HEAL_PERCENT)   # heal on cast
 	tide_turns_left = TIDE_DURATION
 	tide_cooldown = TIDE_COOLDOWN
 	GameManager.turn_log.animate("Clementine called the Healing Tide! Its wounds begin to close.", 1.5)

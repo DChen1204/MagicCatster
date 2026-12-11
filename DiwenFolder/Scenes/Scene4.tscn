@@ -125,7 +125,7 @@ z_index = -2
 metadata/_edit_lock_ = true
 
 [node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=359275332]
-position = Vector2(1.347065e-05, 1.66893e-06)
+position = Vector2(2, -43)
 scale = Vector2(0.192, 0.17999999)
 texture = ExtResource("3_83km3")
 
@@ -173,7 +173,7 @@ script = ExtResource("5_dn70o")
 debug_attacks = 10
 
 [node name="CatSprite" type="Sprite2D" parent="Cat" unique_id=1771500039]
-position = Vector2(-206, -7)
+position = Vector2(-206.00002, 10)
 scale = Vector2(0.17448555, 0.18338948)
 texture = ExtResource("6_duiuv")
 
@@ -553,8 +553,8 @@ script = ExtResource("26_2sqat")
 script = ExtResource("27_flpl1")
 
 [node name="CanarySprite" type="Sprite2D" parent="Canary" unique_id=1289755866]
-position = Vector2(187, 12)
-scale = Vector2(0.19257416, 0.17971702)
+position = Vector2(221.72774, 17.500008)
+scale = Vector2(0.2504537, 0.23083337)
 texture = ExtResource("36_1n0u4")
 
 [node name="CanaryHealthBar" type="ProgressBar" parent="Canary" unique_id=618094838 node_paths=PackedStringArray("character")]

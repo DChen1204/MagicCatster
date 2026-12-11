@@ -146,6 +146,11 @@ var arcade_from_story: bool = false
 const ARCADE_START_SP_POTIONS: int = 20
 const ARCADE_COMPLETE_SCENE: String = "res://ArcadeBossRush/ArcadeComplete.tscn"
 
+# Upgrade Health for Arcade Mode
+const CAT_BASE_MAX_HP: int = 500
+const CAT_ARCADE_MAX_HP: int = 600
+var cat_max_hp: int = CAT_BASE_MAX_HP
+
 # Persists across fights in arcade mode
 var arcade_sp_potions: int = ARCADE_START_SP_POTIONS
 
@@ -164,6 +169,7 @@ func start_arcade(fight_scenes: Array[String], loadout: Array[String] = []):
 		chosen_attack = loadout[0]    # hydro_cleanse / hydro_purify
 		chosen_attack2 = loadout[1]   # earth_shield / earth_dust
 		chosen_attack3 = loadout[2]   # canary_song / canary_nova
+		cat_max_hp = CAT_ARCADE_MAX_HP
 	go_to_scene(arcade_fights[0])
 
 # Called when a fight is won in arcade mode
@@ -195,6 +201,7 @@ func end_arcade():
 # Wipes everything tied to the current run
 func reset_run_state():
 	end_arcade()
+	cat_max_hp = CAT_BASE_MAX_HP
 	chosen_attack = ""
 	chosen_attack2 = ""
 	chosen_attack3 = ""

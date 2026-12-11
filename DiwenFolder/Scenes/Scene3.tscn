@@ -333,10 +333,9 @@ text = "20 SP per turn"
 
 [node name="Background" type="Node2D" parent="." unique_id=1396674784]
 z_index = -2
-metadata/_edit_lock_ = true
 
 [node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=353914533]
-position = Vector2(1.347065e-05, 1.66893e-06)
+position = Vector2(-3, -27)
 scale = Vector2(0.192, 0.17999999)
 texture = ExtResource("17_xqvke")
 
